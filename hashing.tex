@@ -214,7 +214,7 @@ Every base value with $L(x_0)\ne0$ in $K$ gives $\phi(x_0)\in\F_q^*$. Each furth
 \lead{Different bound.}
 For a tower starting at any variable and ending after degree $D$, including an optional intermediate step, the different has degree at most $2(q+1)D$. Its support lies over infinity and the $q$ zeros of $L$ on the base. Consequently the genus is at most $qD+1$ by Hurwitz \cite[Theorem 3.4.13]{st}. We recall the local verification to include the intermediate field.
 
-At an integral right side the extension is unramified since the derivative is one. At a simple pole of the right side $u$, the reciprocal $U$ of a root satisfies $U^q-U^{q-1}/u-1/u=0$. The derivative at $U$ has valuation $2(q-1)$ upstairs. Each nonidentity translation changes the uniformizer $U$ by an element of valuation two. Hence the different exponent is $2(e_Q-1)$ also for the intermediate step, by applying the different formula to the subgroup and using transitivity \cite[Theorem 3.8.7 and Corollary 3.4.12]{st}.
+Write $u$ for the right side. The derivative with respect to the new generator is $1$ for a full step and $\alpha^p$ for the intermediate step. Both are units, so either extension is unramified wherever $u$ is integral. At a simple pole of $u$, first work in the full extension. For a root of $X^q+X=u$, its reciprocal $U$ satisfies $U^q-U^{q-1}/u-1/u=0$. The derivative of this polynomial at $U$ has valuation $2(q-1)$ upstairs. Each nonidentity translation changes the uniformizer $U$ by an element of valuation two. For the intermediate field, the subgroup $\F_p c$ fixing it gives different exponent $2(p-1)$ for the full extension over that field. By transitivity, the intermediate field over the base has different exponent $(2(q-1)-2(p-1))/p=2(p-1)$ \cite[Theorem 3.8.7 and Corollary 3.4.12]{st}. Thus the exponent is $2(e_Q-1)$ in either case.
 
 \secname{7}{Ramification and the bases of short blocks}
 \noindent
@@ -461,7 +461,7 @@ Li's normalized basis and its invertible constant trace matrix already give a co
 \clearpage
 \pdfbookmark[1]{Research tools}{tools}
 \lead{Research tools.}
-Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript. Lean 4 checked the joint uniformity of the auxiliary hash for $m\ge 2$ in Section~\ref{sec:3}, but not the main theorems or the full complexity analysis.
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript. As of 18 December 2026, Lean 4 has verified joint uniformity of the auxiliary hash for $m\ge 2$ in Section~\ref{sec:3}, the intermediate-step derivative in Section~\ref{sec:6}, pairwise uniformity of the Toeplitz draws, one tensor contraction, and agreement of the two rank computations on decoded data. For the prefix construction, injectivity and uniform projections were verified assuming the distance bound, an injective label encoding and the requisite uniform input laws. The tower geometry, the full sampling procedure and the overall complexity bounds have not been verified end to end.
 
 \pdfbookmark[1]{References}{refs}
 \begingroup\linespread{1.0}\selectfont\small
