@@ -1,0 +1,771 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{needspace,booktabs,array,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143B4D}
+\definecolor{sea}{HTML}{006B69}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Orthogonal arrays of prescribed size with distinct and separated rows},pdfauthor={Jiming Zhang}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}ORTHOGONAL ARRAYS OF PRESCRIBED SIZE}
+\fancyhead[R]{\small\sffamily\color{sea}PREPRINT}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Discrete mathematics\quad\textbar\quad Combinatorial designs}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{2.7pt}
+\setlength{\parindent}{1em}
+\setlist{leftmargin=1.6em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\{0,1\}}
+\newcommand{\A}{A_d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\E}{\mathcal E}
+\newcounter{result}
+\newcommand{\result}[3]{\par\Needspace{5\baselineskip}\medskip
+  \refstepcounter{result}\label{res:#2}\noindent
+  \textsf{\textbf{\color{sea}#1~\theresult#3.}}\enspace}
+\newcommand{\lead}[1]{\par\Needspace{3\baselineskip}\medskip\noindent\textsf{\textbf{\color{ink}#1}}\enspace}
+\newcommand{\thm}[1]{\par\Needspace{4\baselineskip}\medskip\noindent\textsf{\textbf{\color{sea}#1}}\enspace}
+\newcommand{\secname}[2]{\par\Needspace{7\baselineskip}\bigskip
+  \refstepcounter{section}\label{sec:#1}%
+  \pdfbookmark[1]{#1. #2}{part#1}%
+  \noindent{\large\sffamily\bfseries\color{ink}\textcolor{sea}{\thesection}\quad #2}\par\nobreak\medskip}
+\newcommand{\pg}{\par}
+\raggedbottom
+\linespread{1.04}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\noindent{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{ink}Orthogonal arrays of prescribed size\\with distinct and separated rows}\par\medskip
+\noindent{\large Jiming Zhang}\par\bigskip
+\noindent\textbf{Abstract.}
+We construct orthogonal arrays with no repeated rows by a deterministic algorithm. Let $m$ be the number of columns, $n$ the alphabet size, $t$ the strength and $r=m/t$. Put $d=\sum_{j=0}^t\binom mj(n-1)^j$, the number of independent marginal constraints including the total. For some absolute $C$, we can prescribe any multiple $N$ of $n^t$ satisfying
+\[
+           \min\{N,n^m-N\}\ge C^t\lceil d^{3/2}\rceil .
+\]
+A second threshold reduces the dependence on the alphabet size to $n^t$ times logarithmic factors. Both constructions extend to down-sets of tested coordinates containing all singletons, with $d$ computed on the down-set and $n^t\mid N$.
+
+For every $\epsilon>0$ and fixed rational $0<\delta<\min\{\epsilon/2,1/2\}$, once $r$ is sufficiently large, we can prescribe any multiple of $n^t$ in
+\[
+    n^{(1+\epsilon)t}r^{(3/2+\epsilon)t}\le N\le n^{m/(64r^{2\delta})}
+\]
+and keep every pairwise relative Hamming distance strictly within $2r^{-\delta}$ of $1-1/n$. When the algorithm chooses $N$, it achieves $N\le(C_\epsilon nr)^{(3/2+\epsilon)t}$ for all $m\ge t\ge1$ and $n\ge2$. All running times are $(mN)^{O(1)}$ bit operations with absolute exponent.
+
+\pdfbookmark[1]{Introduction}{part0}
+\par\bigskip\noindent{\large\sffamily\bfseries\color{ink}Introduction}\par\medskip
+\noindent
+Every pattern on any $t$ columns of an orthogonal array must occur exactly $\lambda=N/n^t$ times. Removing a repeated row changes one count on \emph{every} such projection. How can we eliminate repetitions while keeping all these counts equal?
+
+Harvey and Sahami ask this question for their explicit construction \cite[Section 7, Question 1]{hs}. Theorem~\ref{res:2} gives a deterministic whole-array solution at the requested size scale. It builds a new array and may change the index $\lambda$. Theorem~\ref{res:1} and Theorem~\ref{res:5} instead take the size as input. Theorem~\ref{res:6} controls both the size and the distances. The latter requirement rules out some otherwise feasible sizes, since too many rows force two of them to agree on a large set of columns.
+
+\lead{How the constructions fit together.}
+Before rounding, we reserve local switches for the independent marginal contrasts. Each switch used in the repair corrects one contrast by a unit while preserving all earlier contrasts. For simple arrays we exclude both configurations from the fractional completion. We complete the marginal counts fractionally on a compressed support and round the weights before making the corrections. Organizing the symbols in a binary tree reduces the rounding error for large alphabets.
+
+To control distances, we can start with lists that still have repetitions. Expanding a list by a family of labels gives room to move the rows apart, but multiplies its size. Two coprime expansion factors let us split a prescribed index between two lists. We then choose shifts jointly for all pairs, including pairs from different lists.
+
+\clearpage
+\secname{1}{Results and proof guide}
+\noindent
+Let $m\ge1$ and $X=\prod_{i=1}^m\Z/n_i$ with $n_i\ge2$, and let $\mathcal H$ be a down-set of subsets of $[m]$ containing all singletons. Put
+\[
+ t=\max_{A\in\mathcal H}|A|,\qquad n_A=\prod_{i\in A} n_i,\qquad
+ V=|X|,\qquad d=\sum_{A\in\mathcal H}\prod_{i\in A}(n_i-1).
+\]
+We call the members of $\mathcal H$ faces and write $X_A=\prod_{i\in A}\Z/n_i$. An array is a list of words with uniform projections on every $A\in\mathcal H$, counting multiplicity. Its size $N$ must be divisible by every $n_A$ for $A\in\mathcal H$. We call such positive sizes admissible and an array with no repeated row \emph{simple}.
+
+\result{Theorem}{1}{} There is an absolute integer $C$ such that, with $M=C^t\lceil d^{3/2}\rceil$, the following deterministic constructions take polynomial bit time in $mN$.
+\begin{enumerate}[label=(\alph*)]
+\item For each admissible $N\ge M$ there is an array of size exactly $N$.
+\item If $V\ge Md$, for each admissible $M\le N\le V-M$ there is such an array with all rows distinct.
+\item For equal alphabet sizes the conclusion of (b) holds with $M$ replaced by $C_2^t\lceil d^{3/2}\rceil$ for an absolute $C_2$, without a separate condition on $V$. This includes arbitrary down-sets.
+\end{enumerate}
+We take $\mathcal H$ as a list of distinct maximal sets. The cost includes writing the entire array. All sufficiently large absolute constants may be fixed once and built into the algorithms. Logarithms are natural through Section~\ref{sec:15} unless indicated otherwise.
+
+\result{Theorem}{2}{} Suppose $n_i=n$, $\mathcal H=\{A:|A|\le t\}$ and $r=m/t$. A single deterministic algorithm produces a simple array in polynomial bit time in $mN$, with
+\[
+ N\le(C_\epsilon nr)^{(3/2+\epsilon)t}\qquad(\epsilon>0).
+\]
+For all sufficiently large $r$, uniformly in $n,t$, every distinct pair satisfies
+\[
+ |d_H(x,y)/m-(1-1/n)|<1/h,\quad h=\max(4,\lfloor\log_2(2r)\rfloor).
+\]
+For the complete family, Theorem~\ref{res:1}(b) gives $N\le(C' nr)^{3t/2}$ for large $r$ when separation is omitted. Theorem~\ref{res:2} chooses its size. Neither algorithm promises fast local evaluation.
+
+\lead{Where to find each guarantee.}
+The table concerns the complete family on a common alphabet. The last column indicates whether a two-sided distance bound holds for the same output at large $r$.
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Size & Proof & Distance\\
+\midrule
+Theorem~\ref{res:2} & Chosen by the algorithm & Sections~\ref{sec:7}--\ref{sec:9} & Yes\\
+Theorem~\ref{res:5} & Prescribed, tree threshold & Sections~\ref{sec:12}--\ref{sec:15} & No\\
+Theorem~\ref{res:6} & Prescribed, range \eqref{eq:2} & Sections~\ref{sec:16}--\ref{sec:19} & Yes\\
+Theorem~\ref{res:8} & Prescribed via index & Sections~\ref{sec:20}--\ref{sec:21} & No\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sections~\ref{sec:2}--\ref{sec:6} prove Theorem~\ref{res:1}(a,b). Sections~\ref{sec:10}--\ref{sec:11} remove the extra space hypothesis for equal alphabets. Section~\ref{sec:22} gives a separate distance bound using large field factors. Section~\ref{sec:23} compares the results with earlier work. Appendices~\ref{sec:A}--\ref{sec:D} detail the bit costs.
+\clearpage
+\secname{2}{Coordinates and reserved rows}
+\noindent
+We first prove Theorem~\ref{res:1}(a,b). The dimension $d$ counts the independent moments to be repaired. We use two descriptions of the same function space. One makes the corrections integral, and the other controls the mass left for completion.
+
+\lead{Two bases.}
+Write $\nu$ for the uniform law and represent symbols by $0,\ldots,n_i-1$. Use
+\[
+ h_{i,j}(x_i)=\mathbf1_{x_i\ge j}-(n_i-j)/n_i,\quad 1\le j<n_i,\qquad
+ H_{S,b}(x)=\prod_{i\in S} h_{i,b_i}(x_i).
+\]
+For $S\in\mathcal H$ these products, including 1, form a basis of the space $W$ spanned by functions on specified faces. Indeed the univariate differences of thresholds give point indicators, and centering is triangular. Tensoring the constant and mean-zero spaces gives dimension $d$. The orthogonal projection kernel onto $W$ is
+\[
+ K(x,y)=\sum_{A\in\mathcal H}\prod_{i\in A}(n_i\mathbf1_{x_i=y_i}-1).
+\]
+Each factor projects onto the one-coordinate mean-zero space, with averaging in omitted positions. Thus $K(x,x)=d$, $|K(x,y)|\le d$ and $\EE_\nu K(x,Y)^2=d$. Products of two functions in $W$ lie in the space specified by $\mathcal H\vee\mathcal H=\{A\cup A':A,A'\in\mathcal H\}$, of dimension at most $d^2$ by splitting each tensor into two. Also $n_A\le d$ for every face and $2^t\le d$.
+
+\lead{Reserved half boxes.}
+Set $U=K_0^t\lceil\sqrt d\rceil$ for a sufficiently large absolute integer $K_0$. For each nonempty face $A$, each $a\in X_A$ and each sign, prepare $U$ ordered slots. A slot has its own independent uniform word on the exterior of $A$. On $A$ put all corners of the indicated sign in
+\[
+                 T_{A,a}=\bigotimes_{i\in A}(\delta_{a_i}-\delta_{a_i-1}),
+\]
+with subtraction cyclic. All $2^{|A|-1}$ rows in the slot use the same exterior. Switching replaces that half by the opposite half. Initially the reserved list $R$ has size
+\[
+ B=U\sum_{\varnothing\ne A\in\mathcal H}2^{|A|} n_A\le 4^t Ud .
+\]
+Its expected counting measure is $B\nu$, since summing over all $a$ and signs balances every corner. The full list $F$ of possible corners has expectation $2B\nu$. We choose $C$ so large that $M\ge 2^{14t}B$ throughout.
+
+\secname{3}{Fractional completion, including capacities}
+\noindent
+In part (b) we first assume $N\le V/2$. For larger sizes construct the complement, since $V$ is admissible and enumeration of $V<2N$ words is affordable.
+
+\lead{A small reference measure.}
+Construct a rational probability $\mu$ matching $\nu$ on $\mathcal H\vee\mathcal H$. In part (b) require $\mu(x)\le1/(2N)$. Append one independent uniform coordinate at a time, then take a vertex on the current support with the prescribed marginals on faces contained in the prefix. In part (b) impose on each prefix word of length $i$ the bound
+\[
+                    \prod_{j>i}n_j/(2N).
+\]
+Extension preserves these bounds, starting with $1\le V/(2N)$. At a vertex at most $d^2$ entries lie strictly between bounds, and at most $2N$ hit the upper bound. Without caps there are at most $d^2$ positive entries. The uncapped bound also follows from Bayer and Teichmann \cite[Corollary 2]{tch} applied to a basis including the constant. Our vertex argument supplies the extra capacity constraints and an exact construction. The right sides have denominators dividing $2NV$ and integer indicator matrices suffice. Appendix~\ref{sec:B} obtains a vertex from the feasible extension by exact boundary moves. Thus $|\Omega|\le d^2+2N$ for $\Omega=\operatorname{supp}\mu$.
+
+\lead{Requirements on the slots.}
+In part (b) we may discard a few entire slots. Write $R,F$ for the retained lists and $B_*$ for the retained initial size. We require
+\begin{enumerate}[label=(\roman*)]
+\item $Z(x)=\sum_{y\in R}K(x,y)$ has $|Z(x)|<N/4$ for every $x\in\Omega$.
+\item In part (b) all $2B_*$ corners in $F$ are distinct and $d\mu(F)<1/16$.
+\item For each fixed $A,a$, sign and prefix of its retained slots, the sum of $H_{S\setminus A,b'}$ on their exteriors has absolute value less than $2L$ with $L=U/2^{t+3}$ whenever $A\subsetneq S\in\mathcal H$ and $b'$ is an allowed threshold tuple. Each family retains at least $3U/4$ slots.
+\end{enumerate}
+
+\lead{Removing all possible corners.}
+In part (a) set $D=\varnothing$ and in part (b) set $D=F$. On functions on $\Omega$ put
+\[
+              (Pf)(x)=\sum_{y\in D\cap\Omega}\mu(y)K(x,y)f(y).
+\]
+Its maximum row sum in absolute values is at most $1/16$. Solve
+$g=N-Z+Pg$ by rational elimination. Then $\|g\|_\infty\le4N/3$ and $g\ge N-N/4-N/12>0$. Assign weight $\mu(x)g(x)$ outside $D$, zero inside. The cap in part (b) gives weights below one. For $f\in W$ the identity $\EE_\mu f(X)K(X,y)=f(y)$ holds for every $y\in X$. Integrating the equation against $f$ therefore gives
+\[
+       \sum_{x\in\Omega\setminus D}\mu(x)g(x) f(x)=N\EE_\nu f-\sum_{y\in R} f(y).
+\]
+This proves exact fractional feasibility, including total mass $N-B_*$.
+
+\secname{4}{Finding all exteriors deterministically}
+\noindent
+For independent real variables $Y_j$ with $|\lambda Y_j|\le1$ and $\lambda>0$, use the rational potential
+\[
+      2^{-\lfloor\lambda u\rfloor}\prod_j(1+\lambda Y_j+\lambda^2Y_j^2).
+\]
+It is at least one when $\sum Y_j\ge u$, since $1+v+v^2\ge e^v$ on $[-1,1]$. Its expectation is at most
+\[
+ 2\exp\left(-(\log2)\lambda u+\lambda\sum_j\EE Y_j+
+                               \lambda^2\sum_j\EE Y_j^2\right).
+\]
+
+\lead{Kernel values.}
+Before any deletion, for fixed $x\in\Omega$ take $Y_j$ to be the sum of $K(x,y)$ over the initial rows in slot $j$, or use the opposite sign throughout. Then $|Y_j|\le2^t d$, $\sum\EE Y_j=\pm B$ and
+\[
+      \sum_j\EE Y_j^2\le 2^t\EE\sum_{y\in R}K(x,y)^2=2^t Bd.
+\]
+The inequality uses Cauchy--Schwarz inside each slot. The equality uses uniformity of the aggregate expectation. With $u=N/5$, $\lambda=1/(4\cdot2^td)$ the expected potential is at most $2\exp(-\lambda N/10)$ by $N\ge64B$.
+
+\lead{Prefix tests.}
+For each original prefix in (iii) and each direction use its signed summands as $Y_j$. They are centered, bounded by one, with sum of second moments at most $U$. Take $u=L$ and $\lambda=L/(4U)$. The expected potential is at most $2\exp(-L^2/(16U))$. There are at most $4\cdot 2^t d^2 U$ signed tests, since $\sum_A n_A\le 2^td$ and each exterior test belongs to the basis.
+
+\lead{Collisions and excluded mass.}
+In part (b) add $4/L$ times the count of coinciding pairs from different slots in $F$, plus $16d\sum_{y\in F}\mu(y)$, counting multiplicity. Distinct corners within a slot cannot coincide. Independence across slots and the expected full counting measure give expected collision count at most $(2B)^2/(2V)$ by summing products of expected counts at each word. The second term has mean $32dB/V$. Their weighted sum is below $1/4$ by $V\ge Md$, $M\ge 2^{14t}B$ and $B/L\le 2^{3t+3}d$.
+
+The first two groups have combined expectation below $1/2$ for large enough $K_0$. Indeed $N/(2^td)$ and $U/4^t$ dominate the logarithms of their respective test counts uniformly as $K_0$ increases, using $N\ge64B$, $B\ge Ud/2$, and $\log d=O(d^{1/4})$. Thus a total potential below one suffices.
+
+\secname{5}{From rational weights to an exact array}
+\noindent
+Expose each exterior one symbol at a time, minimizing the conditional expectation of the total potential. This computation is exact. Independence persists across slots and across the unexposed coordinates in a slot. For each quadratic factor expand the first and second moments into products of univariate functions, using at most $2^{2t}d^2$ terms for a slot kernel square. Equality probabilities for two words factor by coordinate. Expected excluded mass uses the explicit support of $\mu$. All products have polynomially many factors of polynomial bit length, including the powers of two since their exponents are $O(N+U)$. Recomputing from the current exposed symbols avoids any recursive growth of denominators. The attained potential is below one, so discard every slot in a collision in part (b). Fewer than $L/2$ slots are lost. A retained prefix changes by at most $L/2$ relative to the original prefix ending at its last slot. Each kernel sum changes by at most $2^t d L/2<N/20$. This proves (i)--(iii).
+
+\lead{Rounding the remaining mass.}
+Take a vertex for the $d$ exact remaining moments in the basis $H_{S,b}$ on $\Omega\setminus D$, imposing nonnegativity and, in part (b), the bound one. There are at most $d$ nonintegral entries. Round these entries to adjacent integers by Lemma~\ref{res:3} below, with error at most $c\sqrt d$ per moment, including the total. Restore the total by reversing enough of the upward or downward roundings. This is possible since the required sum of the fractional parts is integral. Every initial moment error is now at most $2c\sqrt d\le U/4$, by enlarging $K_0$ if necessary. The same rational vertex bounds apply as in Section~\ref{sec:3}, since the change of basis uses polynomial-bit rational entries.
+
+\lead{Triangular repair.}
+Process the nonempty faces in increasing order of size. When treating $(S,b)$, the residual deficit in $H_{S,b}$ is an integer. Indeed the product of uncentered thresholds differs from $H_{S,b}$ by lower-order terms already correct. Its target is an integer by $n_S\mid N$.
+
+Only switch slots with all $a_i\ne0$. The change for a negative-to-positive switch paired against $H_{S,b}$ is
+\[
+      \mathbf1_{a=b|_A} H_{S\setminus A,b|_{S\setminus A}}(z)
+\]
+when $A\subseteq S$, and zero otherwise, where $z$ is the exterior. This follows by taking the adjacent difference of each threshold. The reverse switch has the opposite effect. Hence for each strict subset $A$ at most one tuple and one sign can have contributed, in a prefix of the appropriate slots. By (iii) all earlier contributions together have absolute value at most $2^{t+1} L=U/4$.
+
+Thus the current deficit has absolute value at most $U/2$. Switch that many slots in the appropriate direction, always using an initial segment for $(S,b)$ of the chosen sign. This changes the desired moment by exactly the deficit, leaving every other moment of the same or lower order unchanged. The induction proves all constraints. In part (b) every possible reserved word is unique and was excluded from completion. This proves Theorem~\ref{res:1}(a,b) subject to the rounding lemma.\hfill$\square$
+
+\secname{6}{A rational form of discrepancy rounding}
+\noindent
+We adapt the deterministic partial coloring method of Levy, Ramadas and Rothvoss \cite[Theorem 1 and Corollary 2]{lrr}. Here the input may have arbitrary rational fractional parts. A fixed grid for the weights lets us bound the bit cost of each projection independently of the preceding steps.
+
+\result{Lemma}{3}{} For a rational matrix with $d$ rows, at most $d$ columns and entries in $[-1,1]$, any rational vector of fractional parts can be rounded to adjacent integers with absolute error $O(\sqrt d)$ in every row, deterministically in polynomial bit time.
+
+\lead{Proof.}
+Start at $x=2f-\mathbf1$ for the fractional parts $f$. A final sign vector converts back by the inverse map. Keep endpoint coordinates fixed. In a phase with $s\ge16$ remaining coordinates let
+\[
+       \eta=1/(8s),\qquad \lambda=1/\lceil\sqrt s\rceil,\qquad \gamma=\eta^2/s.
+\]
+Use all rows restricted to these coordinates and their negatives, with separate weights $w_a$ reset to one and $\Phi=\sum w_a$. Move only coordinates with $|x_i|<1-\eta$. When at most half remain movable, round the others in this phase to their nearest endpoints at cost at most $s\eta$ per row, then start a new phase.
+
+While more than half are movable, project orthogonally within the movable coordinates perpendicular to $\sum w_a a$ and each row with $w_a\ge8\Phi/s$. The projection $\Pi$ has rank at least $s/4$. Since
+\[
+ \sum_j\|\Pi e_j\|^2\ge s/4,\qquad
+ \sum_j\sum_a w_a(a\cdot\Pi e_j)^2\le s\Phi,
+\]
+one nonzero projected column, scaled by a signed power of two, gives $1/2\le\|v\|\le1$, $x\cdot v\ge0$, and $\sum w_a(a\cdot v)^2\le4\Phi$. Move by $\eta v$. This stays in the cube and increases squared norm by at least $\eta^2/4$, allowing at most $4s/\eta^2$ steps.
+
+Set $y_a=\lambda\eta\,a\cdot v$ and round $w_a(1+y_a+y_a^2)$ up to a multiple of $\gamma$. Opposite rows have weight product at least one, as each factor dominates $e^{y_a}$ and $|y_a|\le1/8$. Thus $\Phi\ge2d$. The linear term sums to zero and rounding costs at most $2d\gamma$. Hence $\Phi'\le(1+5\eta^2/s)\Phi$, giving $\Phi\le2de^{20}$. Heavy weights stay fixed and every light weight updates to at most $17\Phi/s$. Each weight thus remains at most $34e^{20}d/s$. Taking logs in both directions bounds a phase's error by $O(\sqrt s\log(2d/s))$. These bounds sum to $O(\sqrt d)$ by geometric decrease, including final arbitrary rounding of fewer than 16 coordinates.
+
+Weights lie on a fixed grid in each phase. Projection uses rational linear equations on these weights and the original rows, with polynomial bit length by determinants. The successive updates of $x$ add polynomially many such rational steps. This proves the lemma.\hfill$\square$
+
+\clearpage
+\secname{7}{A separate algorithm for near-uniform distances}
+\noindent
+We prove Theorem~\ref{res:2}. Write $J=\lceil\log_2(64nr)\rceil$. For equal levels we have $(nr/2)^t\le d\le(enr)^t$ by the top term and the binomial bound. The first multiple $S_0$ of $n^t$ at least $M$ thus satisfies
+\[
+ \log S_0=\tfrac32 t\log(nr)+O(t),\qquad \log S_0=\Theta(tJ).
+\]
+For $r$ sufficiently large, $n^m\ge Md$ and $S_0\le n^m-M$, proving the size observation after Theorem~\ref{res:2}. For the distance construction only part (a) is needed.
+
+\lead{Choice of input list.}
+Set $S=S_0$ and use Theorem~\ref{res:1}(a) unless $n\ge r$ and
+\[
+   R=n^t\prod_{p\mid n,\ p<m}p^{\lceil\log_p\binom mt\rceil+1}\le S_0
+\]
+with the product over primes. In that case use the prime construction of Section~\ref{sec:9} as input instead, with its actual size $n^t\le S\le R$. Test the bound by trial division before generating this alternative. We still have $\log S=\Theta(tJ)$ since $n\ge r$ whenever we switch. In particular $S_0$ is polynomial in $S$.
+
+\lead{Labels with uniform projections.}
+Let $T=\lceil\log_2 S\rceil$. Here we reuse $B,d$ as local code parameters. Set
+\[
+\begin{aligned}
+ b'&=\max(64\lceil\log_2 h\rceil,\lceil256hT/m\rceil),&
+ Q&=2^{b'},& a&=\lceil T/b'\rceil,\\
+ B&=64h(a+t),& l&=8(a+t),&
+ d&=t+\left\lceil\log_Q\left(4\binom Bt\right)\right\rceil .
+\end{aligned}
+\]
+Choose a $(d+a)\times B$ matrix over $\F_Q$ such that any $t$ columns restricted to the first $d$ rows have rank $t$, and any $l$ columns in the whole matrix have rank $d+a$. The expected failure count is bounded by
+\[
+ \binom Bt Q^{t-d}+\binom Bl Q^{d+a-l}<1.
+\]
+Indeed $\binom Bt\le\binom Bl\le(8eh)^l\le Q^{a+t}$, so $d\le a+2t+2$. Use the rank procedure below.
+
+Write the matrix as $G$ above $H$, with $d$ rows in $G$. Give each input row index $i$ a distinct $w_i\in\F_Q^a$. The tags $zG+w_i H$, for $z\in\F_Q^d$, are uniform on any $t$ positions for each $i$. Distinct pairs $(i,z)$ agree on fewer than $l$ positions.
+
+\lead{Rank procedure.}
+Expose columns of a random matrix one at a time, choosing values that minimize the conditional expected number of failed tests. For each test with row dimension $k$, rank $j$ rises by one with probability $1-Q^{j-k}$ at each unexposed tested column. Iterating gives exact conditional probabilities. This works also for a union of disjoint blocks of columns as one test, over any finite field. The failure estimates above follow by a union bound over nonzero column or row relations.
+
+\secname{8}{From a list to separated rows}
+\noindent
+Use candidate size $N=S Q^d$, returned only if
+\[
+          m\ge1024ht,\qquad (2N^2)^{16h^2}<n^m .              \tag{1}\label{eq:1}
+\]
+Then $B\le m/4+128ht\le m/2$. Repeat each tag periodically, truncating to $m$ positions. For two different indices at most $l\lceil m/B\rceil\le m/(4h)$ positions agree. Denote the extended symbols by $c_j(i,z)$ and output
+\[
+              y_j(i,z)=x_{ij}+f_j(c_j(i,z))\pmod n
+\]
+with functions $f_j:\F_Q\to\Z/n$. For independent uniform $i,z$, any $t$ tag symbols have a distribution independent of $i$, since duplicated short positions simply repeat a symbol. The shift on those columns is thus independent of the tested input row. This proves exact uniformity for every choice of functions.
+
+\lead{Choosing the functions.}
+Draw each table entry independently and uniformly. For two indices all comparisons on different tag symbols are independent Bernoulli trials for agreement with mean $p=1/n$. This uses separate tables even at positions with the same residue modulo $B$. The other comparisons are fixed. If $v$ positions have different tags, failure of the distance bound requires an absolute deviation of at least $3m/(4h)$ from $vp$ on these trials.
+
+For $p\pm s\in[0,1]$, $s>0$, binary relative entropy with natural logarithms satisfies
+\[
+ D(p\pm s\Vert p)\ge s^2\int_0^{1/2}\frac{1-w}{p+w}\,dw
+ \ge\tfrac12 s^2\ln(1+n/2)\ge\tfrac14s^2\ln n.
+\]
+This follows by integrating the second derivative $1/x+1/(1-x)$, using $p\pm sw\le p+w$. For the binomial Chernoff bound, let $X\sim\mathrm{Bin}(v,p)$. Applying Markov's inequality to $e^{uX}$ with $u=\ln(a(1-p)/(p(1-a)))$ bounds the tail beyond $va$ on the side of $a$ by $e^{-vD(a\Vert p)}$, with endpoints by limits. Taking $a=p\pm s$ and $s=3m/(4hv)$ thus gives failure probability at most $2n^{-m/(16h^2)}$, with impossible tails omitted. The expected number of failed pairs is below one by \eqref{eq:1}.
+
+Expose entries one at a time. For any pair each comparison on distinct symbols with at least one value unexposed still has probability $1/n$, independently across positions. Hence exact binomial tails give the conditional expectation. Choosing a minimizing symbol at each step achieves the distance bound, and in particular removes all duplicates.
+
+\lead{Uniform estimates.}
+We have $T=\Theta(tJ)$, $B/t=O(hJ)$ and
+\[
+ \log(N/S)=O\big(t(\log h+\log J+hJ/r)\big).
+\]
+Indeed $b'd\le b'(t+1)+2+t\log_2(eB/t)$ and $b'=O(\log h+hJ/r)$. Consequently
+\[
+ \frac{h^2\log(2N^2)}{m\log n}=O\left(\frac{h^2(1+\log r)}r\right)=o(1).
+\]
+Thus \eqref{eq:1} holds eventually with an absolute threshold, independently of $n,t$. The overhead divided by $t\log(nr)$ tends uniformly to zero.
+
+\secname{9}{Bit complexity and bounded column-to-strength ratios}
+\noindent
+The short code uses $\binom Bl$ tests up to a factor of two. The logarithm of the number of tests is $O((a+t)\log h)=O(T)$, and there are at most $2QN$ candidate columns at each step. The field can be built by polynomial enumeration and trial division. Rank probabilities have denominators dividing $Q^{B(d+a)}$ and comparison probabilities have denominators dividing $n^m$. These facts give polynomial bit complexity in $mN$.
+
+\lead{The prime construction.}
+Use this directly as output if \eqref{eq:1} fails, and also as an input option in Section~\ref{sec:7}. Factor $n$ by trial division. For each prime power $p^v$ exactly dividing $n$, construct a matrix over $\F_p$ with $m$ blocks of $v$ columns and
+\[
+             k_p=vt+\left\lceil\log_p\binom mt\right\rceil+1
+\]
+rows. For $p<m$ require rank $vt$ on each selection of $t$ blocks. The expected number of failures is at most $\binom mt p^{vt-k_p}\le1/p$. Apply the rank recursion of Section~\ref{sec:7} one scalar column at a time, with $p^{k_p}\le R$ candidates. If $p\ge m$ instead use degree-below-$t$ polynomials at $m$ different field points independently in each of $v$ digits. Take distinct words of each row space by using a basis. This preserves uniform projections since all fibers of a linear map have equal size. Their direct product gives a simple array of size at most $R$. Constructing all factors costs polynomial time in $mR$, including rank tests since $\binom mt\le R$ if any small prime occurs.
+
+For bounded $r$, when $p<m$ the overhead over $p^{vt}$ is at most $p^2(er)^t$. This is at most $C_0^t$ since $p<m=rt$. For every $\epsilon>0$, $C_0^{\omega(n)}\le C_\epsilon n^\epsilon$, by absorbing all sufficiently large primes separately. Thus $R$ is at most $C_\epsilon^t n^{(1+\epsilon)t}$ rows. If \eqref{eq:1} fails, $r$ is bounded, so all steps are polynomial in the actual output length since the output has at least $n^t$ rows.
+
+\lead{One algorithm for every $\epsilon$.}
+The estimates in Section~\ref{sec:8} give the claimed exponent once $r$ exceeds a constant depending on $\epsilon$. For bounded $r$ when \eqref{eq:1} succeeds and $n\ge r$, the choice in Section~\ref{sec:7} ensures $S\le R$. Hence $\log S\le (1+o(1))t\log n$ as $n\to\infty$ uniformly in $t$. Moreover
+\[
+ b'd\le 256h(t+1)T/m+O(t\log(hJ))\le T/2+O(t\log(hJ))
+\]
+by \eqref{eq:1}. This gives $\log N\le(3/2+o(1))t\log n$. If both $r$ and $n$ are bounded, $\log N=O(t)$ suffices. Together with the fallback bound this proves Theorem~\ref{res:2}.\hfill $\square$
+
+\secname{10}{A smaller ambient space}
+\noindent
+Return to the notation of Theorem~\ref{res:1} and set
+\[
+ J_*=\min\left(\lceil\sqrt d\rceil,\sum_{A\in\mathcal H}2^{|A|}\right),\qquad H=2^t .
+\]
+Uniformly in $x$, $\EE_\nu |K(x,Y)|\le J_*$ by the second moment and, separately, by the triangle inequality since $\EE|n_i\mathbf1_{x_i=Y_i}-1|=2(1-1/n_i)$.
+
+\result{Lemma}{4}{}
+For a sufficiently large absolute $C_1$, the conclusion of Theorem~\ref{res:1}(b) holds under the weaker space requirement
+\[
+                         V\ge C_1^t d^{3/2}J_*.
+\]
+We may take $C_1=C$, increasing $K_0,C$ as needed since $M\ge 2^{14t}B$ and $J_*\le d$.
+
+\lead{Proof.}
+It remains to consider $V<Md\le N^2$ and $N\le V/2$. Enumerate $X$ and take $\mu=\nu$. Use the original independent slots with full corner sets $F_j$, $|F_j|\le H$. Delete every slot meeting another slot. We will bound the cost of deletions locally, allowing many collisions in total. Choose $C_1$ so that $BJ_*/V\le1/(256H^2)$.
+
+Keep the initial kernel and prefix tests of Section~\ref{sec:4} before deletion, with thresholds $N/5,L$. Replace the excluded-mass test by
+\[
+                \sum_j\sum_{y\in F_j}|K(x,y)|<V/16
+                          \qquad (x\in X).
+\]
+This implies the required absolute row sum bound for $P$ on the retained union. The independent slot contributions are in $[0,Hd]$, their total mean is at most $2BJ_*\le V/256$ and their summed second moments are at most $Hd$ times that mean. Thus Section~\ref{sec:4} with $\lambda=1/(4Hd)$ gives total expected potential $O(V\exp(-c'V/(Hd)))$ for an absolute $c'>0$. The three groups together cost less than $1/2$ by enlarging constants. Here the kernel group also has at most $2V$ tests and $V<Md$, so its exponential bound still suffices.
+
+\lead{Two deletion costs.}
+For a particular family $(A,a,\text{sign})$ take $w_j$ to indicate membership in that family. Separately, for each $x\in X$ take $w_j=(Hd)^{-1}\sum_{y\in F_j}|K(x,y)|$. In either case $0\le w_j\le1$ depends only on the slot and its index. Define
+\[
+ I_{jk}=\mathbf1_{F_j\cap F_k\ne\varnothing},\quad
+ Y=\sum_{j\ne k}X_{jk},\quad X_{jk}=w_j I_{jk},\quad
+ \alpha=\EE Y,\quad \rho=2HB/V.
+\]
+The ordered sum dominates the weight of deleted slots. For any fixed realization of slot $j$, $\sum_{k\ne j}\EE(I_{jk}\mid F_j)\le\rho$ by the aggregate expected number $2B/V$ at each of its corners. Thus $\alpha\le\rho\sum_j\EE w_j$.
+
+\secname{11}{Bounding the cost of collisions}
+\noindent
+Require $Y<T_*$ with $T_*=L/4$ for family tests and $T_*=N/(32Hd)$ for kernel tests. In the first case $\alpha\le\rho U$, in the second $\alpha\le\rho\,2BJ_* /(Hd)$. Hence $\alpha\le T_*/2$ in both, by the choice of $C_1$ and $N\ge64B$.
+
+\lead{A fixed moment.}
+For any fixed even $p$,
+\[
+                \EE(Y-\alpha)^p\le c_p(1+\alpha)^{p/2}.
+\]
+Expand over ordered edges on slot indices, grouping by equality of endpoints among the $2p$ positions. A component with a single edge occurrence gives zero by independence and centering. Thus there are at most $p/2$ components, counting repeated edges with multiplicity. Bound each remaining factor in absolute value by $X_{jk}+\EE X_{jk}$ and expand. The number of patterns and terms depends only on $p$.
+
+For a fixed pattern, independence factors the expectation over components. Sum labels separately in each component, dropping distinctness across components after factorization. Keep only a spanning tree in each component, since every individual factor is at most one. Retain one tree edge as root and successively integrate a leaf slot and sum its label, keeping the parent fixed. Each such step costs at most $\rho\le1$ by the conditional collision bound, regardless of direction, since $w_j\le1$. The same estimate works for a constant factor $\EE X_{jk}$. After integrating the leaf's independent variable, enlarge the resulting nonnegative sum to all labels except the parent's. The root edge costs at most $\alpha$ after expectation and summation. This proves the moment bound.
+
+Use $p=16$ and potential $((Y-\alpha)/(T_*-\alpha))^{16}$. Its expectation is $O(T_*^{-8})$ for $T_*\ge1$. There are at most $2Hd$ families with $T_*\ge (K_0/2)^t\sqrt d/32$ and fewer than $Md$ kernel tests with $T_*\ge (C/2)^t\sqrt d/32$. Their total cost is below $1/2$ for suitably large constants. Conditional expectations are rational and computable in polynomial time by expansion, enumerating at most 32 slots per monomial with at most $V$ outcomes each. The polynomial degree may be large.
+
+After deletion the prefix errors are below $2L$, at least $3U/4$ slots per family survive, and the change in each kernel sum is below $N/32$. Sections~\ref{sec:3} and 5 now apply, using the absolute row sum bound in place of the mass test. This proves Lemma~\ref{res:4}.\hfill$\square$
+
+\lead{Proof of Theorem~\ref{res:1}(c).}
+When $n_i=n$ we have $d\le(enr)^t$ even for a down-set, with $r=m/t$. For $r$ above an absolute $R_0$, $V=n^m\ge Md$ uniformly since $r\log n$ dominates $\log(2C)+(5/2)\log(enr)$. Otherwise $J_*\le3^m\le3^{R_0t}$. Choose $C_2\ge\max(C,C_1 3^{R_0})$. The two-sided size requirement itself then implies the hypothesis of Lemma~\ref{res:4}. This proves (c).\hfill$\square$
+
+\clearpage
+\secname{12}{A sharper bound by tree contrasts}
+\noindent
+Suppose the alphabet size $n$ is common to all columns. Keep the down-set of Section~\ref{sec:1}, with $r=m/t$ and $d=\sum_{A\in\mathcal H}(n-1)^{|A|}$. We now replace the contrasts, the rounding bound and the treatment of collisions in small spaces.
+\result{Theorem}{5}{}
+Let $b=\lceil\log_2(2n)\rceil$ and put
+\[
+         M_*=\left\lceil C_*^t\,d\,(rb)^{t/2} b\right\rceil
+\]
+for a sufficiently large constant $C_*$. For every $n^t\mid N$ with $\min(N,n^m-N)\ge M_*$ there is a deterministic construction of a simple array of size $N$ in polynomial bit time in $mN$. For the complete strength-$t$ family a sufficient threshold is
+\[
+                   (C'\,r^{3/2}n\sqrt b)^t b.
+\]
+The statement concerns prescribed sizes. This construction uses no factorization of the alphabet.
+
+\lead{Replacing the cycle.}
+Index the symbols as vertices of a binary heap with root 1 and parent $\lfloor j/2\rfloor$ for $j>1$. For each edge oriented from parent to child, use the child point mass minus the parent point mass. The dual contrast is the indicator of the child's subtree minus its uniform mean. Their pairing is exactly the identity matrix since just one edge crosses each subtree cut. This proves independence and spanning. Products on a face give the same triangular repair as before, including integrality after lower faces are fixed.
+
+Use the two signs of every product of edges and $U$ slots of each sign with independent exterior words. At a tuple $a\in X_A$ the initial expected count on that face from its own slots is $U\prod_{i\in A}\deg(a_i)$, before exterior factors. Add
+\[
+                     U\left(3^{|A|}-\prod_{i\in A}\deg(a_i)\right)
+\]
+independent single-row slots at that tuple with uniform exteriors. These never switch. The initial expected counting measure is $B\nu$, where
+\[
+       B=U\sum_{\varnothing\ne A\in\mathcal H}3^{|A|}n^{|A|}
+               \le6^t dU .
+\]
+Each fixed slot has just one candidate, so after deletions the number of candidates is at most $2B_*$ in the notation of Section~\ref{sec:3}. The full candidate measure is bounded in expectation by $2B\nu$, sufficient for every collision and kernel estimate. Prefix tests and retention quotas are needed only for switching families.
+
+\secname{13}{Column norms and rounding}
+\noindent
+For a fixed symbol at most $\lfloor\log_2 n\rfloor$ child subtrees contain it. The sum of subtree probabilities is also at most $\lfloor\log_2 n\rfloor$, by averaging this observation. Hence the sum of squares of centered contrasts at one symbol is at most $2\lfloor\log_2 n\rfloor$, since $(b-p)^2\le b+p$ for binary $b$. Tensoring shows that the squared norm of any column of the moment matrix is at most
+\[
+ k=\sum_{s=0}^t\binom ms(2\lfloor\log_2 n\rfloor)^s\le(2er\log_2 n)^t .
+\]
+
+\thm{Rounding claim.}
+For a rational matrix with $d$ rows, at most $d$ fractional variables and absolute entries at most one, rational fractional parts and a rational squared column norm bound $k\ge1$ permit rational deterministic rounding with row errors $O(\sqrt q\log(2d/q))$, $q=\min(k,d)$. We give a direct variant of Section~\ref{sec:6}. For comparison, the deterministic Koml\'os bound of Levy, Ramadas and Rothvoss \cite[Theorem 4]{lrr} concerns signing columns of Euclidean norm at most one. Here we keep the weights across early phases to obtain the stated dependence on $d/q$ for fractional rounding.
+
+\lead{Early phases.}
+For phases starting with $s>q$, $s\ge16$, retain the same weights across phases. Use $\eta=1/(8s)$, $\lambda=1/\lceil\sqrt q\rceil$ and a common rounding grid $1/(64d^3)$. In addition to the weighted gradient and weights at least $8\Phi/s$, impose orthogonality to each original row whose squared norm on the $s$ columns exceeds $8q$. There are at most $s/8$ such rows, by summing column norms. Opposite rows need only one constraint. The remaining rank on movable coordinates is at least $s/8$. The weighted projected trace is at most $8q\Phi$. Thus one can choose the same scaled projection direction with
+\[
+                  \sum_a w_a(a\cdot v)^2\le64q\Phi/s.
+\]
+With the same multiplicative update, $|y_a|\le1/8$ and total weight grows by at most $1+65\eta^2/s$ per step. Hence each phase costs a constant factor. Across $O(\log(2d/q))$ phases $\Phi\le2d(2d/q)^{O(1)}$. Heavy weights stay fixed and a light update gives at most $17\Phi/s$, so each individual weight is at most $(2d/q)^{O(1)}$. Taking logarithms bounds the total movement error by $O(\sqrt q\log(2d/q))$. Endpoint snapping adds $O(1)$ per phase.
+
+\lead{Late phases.}
+From $s\le q$ onward use the original resetting algorithm. Its phase bounds sum to $O(\sqrt q\log(2d/q))$ by geometric decrease. Fewer than 16 final variables have bounded cost. The rational grid and determinant arguments of Section~\ref{sec:6} still apply. The treatment of small column norms refines the dependence on $d/q$ here without requiring a general signing theorem.
+
+\secname{14}{Sizes and simple arrays}
+\noindent
+If $q=k\le d$, then $k\ge\binom mt\ge r^t$ and $d\le(enr)^t$, whence $\log(2d/q)=O(t\log(2n))$. If $q=d$ the logarithm is constant. Thus the rounding error, including adjustment of the total, is at most
+\[
+                    (C\sqrt{r\log(2n)})^t\,t\log(2n).
+\]
+Take $U=\lceil K_0^t(rb)^{t/2} b\rceil$, $M_0=D^t dU$ with $D=2^{20}$ and then $K_0$ sufficiently large. This makes the last error less than $U/4$ and $M_0\ge2^{14t}B$. All ceilings can be computed by integer comparisons.
+
+\lead{Large spaces.}
+Whenever $V=n^m\ge M_0d$ and $M_0\le N\le V/2$, apply Sections~\ref{sec:3}--\ref{sec:5} with the new slots and rounding. The kernel and prefix exponents are bounded below by constant multiples of $N/(2^td)$ and $U/4^t$, respectively, and dominate the logarithms of the test counts by $d\le(enr)^t$, $\log r=O(\sqrt r)$ and $b\ge\log n$. The collision terms use only the upper bound $2B\nu$ and $B/L\le8\cdot12^t d$ where $H=2^t$, $L=U/(8H)$. Omitting capacities and collision tests proves the repeated-row version for every admissible $N\ge M_0$ without any space requirement.
+
+\lead{Small spaces.}
+If $V<M_0d$, then $r$ is bounded in terms of $K_0,D$. Indeed $V=n^{rt}$ and $M_0d\le2(DK_0e^2)^t r^{5t/2}n^{2t} b^{t/2+1}$. Hence $J_*\le3^m\le C_0^t$ for an absolute constant $C_0$, with $J_*$ from Section~\ref{sec:10}. Increasing $C_*$ ensures $M_*\ge M_0$ and $BJ_*/V\le1/(2048H^2)$ whenever $V\ge2M_*$. Enumerate $X$ since $V<M_0d\le N^2$. As in Section~\ref{sec:10} use $\mu=\nu$, and keep the independent tests for the initial kernel, all prefixes and the absolute row sums on the full candidate list. Their combined expected cost is below $1/2$. In particular the row sum test uses $\EE\sum_j\sum_{y\in F_j}|K(x,y)|\le2BJ_*\le V/256$.
+
+\lead{One-sided deletion.}
+Order all slots in advance. Delete a slot if any of its candidates meets any candidate of an earlier slot, even one already deleted. Use the two kinds of weight $w_j\in[0,1]$ from Section~\ref{sec:10}, with family tests only on switching slots. Write $I_{jk}$ for intersection of the full candidate sets. For family weights require deleted weight below $T=L/4$, and for kernel weights require it below $T=N/(32Hd)$. These are the same thresholds as in Section~\ref{sec:11}. They guarantee prefix error below $2L$, retention of at least $3U/4$ switching slots per family and kernel change below $N/32$.
+
+\secname{15}{Controlling losses as slots are chosen}
+\noindent
+For each test let $Y_j=w_j\mathbf1_{\{\exists k<j:I_{jk}=1\}}$. Given the first $j-1$ slots let $b_j$ be its conditional expectation. On every path,
+\[
+ \sum_j b_j\le\sum_k R_k,\qquad
+ R_k=\sum_{j>k}\EE_j(w_j I_{jk}\mid F_k),
+\]
+where the expectation integrates a fresh slot $j$ alone. Thus the $R_k$ are independent. Each is bounded by $\rho=2HB/V\le1$ by fixing $F_k$ and summing expected candidate counts. Similarly $\sum_k\EE R_k\le\rho\sum_j\EE w_j$ by conditioning instead on slot $j$. This is at most $T/16$ for either test, using $\sum\EE w_j\le U$ or $2BJ_* /(Hd)$, respectively, and $BJ_*/V\le1/(2048H^2)$.
+
+\lead{Two potentials per test.}
+Use the conditional expectation of the first expression and the current value of the second, where $s$ slots have been exposed:
+\[
+  2^{-\lfloor T/4\rfloor}\prod_k(1+R_k),\qquad
+  2^{-\lfloor T/2\rfloor}\prod_{j\le s}\frac{1+Y_j}{1+b_j}.
+\]
+The first has initial expectation at most $2\exp(-(\log 2)T/4+T/16)$. The second is a positive martingale. At termination the first being below one implies $\sum b_j<T/4$ by $1+u\ge2^u$ on $[0,1]$. If $\sum Y_j\ge T$ the second is then at least $2^{T/2}e^{-T/4}>1$. Thus the desired bounds hold when the total potential is below one.
+
+There are $O(M_0 d)$ tests with $T\ge U/(32H)$. Their joint initial cost is below $1/2$ for large $K_0$. At each step choose a whole exterior minimizing the sum of all current potentials. Its average is the previous sum, by independence for the first group and the martingale identity for the second. Computing $b_j$ needs only a scan of the possible current slot against the exposed history. Each $R_k$ and its mean use at most two slots. All sums, products and divisions have polynomial bit length and are computed over the enumerated space. Thus the exponent of the polynomial time bound is absolute. Taking complements finishes the theorem.\hfill$\square$
+
+\lead{Distances at a chosen size.}
+For the usual strength-$t$ family use the repeated-row version at the first admissible size at least $M_0$. Apply the label transformation in Sections~\ref{sec:7}--\ref{sec:8} with $h$ from Theorem~\ref{res:2}. As $r\to\infty$ it gives the same distance guarantee with
+\[
+ \log N\le t\log n+\tfrac32 t\log r+
+     O\big(t\log\log(4nr)+th\log(2nr)/r\big).
+\]
+Indeed the input length has logarithm $\Theta(t\log(2nr))$, so Section~\ref{sec:8} applies uniformly. This corollary permits the transformation to increase the size.
+
+\clearpage
+\secname{16}{Simultaneously prescribing size and distance}
+\noindent
+Throughout Sections~\ref{sec:16}--\ref{sec:22} we take the complete strength-$t$ family on $n$ symbols, set $r=m/t$ and use \textbf{binary logarithms}. Write $J=\log(2nr)$ and $N=\lambda n^t$ for a positive integer $\lambda$.
+
+\result{Theorem}{6}{}
+There are absolute constants $C$ and $r_0$ with the following property. Suppose $r\ge r_0$ and $4\le h\le\sqrt r$ is integral. If
+\[
+\begin{aligned}
+ \log N&\ge t\big(\log n+\tfrac32\log r+2\log h+C(\log J+hJ/r)\big),\\
+ \log N&\le
+ \begin{cases}
+ m\log n/(8h)& n\ge16h^2,\\
+ m\log n/(64h^2)& n<16h^2,
+ \end{cases}
+\end{aligned}                                                    \tag{2}\label{eq:2}
+\]
+there is a deterministic construction in $(mN)^{O(1)}$ bit time of a simple array with exactly $N$ rows satisfying
+\[
+                |d_H(x,y)/m-(1-1/n)|<1/h
+\]
+for all different row indices. The exponent is absolute. The algorithm tests integer conditions in Sections~\ref{sec:17}--\ref{sec:18}, without needing the asymptotic cutoffs.
+\par The interval in \eqref{eq:2} may be empty. For example, with $n=2$ and $h=\sqrt r$ integral, its upper bound on $\log N$ is $t/64$, whereas admissibility requires $\log N\ge t$.
+\result{Corollary}{7}{}
+For every $\epsilon>0$ and every fixed rational $0<\delta<\min(\epsilon/2,1/2)$, for sufficiently large $r$ every multiple of $n^t$ in
+\[
+        n^{(1+\epsilon)t}r^{(3/2+\epsilon)t}\le N\le n^{m/(64r^{2\delta})}
+\]
+is attainable with distance error below $2r^{-\delta}$. Indeed $h=\lfloor r^\delta\rfloor$ satisfies $2\log h\le2\delta\log r$ and $\log J+hJ/r=o(J)$ uniformly. The slack at the lower end is at least $\epsilon\log n+(\epsilon-2\delta)\log r$ per unit of strength before the $o(J)$ term. Also $h>r^\delta/2$ for sufficiently large $r$. The upper endpoint meets either test in \eqref{eq:2}. The ratio of the logarithms of the endpoints tends to infinity, since $r^{1-2\delta}/\log(2r)\to\infty$. Use integer powering to compute $h$.
+
+\lead{Why a separate range is needed.}
+If the distance error is below $1/h$, projection onto any $\lceil m(1/n+1/h)\rceil$ positions must be injective. Otherwise two rows agree on too many positions. Thus even a simple array in the two-sided size range of Theorem~\ref{res:5} need not admit the distance guarantee. The proof below uses only the repeated-row version of Section~\ref{sec:14}.
+
+\secname{17}{Two coprime expansions}
+\noindent
+For an alphabet $q\ge2$ write
+\[
+ b_q=\lceil\log(2q)\rceil,\quad d_q=\sum_{j=0}^t\binom mj(q-1)^j,\quad
+ M_q=D^t d_q\left\lceil K^t(rb_q)^{t/2}b_q\right\rceil .
+\]
+Here $D=2^{20}$ and $K$ is a sufficiently large fixed integer as in Section~\ref{sec:14}. By the list construction there, for every integer $s\ge L_q=\lceil M_q/q^t\rceil$ we can produce a list of $sq^t$ rows of strength $t$, allowing repetitions, with no upper bound on $s$. By $d_q\le(eqr)^t$,
+\[
+                     L_q\le (C r^{3/2}\sqrt{b_q})^t b_q.          \tag{3}\label{eq:3}
+\]
+The following transfer also works with any other constructive list threshold in place of $L_n$.
+
+\lead{Choose both expansions from the requested size.}
+Set $T=\lceil\log N\rceil$ and $B=\min(m,32hT)$. For $p=2,3$ let
+\[
+ Q_p=p^{v_p}\ge 64h\,2^{\lceil32hT/B\rceil}
+\]
+be the smallest such power. Put $d_p'=t v_p+\lceil\log_p(4\binom Bt)\rceil$ and $D_p=p^{d_p'}$. Require
+\[
+           \lambda\ge L_n(D_2+D_3)+D_2D_3.                       \tag{4}\label{eq:4}
+\]
+Also require $N^{8h}\le n^m$ if $n\ge16h^2$, and $(2N^2)^{16h^2}<n^m$ otherwise.
+
+\lead{Split the index.}
+Subtract $L_n(D_2+D_3)$ from $\lambda$, obtaining $F$. As $\gcd(D_2,D_3)=1$, solve $D_2x\equiv F\bmod D_3$ with $0\le x<D_3$. Then $y=(F-D_2x)/D_3$ is a nonnegative integer. Set $\lambda_2=L_n+x$, $\lambda_3=L_n+y$. Produce two input lists of sizes $S_p=\lambda_p n^t$. Repeating each row of list $p$ exactly $D_p$ times would give $N$ rows. We now modify all the copies while preserving the strength.
+
+\lead{Block labels.} Within each group abbreviate $Q_p,v_p,d_p',D_p$ as $Q,v,d',D$, respectively. Choose $B$ independent uniform matrices $G_j$ of size $d'\times v$ over $\F_p$ and independent uniform vectors $u_{ij}\in\F_p^v$ for each list row $i$ and short position $j$. The short labels are
+\[
+              zG_j+u_{ij},\qquad z\in\F_p^{d'} .
+\]
+Since $N\ge n^t$, we have $T\ge t$ and $B\ge t$. For any $t$ short positions require the juxtaposed matrices to have column rank $tv$. The expected count of failures, by a union bound over nonzero relations, is at most $\binom Bt p^{tv-d'}\le1/4$. This rank condition guarantees the required joint uniformity at every input index, even after adding its arbitrary shifts.
+
+For any distinct $(i,z),(i',z')$ in a group the count of equal short labels is binomial with parameters $B,1/Q$. For $i=i'$ this uses $z-z'\ne0$ and independent matrix columns. Otherwise the independent shifts suffice. With $k=\lceil B/(8h)\rceil$, the probability of $k$ or more equalities is at most
+\[
+             \binom Bk Q^{-k}\le (8eh/Q)^k\le 2^{-4T}.
+\]
+
+\secname{18}{Choosing all distances together}
+\noindent
+Since $S_p D_p\le N$, the expected total count of failed rank and pair tests in each group is below one. Repeat the labels periodically through length $m$. Fewer than $k$ short agreements imply fewer than $(B/(8h))\lceil m/B\rceil\le m/(4h)$ forced comparisons. Write $c_j(i,z)$ for these extended labels.
+
+\lead{Exact minimization.}
+Expose one scalar column of a matrix at a time, that is, all $d'$ entries of one column. Then expose shift scalars individually. Rank probabilities use the rank recursion of Section~\ref{sec:7} with field size $p$. For a fixed pair, a scalar comparison is either decided or has equality probability $1/p$ because it is a nonconstant affine form of the remaining uniform variables. For that pair the scalar comparisons use disjoint random variables in distinct scalar positions. Thus block probabilities follow by multiplication, and the tail for the count of equal blocks follows by convolution of $B$ Bernoulli laws. Pair tests need no independence from the rank tests. Minimize the sum of the exact conditional failure probabilities after each decision.
+
+On passing \eqref{eq:4}, $Q\le D\le N$, and $\binom Bt\le D$. There are $D$ choices per matrix column. The rank and collision probabilities have denominators dividing $p^{Bv(d'+S_p)}$, the size of the original finite probability space. All arrays of entries, rank tests and pairs can be scanned explicitly in polynomial bit time. This version uses only the two prime fields for labels.
+
+\lead{Shifts.}
+For each group $p$ and each physical position $j$, use a separate table $f_{p,j}:\F_p^{v_p}\to\Z/n$. From row $i$ in list $p$ produce the rows indexed by $(i,z)$ with entries
+\[
+                   x_{ij}+f_{p,j}(c_j(i,z))\pmod n.
+\]
+For any $t$ positions, the joint law of their tags under uniform $z$ is independent of $i$, since the distinct short positions give independent uniform symbols. Thus each group's output has uniform marginals for any tables. Their union with multiplicity has the required index.
+
+\lead{Uniform random table entries.}
+Draw every table entry independently and uniformly modulo $n$. Between groups no comparison is forced. Within groups at most $m/(4h)$ comparisons are forced. At the other $v_0$ positions the agreements are independent Bernoulli trials of mean $1/n$. Failure requires deviation at least $3m/(4h)$ from $v_0/n$. The two-sided probability is at most $2n^{-m/(16h^2)}$ by Section~\ref{sec:8}, using $D(1/n\pm s\Vert 1/n)\ge s^2\ln(n)/4$ in natural units.
+
+When $n\ge16h^2$ only the upper tail is possible. At least $k=\lceil3m/(4h)\rceil$ free agreements are needed. Their probability is at most $\binom mk n^{-k}\le(4h/n)^k\le n^{-3m/(8h)}$. Either size test makes the expected number of bad pairs less than one.
+
+Fix entries one at a time to minimize this expectation over \emph{all} pairs. A partially exposed comparison at distinct entries still has agreement probability $1/n$ when either entry is free. Different positions use independent entries. Exact binomial tails therefore suffice. At termination there is no bad pair, which also proves simplicity.
+
+\secname{19}{Uniform bounds for the block construction}
+\noindent
+For the smaller alphabet branch \eqref{eq:2} implies $(2N^2)^{16h^2}\le 2^{16h^2}n^{m/2}<n^m$, since $N\ge2$ forces $m\log n\ge64h^2$. For the larger alphabet branch it gives $N^{8h}\le n^m$ directly.
+\lead{Verification of \eqref{eq:4}.}
+Let $u=T/t\ge J$. We have $B/t\le32hu$ and $32hT/B=\max(1,32hu/r)$. Consequently for each group
+\[
+                  D_p\le\big(C_1 h^2 u\,2^{32hu/r}\big)^t.
+\]
+Since $h^2\le r$, the product $D_2D_3$ uses at most $r^t h^{2t}$ for the two powers of $h^2$. From \eqref{eq:3} and $b_n\le2J$ we obtain
+\[
+ L_n(D_2+D_3)+D_2D_3
+ \le \big(C_2 r^{3/2} h^2 u^{5/2} 2^{64hu/r}\big)^t .
+\]
+Write $y=(\log N)/t$, so $u\le y+1$. It suffices that
+\[
+ y-\tfrac52\log(y+1)-64h(y+1)/r
+ \ge \log n+\tfrac32\log r+2\log h+\log C_2 .
+\]
+The left side increases for $y\ge J$ and large $r$. At the lower endpoint in \eqref{eq:2} divided by $t$ we have $y\le4J$ for any fixed $C$ and sufficiently large $r$, uniformly. The two subtractions are then bounded by an absolute multiple of $\log J+hJ/r$. Choose $C$ larger than required by this bound and the additive constant. This proves \eqref{eq:4} and the size assertions.
+
+\lead{Implementation.}
+All tests at the beginning of Section~\ref{sec:17} can be made by integer comparisons, using powering for the ceiling logarithms. The size of each list is at most $N$. All field elements for labels are tuples over a prime field of order two or three. Directly enumerate the $t$-subsets of $B$ positions by increasing tuples. Section~\ref{sec:18} bounds the sizes of the loops and probability denominators. In the final shift stage each pair has a probability with denominator dividing $n^m$. There are at most $2mN$ table entries and $n\le N$ choices per entry. Repeated scans of the lists and tables cost a polynomial in $mN$. This finishes the proof of Theorem~\ref{res:6}.\hfill$\square$
+
+\lead{Two uses of labels.}
+Sections~\ref{sec:7}--\ref{sec:9} allow all $r$ and pay for a single expansion by choosing the final size. Here the split in \eqref{eq:4} pays for two expansions out of a prescribed index. The pair tests constrain only comparisons used by the output. Their contribution to the lower bound is $2t\log h$ up to terms independent of $h$ and a term of order $thJ/r$. The restriction $h^2\le r$ in the proof of \eqref{eq:4} absorbs the second copy of $h^{2t}$. The argument gives no optimality assertion for this cost.
+
+\secname{20}{An index bound independent of the alphabet}
+\noindent
+Let $n=ab$ where $b$ is the product of the exact prime powers $p^v\Vert n$ with $p^v\ge m$. Use $b=1$ for the empty product. In this section $a$ denotes the remaining alphabet factor.
+
+\result{Theorem}{8}{}
+For $a=1$ all $1\le\lambda\le n^{m-t}$ admit a simple array. For $a\ge2$ a sufficient condition is
+\[
+ \min\{\lambda,n^{m-t}-\lambda\}
+       \ \ge\ (C r^{3/2}\sqrt{b_a})^t b_a,\qquad b_a=\lceil\log(2a)\rceil. \tag{5}\label{eq:5}
+\]
+In particular $(C' r^{3/2}\sqrt m)^t m$ suffices uniformly in $n$. The constructions take deterministic $(mN)^{O(1)}$ bit time. No distance claim is needed here.
+
+\lead{The elementary reduction.}
+The factor $a$ divides $\operatorname{lcm}(1,\ldots,m)$, of logarithm $O(m)$. Indeed between $k$ and $2k$ each prime exponent in the lcm increases by at most one. Each increasing prime divides $\binom{2k}k$ by the factorial valuation formula at the newly covered prime power. Iterating at powers of two and rounding $m$ up proves the bound.
+
+There is an index-one strength-$t$ array over $b$. In each field factor evaluate all polynomials of degree below $t$ at $m$ distinct points and take the product, using a singleton when $b=1$. Any $t$ positions determine the input by interpolation. View the resulting array as a graph over its first $t$ positions. Translating the last $m-t$ positions through all shifts modulo $b$ partitions $[b]^m$ into $L=b^{m-t}$ disjoint index-one classes. For $t<m$ see \cite[Theorem 2.5]{wang} and \cite[Theorem 2]{ez}, after permuting coordinates. When $t=m$ there is only one class. This proves the $a=1$ assertion by using any $\lambda$ classes.
+
+\lead{Using a free color.}
+For $a\ge2$ set $\mu=\min(\lambda,n^{m-t}-\lambda)$ and $s=\mu a^t$. Seek $s$ distinct points of $[a]^m\times[L]$ with index $\mu$ on the first $m$ coordinates. Pair each such word with the whole $b$-class specified by its color. Each $t$-pattern over $ab$ then occurs $\mu$ times, and the rows are distinct. If $\mu<\lambda$, take the complement in $[n]^m$, affordable since $n^m<2N$.
+
+Trial division of $n$, construction of the component fields by the enumeration in Appendix~\ref{sec:D} and expansion of only the chosen classes all fit the claimed budget. In particular a color needs only $O(m\log n)$ bits. The proof works as well with another factorization if an index-one array for $b$ is supplied or computable within budget, retaining \eqref{eq:5} with the corresponding $a$.
+
+\secname{21}{Why the color extension works}
+\noindent
+The hypothesis in Theorem~\ref{res:5} tests every singleton. Here the color is completely untested. If $L\ge s$, take the repeated-row list from \eqref{eq:3} and assign distinct colors by row number. Otherwise put $V'=a^m L$. We have $s\le V'/2$, and \eqref{eq:5} ensures $s\ge\lceil C_*^t d_a(rb_a)^{t/2} b_a\rceil$ as required in Theorem~\ref{res:5}. The proof there extends as follows.
+
+\lead{Moments and slots.}
+Pull back every test to the enlarged product, keeping the same $m,t,r,d_a$. The reproducing kernel is independent of color and all uniform averages of functions of the original coordinates are unchanged. In particular the second moments, the absolute kernel bound $J_*$ and the rounding argument are unchanged. In every slot, including each filler, include a fresh uniform color in the exterior. It is shared by all corners and is unchanged by a switch. Consequently the expected initial and candidate measures acquire exactly the independent uniform color factor. A collision requires equality of the full colored words. All estimates using a point mass of the uniform measure now use $1/V'$.
+
+\lead{Size regimes.}
+In the large regime $V'\ge M_a d_a$ carry the factor $L$ in the unused suffix capacity of every original prefix. Extend by the color last and compress once more. The joint moment rank remains at most $d_a^2$. Each extension has at most $\max(d_a,L)(d_a^2+2s)$ columns. The collision and excluded-mass tests of Sections~\ref{sec:3}--\ref{sec:5} use full equality and the enlarged uniform measure. The extra conditional averages range over $L<s$ colors. In the small regime $V'<M_a d_a$, the inequality $a^m\le V'$ still forces bounded $r$ as in Theorem~\ref{res:5}, so $J_*\le3^m$ suffices. The deletion argument there uses independent slots, the expected candidate measure bound and the cap on corners per slot, all valid with color. The space has $V'<s^2$ words. In both regimes the denominator arguments of Appendices~\ref{sec:A}--\ref{sec:D} use $V'$ in place of $V$. If $L=1$, simply omit the color. These observations prove the colored assertion and Theorem~\ref{res:8}.\hfill$\square$
+
+\lead{Scope.}
+At fixed $m,t$ and sufficiently large $n$, existence for every feasible index already follows from index-one existence for transversal designs \cite{moh}, restated for arrays in \cite[before Theorem 2.12]{wang}, and the graph partition \cite[Theorem 2]{ez}. For $t=1$ take the constant words as the initial class, and for $t=m$ take the full space. The quantitative question here concerns growing parameters and deterministic generation. Even without a large field factor, \eqref{eq:5} applies with $a=n$.
+
+\secname{22}{A classical shortcut for large factors}
+\noindent
+Suppose $h\ge4$, $k=\lceil m/h\rceil\ge t$ and $b>h$ in Section~\ref{sec:20}. Take $L_1=1$. Then the following sufficient range for distance error below $1/h$ follows from the classical resolvable-array construction and the list input.
+\[
+                     \lambda\ge L_a,\qquad N\le b^k .             \tag{6}\label{eq:6}
+\]
+Indeed take a list of $\lambda a^t$ rows over $a$, using the constant list for $a=1$. For each field factor of $b$, nest the evaluation codes of degrees below $t$ and below $k$. Group the latter code by the coefficients of degrees $t$ through $k-1$. Taking products yields $b^{k-t}$ disjoint strength-$t$ classes of index one inside an index-one strength-$k$ array over $b$. Give every list row its own class, possible by \eqref{eq:6}, and expand as in Section~\ref{sec:20}. Distinct output rows agree on at most $k-1$ positions because their words over $b$ differ and belong to that strength-$k$ array. Both their agreement fraction and $1/n$ lie in $[0,1/h)$. Number classes by mixed-radix digits of the high coefficients. Only selected classes are generated, preserving polynomial bit time.
+
+For instance, if $\log n\ge C_4m$ for a sufficiently large absolute constant, then $b\ge\sqrt n$ by the lcm estimate. In this regime, for $r\ge h\ge4$, the lower index cutoff $(C' r^{3/2}\sqrt m)^t m$ suffices up to $N\le n^{m/(2h)}$.
+
+\lead{Prior scope.}
+For $t<k$ the partition in \eqref{eq:6} follows from the resolvability interpretation of an augmented array \cite[Theorem 1.3]{wang}. See Stinson \cite[Theorem 4.3]{stinson} for the field construction and \cite[Theorems 1.7 and 2.1]{wang} for the construction and product rule. When $t=k$ a single class suffices. At fixed $m,t,k$ with $t<k$, Wang et al.\ \cite[Theorem 2.12]{wang} give such partitions over every sufficiently large alphabet. Apply this partition directly over $n$ symbols and take any $N/n^t$ classes. This works for sufficiently large $n>h$ and $N\le n^k$ divisible by $n^t$, regardless of the factorization in Section~\ref{sec:20}. It gives no uniform thresholds or bit bounds for Theorem~\ref{res:6}.
+
+\secname{23}{Comparison and scope}
+\noindent
+Ray-Chaudhuri and Singhi discuss signed arrays and existence at large index \cite[Theorems 1.1 and 1.2]{rs}. See also the corrigendum \cite{corr}. Rosenberg gives a large-index bound \cite{ros}, and Ray-Chaudhuri and Zhu study signed arrays \cite{rz}. Nonnegative multiplicities can still exceed one.
+
+The signed change on $A$ has zero marginals through order $|A|-1$ and deliberately changes the $A$-margin. We must control the number of changes, the exterior words and the competition for available points to obtain a set of the specified size. This is why both the prefix estimates and the kernel estimates enter the argument.
+
+For the complete strength-$t$ family with equal levels, Theorem~\ref{res:1}(c) applies throughout the range
+\[
+ \min(N,n^m-N)\ge C_2^t\left\lceil
+       \left(\sum_{i=0}^t\binom mi(n-1)^i\right)^{3/2}\right\rceil,
+             \qquad n^t\mid N .
+\]
+Kuperberg, Lovett and Peled \cite[Theorems 1.1 and 1.2]{klp} prove existence and give an asymptotic count for sets of rows at admissible sizes sufficiently far from both ends. The sixth power of the dimension occurs in a sufficient condition for their general local limit theorem \cite[Theorem 4.1]{klp}, alongside basis parameters and logarithms. We construct one array. Our rounding argument uses the square-root order familiar from discrepancy theory \cite[Corollary 2]{lrr}. Our projection argument uses only finite-dimensional linear algebra.
+
+Harvey and Sahami \cite[Theorems 1 and 10, Section 7]{hs} give a deterministic whole-array construction allowing repeated rows. Their formal Theorem~10 treats $m,n,t\ge2$ with $t\le m$. Our equal-alphabet algorithm can also be used as a separate change of a list into a simple array by the label method of Sections~\ref{sec:7}--\ref{sec:8} whenever \eqref{eq:1} holds for the list. Only its uniform marginals and length are used. For an arbitrary input length, the test count has logarithm $O(T+t\log h)=O(\log(SQ^d))$ in Section~\ref{sec:7} notation, giving polynomial time in the transformed output length. This covers a broader class of inputs than lists obtained by rounding.
+
+\lead{Disjoint sets and equal weights.}
+Resolving one array into smaller ones and using the classes in a larger design is classical \cite[Theorem 1.3]{wang} \cite[Theorems 2 and 3]{ez}. For fixed $m,t$, sufficiently large alphabets already allow every feasible index by Section~\ref{sec:21}. The question here concerns explicit bounds when all parameters may grow. A distribution supported on a small number of words may give exact projections with unequal weights. Clearing denominators may introduce both large indices and repeated rows.
+
+\lead{Scope of the answer to Harvey and Sahami.}
+Theorem~\ref{res:2} constructs a simple array for the parameters of \cite[Section 7, Question 1]{hs}, with size $(nm/t)^{O(t)}$ and deterministic time polynomial in its explicit length. It need not select a subset of the original rows. A duplicate-free array indexes distinct functions, but the whole-array construction does not provide the fast initialization and evaluation interface of their hashing theorem. Theorem~\ref{res:6} also prescribes the index over a restricted range. None of the algorithms asserts a counting asymptotic.
+
+\lead{Companion manuscript.}
+A separate manuscript, \emph{Stateless hashing from algebraic geometry codes over growing fields}, studies the local sampling and evaluation questions of Harvey and Sahami. The constructions here require no results from that manuscript.
+
+\appendix
+\clearpage
+\secname{A}{Scope and size accounting}
+\noindent
+We account for the actual number $N_{\rm out}$ of rows emitted. The exponent in $(mN_{\rm out})^{O(1)}$ is absolute throughout. No general linear programming routine is needed.
+
+\lead{Input convention.}
+Take $m\ge1$, $n_i\ge2$, canonical binary integers, and the down-set specified by a list of distinct maximal faces, each an $m$-bit mask, covering all coordinates. For the complete strength family it suffices to supply $t$ instead of the masks. We consider inputs satisfying the respective size and divisibility promises. Redundant input padding would have to be charged separately.
+
+The following accounting in Appendices~\ref{sec:A}--\ref{sec:C} concerns the rounding and repair routines in Sections~\ref{sec:1}--\ref{sec:15}. For each call use its own alphabet, dimension and size. The expansion and factorization procedures have separate budgets in Sections~\ref{sec:17}--\ref{sec:22}. In particular Section~\ref{sec:20} can output an index-one array with $N_{\rm out}<d$ or the whole space without ever invoking rounding.
+
+Within a rounding call let $N$ denote the size constructed before any final complementation and $V=\prod_i n_i$. For lists use $N=N_{\rm out}$. For sets use $N=\min(N_{\rm out},V-N_{\rm out})$. In the latter case if complementation is used, enumerating $V<2N_{\rm out}$ words is affordable. In either rounding routine $H=2^t$, $m$, every $n_i$ and $|\mathcal H|$ are bounded by the moment dimension $d\le N$. Thus $\log V=O(m\log N)$. The actual output uses $N_{\rm out}\sum_i\lceil\log_2 n_i\rceil$ bits plus a header.
+
+\lead{Generate the specified faces only.}
+Enumerate the subsets of each input mask, then remove duplicates. This gives at most $dH$ intermediate masks. For the complete strength family use increasing index tuples. Form the union family by taking pairwise unions. There are at most $d^2$ union faces and at most $d^2$ symbol tuples per union face since $n_A\le d$ on original faces. The full zero-one marginal matrices thus have at most $d^4$ rows. Their ranks are bounded by $d$ and $d^2$, respectively, by the tensor decomposition in Section~\ref{sec:2}.
+
+Scanning all subsets through size $t$ would be unsafe. For example take $m=2^t$ binary coordinates and specify just one $t$-face, all its subsets and the other singletons. Then $d=2^t+m-t$ and the least admissible size above the main list threshold is polynomial in $m$. Yet $\binom mt\ge(m/t)^t$ exceeds every fixed polynomial in $m$.
+
+\secname{B}{Exact compression with upper bounds}
+\noindent
+A feasible vector will always be available. A procedure that tests only whether coordinates can be fixed to zero is insufficient. In $x+y=3/2$, $0\le x,y\le1$, neither variable can vanish and the two columns are dependent. Instead work only on coordinates strictly between their bounds, allowing infinite upper bounds.
+
+\lead{Move to a boundary.}
+Use the zero-one marginal matrix, including the constant row. If its interior columns are dependent, select an independent subfamily and a further column in its span. Solve on pivot rows and multiply through by the absolute pivot determinant. This gives a nonzero integer null vector $g$ supported on interior coordinates. With $s$ total columns, entries have $O(s\log(2s))$ bits by the determinant expansion. The constant row ensures both signs. Write weights as $z_i/D$ with $D$ also clearing the finite caps $c_i$. Choose the least fraction $a/b$ among
+\[
+ \frac{z_i}{-g_i}\quad(g_i<0),\qquad
+ \frac{Dc_i-z_i}{g_i}\quad(g_i>0,\ c_i<\infty).
+\]
+Fix index order for all ties. Replace $z$ by $bz+ag$ and $D$ by $bD$. This preserves feasibility and permanently fixes at least one coordinate. When the remaining interior columns are independent the point is a vertex, since any two feasible points averaging to it must agree on the boundaries and hence everywhere. This takes at most $s$ steps and adds $O(s^2\log(2s))$ bits to the denominator.
+
+\lead{Reference measure.}
+Start with denominator $2N$. On extension by coordinate $i$, multiply it by $n_i$ and copy each old numerator to all its children. This clears the prefix cap $\prod_{j>i} n_j/(2N)$ when present. After compression there are at most $d^2$ interior entries and at most $2N$ positive entries at their caps. Thus with $s_0=d(d^2+2N)$ the final denominator has
+\[
+                 \log D_\mu\le\log(2NV)+O(ms_0^2\log(2s_0)).
+\]
+The small-space option uses $\mu=\nu$ and $D_\mu=V$ instead.
+
+\lead{Completion.}
+Write $s=|\Omega|$. Clear the kernel system $(I-P)g=N-Z$ by $D_\mu$. Its integer coefficients are bounded by $D_\mu(1+d)$ and its right side by $D_\mu(N+Bd)$. The row sum condition gives invertibility. The determinant and all replacement determinants have $O(s(\log D_\mu+\log(2sNd)))$ bits. The resulting weights admit common denominator $D_\mu|\det(D_\mu(I-P))|$. Apply the same boundary procedure with cap one for sets to leave at most $d$ fractional entries. Current numerators never exceed $N$ times the current denominator. Reduced Gaussian elimination is polynomial here since each Schur entry is a ratio of a bordered minor and the pivot minor. Determinants can be computed by such elimination, including for Cramer's rule.
+
+\secname{C}{Conditional expectations in the two regimes}
+\noindent
+There are at most $B\le N$ slots and at most $H$ candidate words per slot, including any fixed single-row slots. In large-space conditional expectations no scan indexed by $V$ is needed beyond the explicitly generated supports. All choices minimize an exact rational sum, with ties broken by index.
+
+\lead{Independent tests.}
+A slot kernel square expands into at most $H^2d^2$ products. First multiply factors for the same exterior coordinate, shared by all corners of that slot, and only then average each unexposed coordinate. Integrating an integer product gives denominator dividing $V$. A contrast product has denominator dividing $V$, so its square after averaging has denominator dividing $V^3$. Thus $(32Hd)^2V^3$ clears each conditional quadratic factor of the kernel and prefix tests. Multiply at most $N$ such rational factors per test. The normalizing powers of two have exponents $O(N+U)$, and test counts are polynomial by the face bounds. Inter-slot coincidence probabilities have denominator dividing $V^2$. For the excluded mass, scan $\Omega$ and use denominator $VD_\mu$ before the scalar prefactor.
+
+\lead{Small spaces.}
+This branch has $V<Md$ or $V<M_0d$, hence $V<N^2$. A whole slot has at most $V$ choices. Absolute kernel sums are now obtained by enumeration. For the fixed moment in Section~\ref{sec:11} put $D_0=32HdV^2$. This clears the weighted collision sum $Y$, its original unconditional mean $\alpha$ and threshold $T_*$. In expanding the sixteenth power every monomial involves at most 32 distinct slots. Assign each distinct slot only once. A common denominator of the conditional moment potential is
+\[
+                    [D_0(T_*-\alpha)]^{16}V^{32}.
+\]
+It is positive. Enumerating monomials and their local assignments costs a fixed polynomial. Do not recenter at a conditional mean.
+
+\lead{Tree contrasts.}
+Keep every earlier original slot in the history, including those deleted. In Section~\ref{sec:15} the denominators of $Y_j,b_j,R_k,\mathbb E R_k$ divide $Hd,HdV,HdV,HdV^2$, respectively. Each $b_j$ uses the history and one fresh slot. Each $R_k$ is a function of slot $k$ only after summing over fresh alternatives. Thus in the first potential keep exposed factors and replace unexposed factors by their means. In the second use only exposed ratios. Each ratio can be written with positive numerator and denominator at most $2HdV$. No enumeration of future histories is needed. All normalization exponents in this branch are $O(N+U+V)$. Products have bit lengths bounded by the sum of factor lengths. Recomputing the sum of tests from the current assignment at each decision prevents any compounding of denominators across decisions.
+
+\secname{D}{Rounding and the label transformation}
+\noindent
+In a phase with $s$ variables the direction calculation uses at most $2d$ signed rows, the weighted gradient and the frozen coordinates. Clear denominators and extract an independent row basis $A$ for the orthogonality constraints. Compute the projection as $I-A^\top(AA^\top)^{-1}A$ with the identity used for no constraints. Test its columns by squared norms and exact weighted quadratic forms. The scaling power of two is found by integer comparisons.
+
+\lead{No growing-precision oracle.}
+Moment entries have denominators dividing $V$. Phase weights lie on a grid of spacing $1/(64s^3)$ or $1/(64d^3)$ as specified in Sections~\ref{sec:6} and 13. In resetting phases their sum is at most $2d e^{20}$. In the early tree phases it is bounded by $2d(2d/q)^{O(1)}$ with $q\ge1$. Therefore the matrix used for the projection has polynomial bit length independently of the current position. Determinant bounds give polynomial bit sizes for each projected direction and each rational step. Decide signs by exact dot products. Positions sum polynomially many rational increments, since each phase takes at most $4s/\eta^2=256s^3$ steps with $\eta=1/(8s)$. Only the grid weights, row selection and choice of sign depend on earlier positions. Square-root ceilings and all power comparisons in the parameters are integer operations. The final adjustments and slot switches use the explicit list and the specified marginal tests.
+
+\lead{When the algorithm chooses the output size.}
+For the complete equal-alphabet family, let $S_0$ be the first admissible size above or at the chosen list threshold. Both thresholds satisfy $\log S_0=\Theta(t\log(2nr))$ by $(nr/2)^t\le d\le(enr)^t$. In Section~\ref{sec:7}, when a prime-product input replaces the list, $n\ge r$ and $n^t\le S\le S_0$, so $S_0$ remains polynomial in $S$. The prime bound $R$ is used for enumeration only if $R\le S_0$ or the distance test fails. On failure $r$ is bounded and $R\le n^t C_f^{t\log_2 n}\le N_{\rm out}^{O(1)}$. Here each extra factor is at most $C_f^t$ since $p<m=O(t)$. Compute the test by integer comparisons before constructing the label field. On success its size is at most $N_{\rm out}$. For the corollary of Section~\ref{sec:15} only the eventual success regime is asserted.
+
+\lead{Representation.}
+To construct $\F_{p^v}$, enumerate the $p^v$ monic candidates and test divisibility by the monics of degrees $1$ through $\lfloor v/2\rfloor$. There are $O(p^{v/2})$ possible divisors. Existence of irreducibles in each degree is the standard finite-field theorem. Represent residues by radix digits in the power basis. All operations take polynomial bit time in the field size. For the successful label construction $Q\le N_{\rm out}$, and for Section~\ref{sec:20} every component field has size at most $n$. Consecutive indices give the required distinct message vectors by radix conversion. Sequential scans for all accesses suffice. The shift tests have common denominator $n^m$ and the rank recursion uses the bounds of Section~\ref{sec:9}.
+
+\clearpage\pdfbookmark[1]{Research tools}{tools}
+\lead{Research tools.}
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript. Lean 4 checked selected steps, including the index split in Section~\ref{sec:17}, but not the main theorems or the full bit-complexity analysis.
+
+\pdfbookmark[1]{References}{refs}
+\noindent\small Theorem and section numbers in citations refer to the linked author versions where supplied.\par\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{hs} N. Harvey and A. Sahami. \href{https://doi.org/10.1145/3618260.3649642}{Explicit orthogonal arrays and universal hashing with arbitrary parameters}. STOC 2024, 1259--1267. See \href{https://arxiv.org/abs/2405.08787v1}{author version}, Sections 2 and 7.
+\bibitem{klp} G. Kuperberg, S. Lovett and R. Peled. \href{https://doi.org/10.1007/s00039-017-0416-9}{Probabilistic existence of regular combinatorial structures}. Geom. Funct. Anal. 27 (2017), 919--972. \href{https://arxiv.org/abs/1302.4295v3}{Author version}.
+\bibitem{lrr} A. Levy, H. Ramadas and T. Rothvoss. \href{https://doi.org/10.1007/978-3-319-59250-3_31}{Deterministic discrepancy minimization via the multiplicative weight update method}. IPCO 2017, 380--391. See \href{https://arxiv.org/abs/1611.08752v3}{author version}, Theorems 1 and 4 and Corollary 2.
+\bibitem{tch} C. Bayer and J. Teichmann. \href{https://doi.org/10.1090/S0002-9939-06-08249-9}{The proof of Tchakaloff's theorem}. Proc. Amer. Math. Soc. 134 (2006), 3035--3040. \href{https://arxiv.org/abs/math/0502473v2}{Author version}.
+\bibitem{rs} D. K. Ray-Chaudhuri and N. M. Singhi. \href{https://doi.org/10.1016/0097-3165(88)90041-6}{On existence and number of orthogonal arrays}. J. Combin. Theory Ser. A 47 (1988), 28--36.
+\bibitem{rz} D. K. Ray-Chaudhuri and T. Zhu. \href{https://doi.org/10.1016/S0378-3758(96)00068-7}{Orthogonal arrays and ordered designs}. J. Statist. Plann. Inference 58 (1997), 177--183.
+\bibitem{corr} D. K. Ray-Chaudhuri and N. M. Singhi. \href{https://doi.org/10.1016/0097-3165(94)90071-X}{Corrigendum to On existence and number of orthogonal arrays}. J. Combin. Theory Ser. A 66 (1994), 327--328.
+\bibitem{ros} S. J. Rosenberg. \href{https://doi.org/10.1016/0012-365X(95)91428-S}{A large index theorem for orthogonal arrays, with bounds}. Discrete Math. 137 (1995), 315--318.
+\bibitem{ez} T. Etzion and J. Zhou. \href{https://doi.org/10.1007/s10623-021-00878-4}{Large sets with multiplicity}. Des. Codes Cryptogr. 89 (2021), 1661--1690. \href{https://arxiv.org/abs/2007.09608v1}{Author version}.
+\bibitem{moh} H. Moh\'acsy. \href{https://doi.org/10.1002/jcd.21365}{The asymptotic existence of group divisible $t$-designs of large order with index one}. J. Combin. Des. 21 (2013), 541--562.
+\bibitem{stinson} D. R. Stinson. \href{https://doi.org/10.1016/j.disc.2017.08.041}{Ideal ramp schemes and related combinatorial objects}. Discrete Math. 341 (2018), 299--307. \href{https://arxiv.org/abs/1705.06247v1}{Author version}.
+\bibitem{wang} X. Wang, L. Ji, Y. Li and M. Liang. \href{https://doi.org/10.1002/jcd.21624}{Constructions of augmented orthogonal arrays}. J. Combin. Des. 26 (2018), 547--559. Theorem numbers follow the \href{https://arxiv.org/abs/1804.05137v2}{author version}.
+\end{thebibliography}
+\endgroup
+\end{document}
