@@ -34,6 +34,10 @@ The sentence “the derivative is one” in [the original text](https://github.c
 
    The construction works with any common alphabet, including composite sizes, under two-sided size and divisibility conditions. For strength two the sufficient size threshold is linear in the number of columns for each fixed alphabet.
 
+6. **Exact independence and pairwise XOR frequencies for functions on words** · [English PDF](papers/word-xor/en/main.pdf) · [LaTeX](papers/word-xor/en/main.tex) · [Proof scope](papers/word-xor/) · [Lean ZIP](papers/word-xor/lean-source.zip)
+
+   A single family combines exact independence with a bound on each XOR frequency for every pair of distinct indices. Queries use the prepared state. This is different from the cyclic differences in the uniform hashing paper.
+
 Each source is self-contained. Run pdfLaTeX three times for English papers or XeLaTeX three times for Chinese translations to resolve references.
 
 ## What Lean checks for the two original papers

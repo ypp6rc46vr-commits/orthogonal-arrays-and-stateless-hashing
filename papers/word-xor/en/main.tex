@@ -1,0 +1,833 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,needspace,xcolor,enumitem}
+\definecolor{ink}{HTML}{134F60}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdfauthor={Jiming Zhang},pdftitle={Exact independence and pairwise XOR frequencies for functions on words}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlist{leftmargin=1.6em,topsep=4pt,itemsep=2pt,parsep=0pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\raggedbottom
+\title{Exact independence and pairwise XOR frequencies\\for functions on words}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct families of functions from $w$ bits to $w$ bits. A fixed-length random index gives exact $K$-wise independence, and distinct indices always give distinct functions. For any two distinct indices and any specified word, the fraction of inputs on which the two outputs have that XOR is at most
+$2^{-\Omega_A(w(\log\log w)^2/(\log w)^2)}$.
+For fixed integer $A\ge2$, sufficiently large $w$ and $w\le K\le w^A$, the index and the total space each use $O_A(Kw)$ bits. Setup takes polynomial bit time in $w$ and a read-only query takes $w(\log w)^{O_A(1)}$ word operations, both in the worst case. We correct the joint distributions by changing at most $K$ values of a low-degree function, then encode the index using a table and overlapping majority tests.
+\end{abstract}
+
+\section{Two ways to sample a function table}
+Imagine a table whose rows are functions and whose columns are input words. If we choose a uniform row, the entries in any $K$ different columns should be independent and uniform. This requirement alone permits two rows to agree almost everywhere. For example, replacing each row by two copies preserves all relative column counts. We also ask what happens when we fix two different row numbers and choose a column uniformly. We want every possible XOR of the two entries, including zero, to be infrequent.
+
+A random polynomial of degree below $K$ over $\mathbb F_{2^w}$ already gives exact independence by interpolation. The coefficient list distinguishes all polynomials as functions when $K\le 2^w$. Yet changing only the constant coefficient makes the XOR constant on the entire domain when field elements are written in a binary basis.
+
+Write $X=\{0,1\}^w$, write $\oplus$ for bitwise XOR and use binary logarithms except for $\ln$.
+\begin{theorem}\label{thm:main}
+Fix an integer $A\ge2$. For all sufficiently large $w$ and every integer $w\le K\le w^A$ a uniform algorithm constructs an integer $B=O_A(Kw)$ and implements functions $h_i:X\to X$ indexed by $i\in\{0,1\}^B$.
+For $u\le K$ different inputs and arbitrary prescribed outputs exactly $2^{B-wu}$ indices realize the prescription.
+For some $c_A>0$, all different $i,j$ and all $a\in X$,
+\[
+ 2^{-w}|\{x\in X:h_i(x)\oplus h_j(x)=a\}|
+ \le 2^{-c_A w(\log\log w)^2/(\log w)^2}.
+\]
+In particular the $2^B$ functions are distinct. The algorithm uses exactly $B$ independent fair bits for a uniform function. Given the index, deterministic initialization takes $\operatorname{poly}_A(w)$ bit operations. Each deterministic read-only query takes $w(\log w)^{O_A(1)}$ word operations. Both bounds hold for every index. All space, including the index, public data and work space during initialization and queries, is $O_A(Kw)$ bits.
+\end{theorem}
+
+\Needspace{8\baselineskip}\paragraph{Model and scale.}
+A word has $w$ bits. The unit-cost operations are Boolean operations, shifts, integer addition, subtraction, multiplication, quotient and remainder, and random access to memory. Setup includes generating all public data. No table is supplied with the algorithm. Queries have access to the resulting state and consume no fresh random bits. A uniform fixed-length index needs at least $Kw$ bits just to realize all assignments on $K$ columns. For $K=w^2$ our query bound is $o(K)$, although that comparison does not follow throughout the range down to $K=w$. The second guarantee concerns individual atoms of the XOR distribution. It gives no small relative error around $2^{-w}$.
+
+\subsection{Related bounds and the choice of resources}
+The distinction between a seed and a prepared state matters here.
+Dodis, Lovett and Wichs \cite[Corollaries 4.3 and 4.4]{dlw} obtain existence of perfect independence with $O(Kw)$ key bits and access to only $O(w)$ of those bits per query. Their explicit parameters give a different tradeoff. We charge for computing and retaining a state and give no such locality guarantee on its original bits.
+
+Christiani, Pagh and Thorup \cite[Corollary 3]{cpt} give a randomized choice of a family with probability at least $1-2^{-w/t}$ of independence in the specialization below. With universe and range of size $2^w$ their stated space bound has the form $O(K\,2^{w/t}t)$ words for tradeoff parameter $t$, under the restriction $K=2^{O(w/t)}$. The factor $2^{w/t}t$ is at least $ew\ln 2$. Thus that upper bound does not establish space $O(K)$ words. Our exact count averages over the whole index set, including choices that lead to exceptional corrections.
+
+For a polynomial of degree $K-1$, the data structure of Kedlaya and Umans \cite[Theorem 4.1]{ku} gives evaluation in $(\log K)^{O(1)}w^{1+o(1)}$ time with random access and a size bound of $K^{1+\delta} w^{1+o(1)}$ for any fixed $\delta>0$. The dependence on fixed $\delta$ matters for a linear bit budget in $Kw$. These comparisons are between proved guarantees, without a lower bound on the query time for polynomial evaluation.
+
+\paragraph{Relation to stateless hashing.}
+Our earlier preprint \cite[Theorems 1 and 9]{oldword} treats arbitrary integer sizes of the input and output alphabets. Its fast sampling bounds allow expected initialization time. For the direct specialization to $2^w$ inputs and $2^w$ outputs, a query bound linear in the strength is $O(K)$. Here the binary alphabets allow us to count indices at a fixed bit length, to charge for exceptional outcomes in the worst case and to analyze XOR on a binary vector space. A bound on differences in the cyclic group of order $2^w$ would concern a different operation.
+
+A companion manuscript \cite{companion} treats differences modulo the number of symbols. Its pairwise guarantees concern six symbols or a regime with polynomially many inputs in the order of independence. Here the number of inputs is $2^w$ and $K$ is polynomial in $w$.
+
+\paragraph{Where the query time matters.}
+It is easy to remedy the constant difference in the polynomial example if a query may scan all coefficients. Embed the inputs in a slightly larger field and multiply the evaluation by $x+c$ with $c$ outside the input set. Section~\ref{sec:scan} gives a direct implementation with a stronger XOR bound and $O(w+K\log^2 w)$ operations. This also meets our time target near $K=w$. The challenge addressed by Theorem~\ref{thm:main} is to avoid such a scan for the larger values of $K$ while keeping linear space in the number of index bits.
+
+\paragraph{Proof structure.}
+Sections~\ref{sec:baseexact} and~\ref{sec:baseapprox} give exact projection counts with a small set of exceptions to low polynomial degree for each fixed index. The exceptions concern the representation by polynomials. The projection counts hold on every choice of inputs. We next ensure that the indices specify different functions. We encode the entire index in a second polynomial, read a few of its values and combine them with overlapping majority tests. Section~\ref{sec:maj} bounds the probability of simultaneously predicting those tests, even when the predictors can use all the variables. Section~\ref{sec:maj-xor} turns a prescribed XOR into just such a prediction and completes the proof. Finally Theorem~\ref{thm:maj-extremal} identifies the exponential order of the best bound from this prediction problem when the number of tests is at most the number of input bits. Its converse concerns arbitrary predictors and imposes no lower bound on the XOR probabilities achieved by actual pairs.
+
+\section{Exact marginals from a fixed number of bits}\label{sec:baseexact}
+
+We first build the part of the index that gives exact independence. Different indices at this stage may describe the same function. We will also need a bound on the algebraic degree of each function away from a small set of inputs.
+
+\begin{proposition}\label{prop:base}
+Fix an integer $A\ge2$. For all sufficiently large $w$ and $w\le K\le w^A$, put $X=\{0,1\}^w$. There is a uniform construction of integers $L=\Theta_A(Kw)$, $D=\Theta_A(\log w)$ and functions $f_s:X\to X$ indexed by $s\in\{0,1\}^L$ with the following properties.
+\begin{enumerate}
+\item For every $u\le K$ distinct inputs and any prescribed outputs, exactly $2^{L-wu}$ indices realize the prescription.
+\item For each $s$ there is a vector $p_s$ of binary polynomials of total degree at most $D$ per coordinate, such that $f_s(x)\ne p_s(x)$ on at most $E=K$ inputs.
+\item Given $s$, deterministic setup including the public parameters takes $\operatorname{poly}_A(w)$ bit operations. A read-only query takes $w\operatorname{poly}_A(\log w)$ word operations in the worst case. The public data, index, stored state and all work space together use $O_A(Kw)$ bits.
+\end{enumerate}
+\end{proposition}
+
+We prove the proposition in two steps. We first give an exact correction procedure on a finite space. Section~\ref{sec:baseapprox} then constructs the approximate family and the counting algorithm required by that procedure.
+
+\subsection{A local correction with integer weights}
+
+For a set $S$ of distinct inputs, each bearing a nonzero mark $y_x\in X$, write
+\[
+       \chi_S(F)=(-1)^{\sum_{x\in S} y_x\cdot F(x)} .
+\]
+The dot product is binary. Inclusion between marked sets requires agreement of marks, whereas disjointness below refers to the underlying inputs.
+
+\begin{lemma}\label{lem:basecorrect}
+Suppose $1\le K<M=2^w$ and a family $F_z:X\to X$, indexed by $d$ bits, has computable integer sums
+\begin{equation}\label{eq:basebias}
+ H=2^d,\qquad B(S)=\sum_z\chi_S(F_z),\qquad
+ 0\le B(S)\le H\,2^{-8w|S|}\quad (1\le |S|\le K).
+\end{equation}
+Then $L=d+15wK$ bits suffice for the projection counts in Proposition~\ref{prop:base}. For each index one can fix a function in $\{F_z\}_z\cup\{0\}$ that agrees with the indexed function outside a set of at most $K$ inputs. Setup makes at most $K$ calls to $B$, with additional polynomial bit time and linear bit space in $d+Kw$. A query uses a sorted table of at most $K$ replacements and at most one call to a base function.
+\end{lemma}
+
+The full-coordinate parity correction of Alon, Goldreich and Mansour \cite[proof of Theorem~2.1, Section~3.1]{baseAGM} mixes in a distribution uniform on a parity class of complete strings. We resample only the marked words. The values outside those words must remain inexpensive to query, even on a rare correction branch. They therefore come from the original family or a constant function. This leaves contributions from proper subsets, which we cancel by pairing ordered partitions.
+
+\begin{proof}
+Write $b(S)=B(S)/H$, including $b(\varnothing)=1$. Set
+\[
+ J=2^{6wK},\qquad Z=2^{8wK},\qquad C=JZ,\qquad \Gamma=HC.
+\]
+Use the index as three independent uniform fields, an integer in $[0,J)$, an integer $y$ in $[0,HZ)$ and $wK$ additional bits. All intervals used for sampling integers are half open.
+
+\paragraph{Selecting inputs and a partition.}
+Split the first field into three strings of $2wK$ bits each. In the first string assign consecutive intervals of lengths $2^{2w(K-r)}$ to $r=1,\ldots,K$. They fit by the geometric series. If no interval is hit, select the empty set. Otherwise use the first $2wr$ bits of the second string as $r$ input--mark pairs. Keep them as $R$ only if the inputs are strictly increasing and the marks nonzero. On failure select the empty set. Thus each particular nonempty marked set of size $r$ is selected with probability $2^{-4wr}$. The probability of avoiding any fixed $u$ inputs is
+\begin{equation}\label{eq:baseavoid}
+ p_u=1-\sum_{r=1}^K
+ \left(\binom Mr-\binom{M-u}r\right)(M-1)^r2^{-4wr}.
+\end{equation}
+Here a binomial coefficient is zero if the lower index exceeds the upper one.
+
+For nonempty $R$, use the first $J_r=(r+1)\lceil\log(r+1)\rceil\le2wr$ bits of the third string to specify the number $h$ of blocks and one block number per input, each in the same width. Require $1\le h\le r$ and all block numbers $1,\ldots,h$ to occur, with no others. A failed partition code leaves $R$ in place. Every valid ordered partition $\pi=(T_1,\ldots,T_h)$ together with its marked set has probability $1/G_r$, where
+\[
+                         G_r=2^{4wr+J_r}\le2^{6wr}.
+\]
+Each block inherits its marks. There are $J/G_r$ first-field strings realizing the pair $(R,\pi)$. Rank them starting at zero by concatenating the offset in the length interval and the unused tails of the other two strings. These fields have respectively $2w(K-r),2w(K-r),2wK-J_r$ bits.
+
+\paragraph{Computing a weight.}
+Put $b_*(S)=(1-1/Z)b(S)+1/Z$. For the sampled valid partition only, compute the following integers in block order. Write $m_\rho=a_\rho H+e_\rho$, $0\le e_\rho<H$, for the quotient and remainder at any prefix $\rho$. The recursion is
+\begin{align}
+ m_{(T)}&=(C/Z)p_{|T|}\big((Z-1)B(T)+H\big),\label{eq:basefirst}\\
+ m_{(\rho,T)}&=a_\rho B(T)+e_\rho.\label{eq:basenext}
+\end{align}
+The first expression is integral since $2^{4wK}p_{|T|}$ is integral and $C/Z=J$. For $v_\rho=m_\rho/\Gamma$,
+\[
+ v_{(T)}=p_{|T|}b_*(T),\qquad
+ v_{(\rho,T)}=v_\rho b(T)+(e_\rho/\Gamma)(1-b(T)).
+\]
+As $e_\rho/\Gamma<1/C\le1/Z$, induction on the blocks using \eqref{eq:basebias} gives
+\[
+ 0\le v_\pi\le 2^{-8wr}+h/Z\le(r+1)2^{-8wr}\le2^{-7wr}
+       \le\frac1{2G_r}.
+\]
+In particular
+\begin{equation}\label{eq:basefit}
+ e_\pi<H\le\frac{\Gamma}{ZG_r},\qquad
+ a_\pi H\le\frac{\Gamma}{2G_r}\le\frac{\Gamma}{G_r}(1-1/Z).
+\end{equation}
+
+\paragraph{Using the same bits to select the outside function.}
+Conditional on $(R,\pi)$ with a valid partition, let $j$ be the rank defined above. Then $v=jHZ+y$ is uniform in $[0,\Gamma/G_r)$. Put $b_0=\Gamma/(ZG_r)=HJ/G_r$. The outside function $g$ is zero for $v<b_0$ and $F_{v\bmod H}$ otherwise, using binary indices for $F$. Force the sign $\sigma=(-1)^h$ precisely on
+\[
+                   [0,e_\pi)\ \cup\ [b_0,b_0+a_\pi H).
+\]
+These intervals fit by \eqref{eq:basefit}. Elsewhere take $\sigma$ from one fresh bit of the last field. For empty $R$ or an invalid partition, simply take $g=0$ for $y<H$ and $g=F_{y\bmod H}$ otherwise, with a fair sign if required. In each case the conditional law of $g$ is the mixture with character mean $b_*$. Indeed the zero branch has probability $1/Z$, and the full base branch consists of whole periods of length $H$. Here the conditioning is on the decoded set and partition, leaving their unused bits random.
+
+Keep $g$ outside $R$. For every nonempty $R$, even with an invalid partition, overwrite its words uniformly subject to $\chi_R=\sigma$. This takes $wr-1$ further bits, solving for one bit having a nonzero mark coefficient. The last field therefore suffices without a retry.
+
+\paragraph{Cancellation.}
+For fixed nonempty $S$, $|S|\le K$, disjointness contributes $p_{|S|}b_*(S)$ to the expected character. In case of overlap, the restricted character on the replacement bits is nontrivial. It averages to zero on the specified parity class unless it equals the defining parity, since otherwise translation by some element of the parity kernel reverses its sign. Equality means $R\subseteq S$ as marked sets. Put $T=S\setminus R$. A fair sign gives zero contribution. For a valid partition of $R$, including the selection probability $1/G_r$, the contribution on the two forced intervals is
+\[
+               \frac{(-1)^h}{\Gamma}\big(e_\pi+a_\pi B(T)\big).
+\]
+The first interval uses zero, and the second contains $a_\pi$ whole periods of base indices. When $T$ is empty the parenthesis is $m_\pi$. Otherwise it is $m_{(\pi,T)}$ by \eqref{eq:basenext}. The latter term cancels the term for selecting all of $S$ with ordered partition $(\pi,T)$. Every partition of $S$ with at least two blocks occurs once this way, by removing its last block. The one-block term is $-m_{(S)}/\Gamma=-p_{|S|}b_*(S)$. This cancels disjointness. Expanding any prescribed $u$-word indicator in binary characters leaves only its constant coefficient $2^{-wu}$, proving the counts.
+
+For the computation of \eqref{eq:baseavoid} use the common denominator $2^{4wK}$ and the successive binomial recurrence with exact division. Each binomial and each power $(M-1)^r$ needs at most $wK+1$ bits. Compute only the avoidance probability for the first block. Each further block requires one character sum and the preceding quotient and remainder. All these integers and intermediate products have $O(d+Kw)$ bits by the bounds above. Retain the selected outside index or a zero flag and the sorted replacement list. This proves the cost assertions.
+\end{proof}
+
+\section{Computable small biases and worst-case queries}\label{sec:baseapprox}
+
+We now prove \eqref{eq:basebias} by constructing a binary vector for each input label. In a suitable range of set sizes, the sum of those vectors has positive relative weight. Sampling a few coordinates by a walk makes an undetected sum unlikely. We need the exact number of walks that miss the sum, because even a small rounding error in \eqref{eq:basenext} could destroy exact independence. All deterministic choices below can use the first admissible option in a fixed binary order.
+
+\subsection{Three tools for the construction}
+
+\paragraph{A binary code.}
+We use a Justesen-type concatenation \cite{baseJustesen}. For a message of $n$ bits choose the least positive $a$ with $a2^a\ge4n$, and put $Q=2^a$. Pad to $\lceil n/a\rceil$ field coefficients of a polynomial $f$ over $\mathbb F_Q$. For each $z\in\mathbb F_Q$ output the binary coordinates of $(f(z),zf(z))$. The length $2aQ$ is $O(n)$ by minimality. For a nonzero message fewer than $Q/4$ evaluations vanish and the remaining pairs are distinct, since their quotient recovers $z$. Fewer than $2^{2a H_2(1/16)}=o(Q)$ binary pairs have weight below $a/8$, where $H_2$ is binary entropy. This binomial bound follows by weighting strings by the Bernoulli law of parameter $1/16$. Thus at least $Q/2$ pairs have weight at least $a/8$ for large $n$. We use the weaker distance bound $1/64$. Constructing the matrix by encoding unit vectors takes polynomial bit time and $O(n^2)$ bits. Here one may find an irreducible polynomial of degree $a$ by enumeration and trial division. Only sufficiently large message lengths will occur.
+
+\paragraph{Linear field labels.}
+The following is a form of the Parvaresh--Vardy expansion argument of Guruswami, Umans and Vadhan \cite[equation (1) and Theorem~3.3]{baseGUV}. Let $Q$ be a power of four, $N$ a power of three, $\omega$ a generator of $\mathbb F_Q^*$ and $E_0(X)=X^N-\omega$. This polynomial is irreducible. Indeed a root has order $e$ satisfying $e/\gcd(e,N)=Q-1$. Since $3\mid Q-1$, this forces $e=N(Q-1)$. For the exponent $\nu_3$ of three,
+\[
+               \nu_3(Q^i-1)=\nu_3(Q-1)+\nu_3(i).
+\]
+To see this, cubing a number $z\equiv1\bmod 3$ adds one to $\nu_3(z-1)$ since $z^2+z+1\equiv3\bmod9$. Raising to a power coprime to three preserves that valuation by the geometric sum. Thus any extension degree containing the root is divisible by $N$.
+
+For a power of two $h\ge2$ and positive $r$, represent an input of fixed length at most $N\log Q$ bits by a polynomial $f$ of degree below $N$ via padded binary coordinates. Its label at $\alpha\in\mathbb F_Q$ is
+\begin{equation}\label{eq:baselabel}
+             W_\alpha(f)=\big((f^{h^i}\bmod E_0)(\alpha)\big)_{0\le i<r}.
+\end{equation}
+Each map is binary linear by Frobenius. Any $j\le h^r$ different polynomials yield at least $(Q-Nrh)j$ distinct pairs $(\alpha,W_\alpha(f))$. For a proof assume $Q>Nrh$ and fewer pairs. Use monomials in $r$ variables whose exponents are the base-$h$ digits of $0,\ldots,j-1$, with coefficient polynomials in $X$ of degree below $Q-Nrh$. There are more unknown coefficients than pairs, so some nonzero combination vanishes on all pairs. For each $f$, substitution of the $r$ reduced powers gives a polynomial in $X$ of degree below $Q$ vanishing on the whole field, hence identically zero. Divide the coefficient polynomials by their greatest common power of $E_0$ before reducing modulo $E_0$. The substituted identities still hold. Now substitute $Y_i=T^{h^i}$ for the $r$ variables. The distinct digit strings give distinct powers of $T$, so the resulting polynomial over the extension field is nonzero of degree below $j$. It vanishes at all $j$ distinct residues $f\bmod E_0$, a contradiction.
+
+\paragraph{A graph with many occupied buckets.}
+We use the disperser property of Ta-Shma, Umans and Zuckerman \cite[Definition~1.3 and Theorem~1.4]{baseTUZ} with polynomial slack. We include a derivation to specify the needed uniformity and the treatment of small entropy. Write $[b]_0=\{0,\ldots,b-1\}$ locally.
+
+\begin{lemma}\label{lem:basegraph}
+For sufficiently large $n$ and $1\le k\le n$ there is a map
+\[
+      \Phi:\{0,1\}^n\times[D_0]_0\longrightarrow[B]_0,
+      \qquad D_0,\ 2^kD_0/B\le\operatorname{poly}(n).
+\]
+Every set of at least $2^k$ left vertices reaches at least $3B/4$ distinct buckets using all edge numbers. The lengths and a single neighbor are computable in polynomial bit time in $n$.
+\end{lemma}
+
+\begin{proof}
+Use the explicit ordinary extractors of \cite[Theorem~5.14]{baseGUV} with error $1/16$. At entropy $v$ the seed length is $d_v=O(\log n+\log^2(v+1))$ and the output length $m_v$ is at least $v+d_v-c$ for an absolute nonnegative integer $c$. Thus for any source on $n$ bits with maximum point probability at most $2^{-v}$, an independent uniform seed gives output within total variation $1/16$ of uniform. Only this unconditional guarantee is used. The explicit construction gives the lengths and evaluation in polynomial time. We can use $c=\max(0,\max_{1\le v\le n}(v+d_v-m_v))$ for the current $n$. Extra independent seed bits may be appended directly to the output, and output truncation cannot increase the error.
+
+Let $u=\lceil\log n\rceil$, $T=u^2+\max_v d_v$, $a=T+c$ and $p=u+4$. If $k<a+p+u+2$, then $d_k=O(\log n)$. Use this extractor with the edge number as seed and truncate to $\max(0,k-c)$ output bits. On a uniform $2^k$-set the output support occupies at least $15/16$ of its range. The required degree and ratio bounds follow.
+
+Otherwise put $k_2=k-a-p-u-1\ge1$. Use the entropy-$a$ extractor $E_1$ truncated to $T$ bits and the entropy-$k_2$ extractor $E_2$ with seed extended to $T$ bits and output truncated to $m'=k_2+T-c$ bits. For each split after $i$ bits, pad the prefix $p_i(x)$ and suffix $s_i(x)$ separately with trailing zeros to length $n$. The edge numbered by $(i,y)$ goes to
+\[
+                  E_2\big(p_i(x),E_1(s_i(x),y)\big),
+     \qquad 1\le i\le n,\quad y\in\{0,1\}^{d_a}.
+\]
+Here $a=O(\log^2 n)$, so $D_0=n2^{d_a}$ is polynomial in $n$, and $B=2^{m'}$ gives $2^kD_0/B=2^{2c+p+u+1}D_0$.
+
+Fix $2^k$ different strings. Along each path in their prefix tree mark the first node containing fewer than $2^{a+p}$ strings. At any one depth there are at most $2\cdot2^{k-a-p}$ marked nodes, by counting their parents. Discard marked nodes with fewer than $2^a$ strings. At most $2n2^{k-p}\le2^k/8$ strings are discarded, so one depth retains at least $2^k/(2n)$ strings. For the uniform distribution on these retained strings the largest prefix probability is at most $2^{a+p}2n/2^k\le2^{-k_2}$. For each retained prefix there are at least $2^a$ equally likely distinct suffixes. With uniform $y$, the joint distribution of the prefix and the first output is therefore within $1/16$ of the prefix paired with an independent uniform $T$-bit seed. Applying $E_2$ costs at most a further $1/16$ in variation. Hence at this depth alone at least $7B/8$ buckets are reached. All depths are used by the algorithm, without finding the good one. A larger source contains a subset of the indicated size.
+\end{proof}
+
+\subsection{One bit on short labels}\label{sec:basebit}
+Put $\ell=\lceil\log w\rceil$. The labels $z$ handled here have fixed length $n_z=\Theta_A(\ell^2)$. We construct a random bit function $G$ such that for any set $T$ of $j\le K$ distinct labels,
+\begin{equation}\label{eq:baseslot}
+       0\le\mathbb E(-1)^{\sum_{z\in T}G(z)}
+               \le\exp(-\gamma j),\qquad \gamma=2^{-20}.
+\end{equation}
+The sum over the empty set gives expectation one. Each scale $U=1,2,4,\ldots$ up to $K$ supplies an independent bit function, and $G$ is their exclusive-or. For $j>0$ only the scale $U\le j<2U$ must furnish the upper bound.
+
+\paragraph{Compression.}
+In \eqref{eq:baselabel} choose
+\[
+ h=2^{\lceil\log\ell\rceil},\qquad r=\lceil\log_h K\rceil,\qquad
+ Q=4^{\lceil\log_4(\ell^6)\rceil},\qquad d_0=\log Q .
+\]
+Use the least power of three $N$ with $Nd_0\ge n_z$. Thus $n_1=rd_0=\Theta_A(\ell)$ and $n_1\ge\log K$. Since $Nrh/Q\le1/16$ for large $w$, the $jQ$ pairs $(\alpha,W_\alpha(z))$ have support size at least $15jQ/16$. The field construction and all $Q$ evaluations on one label use $\operatorname{poly}_A(\ell)$ bit operations, by polynomial arithmetic and trial division.
+
+\paragraph{Light buckets.}
+At scale $U$ apply Lemma~\ref{lem:basegraph} with $n=d_0+n_1$, $k=\log U+d_0-1$. Each label produces $R=QD_0$ objects $(z,\alpha,e)$, one for each field element and edge number. Put this object in bucket $\Phi((\alpha,W_\alpha(z)),e)$. For $U\le j<2U$ the support is larger than $2^k=UQ/2$, so at least $3B/4$ buckets are occupied. Put
+\[
+                      P=\lceil UR/B\rceil,\qquad H_U=8P.
+\]
+Both are polynomially bounded in $\ell$. Fewer than $2UR/H_U\le B/4$ buckets contain more than $H_U$ objects. Hence at least $B/2$ buckets have between one and $H_U$ objects. We bound their number without any assumption on the fraction of objects in heavier buckets. Also $3B/4\le 2^kD_0=UR/2$ by applying coverage to exactly $2^k$ left vertices, whence $UR\le BP\le2UR$. Parameters $B,D_0,R,P$ here and below are local to the scale.
+
+\paragraph{Coding objects.}
+Encode the complete triple $(z,\alpha,e)$ injectively by concatenating its fixed-width fields, including the edge number even for parallel edges. Pad it to the coordinate vector of a field element $v$ in characteristic two with $b_U=O_A(\ell^2)$ bits. Such a field can be built in polynomial time in $b_U$ as described below. Encode the $H_Ub_U$ bits of
+\[
+                           (1,v,\ldots,v^{H_U-1})
+\]
+by the binary code above, of length $\ell_U=O(H_U b_U)$. A label contributes the binary sum of its object words in each bucket. Summing over $T$, a bucket with load between one and $H_U$ has nonzero message by Vandermonde independence of the columns belonging to its distinct objects. Compression coincidences do not identify those columns. The resulting word has weight at least $\ell_U/64$.
+
+For the object field take the least power of two $b_U$ fitting the concatenation. Starting with $\mathbb F_2$, double the degree repeatedly. In a field of $2^a$ elements choose a basis vector $c$ with absolute trace one by testing the basis. The trace polynomial $\sum_{i<a}X^{2^i}$ has degree below $2^a$ and is nonzero, so the binary linear trace map is onto. The map $x\mapsto x^2+x$ has kernel of size two and image the trace-zero subspace. Thus $X^2+X+c$ is irreducible. Extending by this quadratic supplies a binary basis for the next step. Multiplication by the quadratic rule uses a constant number of half-size multiplications, so constructing the tower, computing traces and performing the needed field operations all cost $\operatorname{poly}(b_U)$ bit operations.
+
+\paragraph{Groups.}
+Repeat each bucket word $P$ times consecutively. The resulting vector of length $BP\ell_U$ is padded with zeros to length $Ug$ and split into $U$ equal groups, where
+\[
+   g=\lceil BP\ell_U/U\rceil,\qquad
+   M_U=\min\{4^i:i\ge0,\ 4^i\ge g\}.
+\]
+Pad each group separately to $M_U$ coordinates, giving a vector $V_z(i,c)$ for label $z$, group $1\le i\le U$ and coordinate $0\le c<M_U$. Since $R\ell_U\le g\le2R\ell_U$, we have $M_U\le8R\ell_U=\operatorname{poly}_A(\ell)$. At the matching scale let $T_i$ be the support in group $i$ of the binary sum over $T$. By the light buckets,
+\begin{equation}\label{eq:baseweight}
+              \sum_{i=1}^U\frac{|T_i|}{M_U}
+             \ge \frac{BP\ell_U}{128M_U}\ge\frac{U}{1024}.
+\end{equation}
+
+\paragraph{Sampling by a walk.}
+Identify the $M_U$ coordinates with the square torus of side $\sqrt{M_U}$. Start uniformly and at each step use one of sixteen equiprobable step numbers. Eight stay still. The other eight apply
+\[
+    (x+2y,y),\quad (x+2y+1,y),\quad (x,y+2x),\quad (x,y+2x+1)
+\]
+or their inverses, modulo the side length. By \cite[Construction~8.1 and Theorem~8.2]{baseHLW} the eight-regular graph has second adjacency eigenvalue at most $5\sqrt2$. The lazy transition $\mathcal P$ is symmetric with nonnegative spectrum, and the squared norm on constants' orthogonal complement is at most $(1/2+5\sqrt2/16)^2\le1-\beta$ for $\beta=1/64$.
+
+Write $Z_1,\ldots,Z_U$ for the states. Using independent fair retention bits $\xi_i$, independent of the walk, return at this scale
+\[
+                      G_U(z)=\bigoplus_{i=1}^U \xi_i V_z(i,Z_i).
+\]
+Conditional on the path, the sign of the sum over $T$ averages to one if $Z_i\notin T_i$ for all $i$, and zero otherwise. Thus the expectation is nonnegative at every scale. For a sequence of targets of densities $p_i$ let $D_i$ denote multiplication by the indicator of the complement. In the uniform inner product the squared norm of the constant part of $D_i v$ is at most $(1-p_i)\|D_i v\|^2$ by Cauchy--Schwarz. Hence $\|\mathcal P D_i\|^2\le1-\beta p_i$. The avoidance probability is
+\[
+ \langle{\bf1},\mathcal P D_1\cdots\mathcal P D_U{\bf1}\rangle
+              \le\exp\left(-\tfrac{\beta}{2}\sum_i p_i\right).
+\]
+At the matching scale \eqref{eq:baseweight} bounds this by $\exp(-\beta U/2048)\le\exp(-\gamma j)$. Multiplication over independent scales proves \eqref{eq:baseslot}.
+
+\paragraph{Degree for every fixed seed.}
+Fix the walk and the bits at all scales. For fixed $\alpha,e$ membership in any given bucket is a Boolean function of the $n_1$ compressed bits alone. It has a multilinear representation of degree at most $n_1$, as follows by summing the indicator polynomials of its accepted strings. The compressed bits are binary linear in $z$. The object coordinates are affine in $z$, and every power of $v$ with exponent below $H_U$ is a product of at most $\lceil\log H_U\rceil$ Frobenius powers. The subsequent code is binary linear. Multiplying bucket indicators by code coordinates and adding therefore bounds the degree of $G$ by
+\begin{equation}\label{eq:basedegree}
+                         D=n_1+\max_U\lceil\log H_U\rceil
+                           =\Theta_A(\log w).
+\end{equation}
+This argument does not require a linear neighbor map. It is an existence proof of a polynomial representation, with no expansion into monomials in the query algorithm.
+
+\subsection{From bit functions to word functions}
+
+Let $q$ be the least power of four at least $2^{32}(A+1)w$. Repeat the binary code for $w$ bits as many complete times as fit into length $q$, then pad with zeros. Its original length is at most $32w$ for large $w$ by minimality of the field size. Thus the resulting $q$ linear forms $c_\alpha\in X$, indexed by $\alpha\in\mathbb F_q$, have $c_\alpha\cdot y=1$ at least $q/128$ times for every nonzero mark $y$.
+
+Use \eqref{eq:baselabel} a second time, with field size $q$, power $h=2$, $r=\lceil\log K\rceil$ and $N$ the least power of three with $N\log q\ge w$. This gives the first operation of a query, the labels $z_\alpha(x)$ of length $n_z=r\log q$. Choose independent copies $G_\alpha$ of the preceding bit function and put
+\[
+                        F(x)=\bigoplus_{\alpha\in\mathbb F_q}
+                                 c_\alpha G_\alpha(z_\alpha(x)).
+\]
+All coordinates have degree at most $D$ of \eqref{eq:basedegree}, since the first labels are linear in $x$.
+
+For a marked $S$ of size $u\le K$, at slot $\alpha$ retain only labels for which $c_\alpha\cdot y_x=1$, and cancel even multiplicities. Let $j_\alpha$ count the remaining labels. Before filtering by the marks there are at least $(q-2Nr)u$ distinct slot--label pairs. The total number of occurrences in nonsingleton classes is at most twice the excess of the number of occurrences over the number of classes. Hence filtering and cancellation leave
+\[
+        \sum_\alpha j_\alpha\ge qu/128-4Nru\ge qu/256.
+\]
+Indeed $N\le3w/\log q$ for large $w$ and $r\le A\log w+1$. By independence across slots and \eqref{eq:baseslot},
+\[
+       0\le\mathbb E\chi_S(F)\le\exp(-\gamma qu/256)\le2^{-8wu}.
+\]
+This expectation averages over both the walks and the retention bits.
+
+\subsection{Exact counting and resource bounds}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:base}]
+Let $h_U=\log M_U$. The total number of bits used for the base family and the number excluding retention bits are respectively
+\begin{equation}\label{eq:baseseed}
+ d=q\sum_U\big(U+4(U-1)+h_U\big),\qquad
+ e_0=q\sum_U\big(4(U-1)+h_U\big).
+\end{equation}
+All sums run over powers of two up to $K$. Since $\sum U<2K$ and $h_U=O_A(\log\ell)$, we have $d=O_A(Kw)$. The starting state uses exactly $h_U$ bits.
+
+\paragraph{Computing the integer in \eqref{eq:basebias}.}
+For each slot form the odd-multiplicity labels using the specified marks. At each scale generate the targets one group at a time, also at scales not matching the number of labels. Count avoiding paths ending at each state. Start with one for each allowed state and zero elsewhere. For each transition add the counts along all sixteen numbered steps, counting repetitions, and zero out the new target. The final sum is the number of avoiding start and step strings. Multiply these counts over all slots and scales, obtaining $N_S$. Integrating out the retention bits as above gives exactly
+\[
+                              B(S)=2^{d-e_0}N_S .
+\]
+This counts the whole family, independently of which function will be sampled.
+
+At most two layers of path counts are live, using $O(M_U(U+h_U+1))$ bits, bounded by $O_A(Kw)$ since $M_U=\operatorname{poly}_A(\ell)$. The running product and final answer have at most $d+1$ bits. Recompute labels by slot and targets by group. At most $K$ labels and marks are needed at once, and one may regenerate the contributions of each label by enumerating only its objects. There are polynomially many slots, groups, labels and object contributions in $w$ for fixed $A$. If one character sum costs at most $T$ bit operations, the calls in Lemma~\ref{lem:basecorrect} cost at most $KT$. This is polynomial in $w$ for fixed $A$.
+
+\paragraph{Storage and access.}
+Use $w$-bit words with indexed access, Boolean operations, shifts, addition, subtraction, integer multiplication, quotient and remainder in constant time. Store the random strings consecutively across the scales of each slot with one shared directory of offsets, allowing word alignment at slot boundaries. For each path keep its initial state and one checkpoint after every $\ell$ steps. Beyond the initial states the packed checkpoints cost at most $2K\max_U h_U/\ell$ bits per slot. Given a group, recover its state from the preceding checkpoint using fewer than $\ell$ steps. The $q$ masks $c_\alpha$ use $qw=O_A(Kw)$ bits. The short-label parameters, code matrices and object computation need only $\operatorname{poly}_A(\ell)$ bits, shared across slots. The base field has size $q=O_A(w)$, so trial division for its defining polynomial and enumeration of a multiplicative generator take polynomial bit time with polynomially many bits in $\log q$ as scratch. All tables are built within setup. The directory, seed and checkpoint bit offsets are polynomial in $w$ and fit in words for sufficiently large $w$.
+
+For a given label at one slot and scale, enumerate the $R$ objects and compute their actual buckets. A bit of code index $c$ in repetition $a$ of bucket $i$, all zero-based, has offset
+\[
+                             v=(iP+a)\ell_U+c.
+\]
+The group is $1+\lfloor v/g\rfloor$ and the coordinate is $v\bmod g$. The walk uses $M_U$ states, but the added zeros do not change this division by $g$. When the state equals the coordinate, add the bit times its retention bit. Every contribution counts, even on a repeated address. This uses $\operatorname{poly}_A(\ell)$ word operations per slot over all scales, since $R,P,\ell_U$ and the number of scales have that bound. No enumeration of all buckets is needed.
+
+\paragraph{Computing the first labels in batches.}
+A separate Horner evaluation at each slot would be too costly. Form successive squared polynomials reduced by $X^N=\omega$, using $O(N)$ field operations per squaring. For each polynomial compute all $q$ values by a binary remainder tree. Let $V_i$ be the span of the first $i$ binary basis vectors of $\mathbb F_q$ and put $L_i(X)=\prod_{a\in V_i}(X-a)$. From $L_0=X$, adjoining the next basis vector $e$ gives
+\[
+                         L_{i+1}=L_i^2-L_i(e)L_i .
+\]
+Indeed $V_{i+1}$ consists of $V_i$ and $e+V_i$, and induction shows that $L_i$ is additive with at most $i+1$ terms. Starting from the full field, split each coset into two children. For a child $v+V_i$ reduce the parent remainder modulo $L_i(X)-L_i(v)$. This preserves its values on the child and at the leaves returns the desired evaluations. Parent degrees are below $2^{i+1}$, so sparse long division takes $O(2^i\log q)$ field operations per child. Summed over each level this is $O(q\log q)$. Field arithmetic by binary polynomials costs $\operatorname{poly}(\log q)$ bit operations per operation. With $r=O_A(\ell)$ polynomials, both time in word operations and packed scratch space in bits are bounded by $w\operatorname{poly}_A(\ell)$. In particular this space is $O_A(Kw)$.
+
+Finally use Lemma~\ref{lem:basecorrect} with $L=d+15wK$. Search the sorted replacements by binary search in $O(\log(K+1))$ word operations. Off that list return zero if flagged, or evaluate the base function using the batched labels and the slot queries. Its polynomial vector, or the zero vector on the zero branch, gives the asserted $p_s$. This proves all three claims, including the worst-case costs for every index.
+\end{proof}
+
+\section{Predicting overlapping majorities}\label{sec:maj}
+The functions of Proposition~\ref{prop:base} have exact projections,
+but two labels could still give the same function. To separate labels we
+will use a vector of majority bits. We first set aside the union of the two exceptional sets and all inputs on which the two table strings agree.
+On all remaining inputs a prescribed XOR forces a low-degree prediction of \emph{every} majority bit after fixing the addresses and tail bits, as shown in Section~\ref{sec:maj-xor}.
+Each prediction can depend on all remaining free bits, so there is no reason
+for the individual successes to be independent.
+
+Write $Y_S(x)=\mathbf 1\{\sum_{i\in S}x_i>|S|/2\}$ for strict majority on
+a set of coordinates of $x\in\{0,1\}^n$. In this section $D$ bounds the degree of each predictor. All polynomial degrees
+are total degrees over $\mathbb F_2$. We use $\log$ to base two and
+$\ln$ to base $e$.
+
+\begin{lemma}[Counting supports]\label{lem:maj-support}
+Let $\mathcal S$ be any family of odd-sized subsets of $[n]$.
+For each $S\in\mathcal S$ let $P_S$ be a polynomial of degree at most $D$
+in the $n$ variables. If $G$ is the set where $P_S=Y_S$ for every $S$,
+then
+\begin{equation}\label{eq:maj-support}
+ |G|\le\#\{I\subseteq[n]: |I\cap S|\le (|S|-1)/2+D
+                              \ \text{for every } S\in\mathcal S\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use the interpolation on the two halves of a Boolean cube in
+Smolensky's method, as described in \cite[Section~2]{majchl2}.
+Fix $S$ and put $a=(|S|-1)/2$. On the inputs to $S$ of weight at most $a$,
+the squarefree monomials of degree at most $a$ form a basis. Their
+evaluation matrix, indexed by supports in increasing order of size, is
+triangular with ones on the diagonal. Complementing all bits of $S$
+preserves the space of degree at most $a$ and interchanges the two halves.
+Thus any function on the $S$-cube has the form $u+Y_S v$, with $u,v$
+of degree at most $a$. Interpolate $u$ on the lower half and $v$ on
+the residual on the upper half.
+
+On $G$ we can replace $Y_S$ by $P_S$. If $I$ violates the condition
+for $S$, apply the representation to the factor $x^{I\cap S}$ of the
+squarefree monomial $x^I=\prod_{i\in I}x_i$. Multiplying back by
+$x^{I\setminus S}$ gives terms of total degree at most
+\[
+ |I\setminus S|+a+D<|I|.
+\]
+Reducing squares cannot increase the degree. Induction on $|I|$ therefore
+expresses every restricted monomial as a linear combination of the
+permitted ones. Reducing one violation may introduce another, but the
+total degree drops at every reduction. All point indicators on $G$ are
+multilinear polynomials, so the restrictions span a space of dimension
+$|G|$. This proves \eqref{eq:maj-support}.
+\end{proof}
+
+This is also a direct instance of the classical footprint bound
+\cite[Corollary~1 of the authors' version]{majfoot}. For a graded
+monomial order the reduction gives a vanishing polynomial with leading
+monomial $x^I$ for every forbidden support, and $x_i^2-x_i$ excludes
+squares.
+
+\begin{proposition}[Odd unions of blocks]\label{prop:maj-upper}
+For an integer $D\ge 2^{32}$ put
+\[
+ \ell=\lfloor\log D\rfloor,\qquad
+ m=\min\{j\ge1:j\text{ odd},\ j\ell^2\ge(256D)^2\}.
+\]
+Choose $g\ge1$ groups of $\ell$ blocks of $m$ bits each, all blocks disjoint,
+with $g\ell m\le n$. In each group take all unions of an odd number
+of blocks. This gives $r=g2^{\ell-1}$ majorities. For uniform $x$ and
+any degree-$\le D$ predictors in all $n$ variables,
+\begin{equation}\label{eq:maj-upper}
+ \Pr_x[P_S(x)=Y_S(x)\ \text{for all these unions }S]
+ \le \exp(-g\ell/512).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Draw a uniform \emph{monomial support} $I\subseteq[n]$. In one block
+$C$ let $R=2|I\cap C|-m$. This sum of independent fair signs satisfies
+$\mathbb E R^2=m$ and $\mathbb E R^4=m+6\binom m2=3m^2-2m$.
+Splitting at $R^2=m/4$ and using Cauchy--Schwarz gives
+\[
+ m\le m/4+\sqrt{3m^2\Pr[R^2\ge m/4]}.
+\]
+By symmetry each block has probability at least $3/32$ of contributing
+an excess $|I\cap C|-m/2\ge\sqrt m/4$.
+
+If at least $\ell/16$ blocks in a group have this excess, take the largest
+odd number of them. This number is at least $\ell/32$ since $\ell\ge32$.
+Their union $S$ is one of the prescribed tests and satisfies
+\[
+ |I\cap S|-|S|/2\ \ge\ \ell\sqrt m/128\ \ge\ 2D.
+\]
+Thus $I$ violates \eqref{eq:maj-support}. Within a group the block events
+are independent, so Hoeffding's inequality bounds the fraction of
+permitted supports by
+$\exp(-2\ell(3/32-1/16)^2)=\exp(-\ell/512)$.
+The support choices in different groups are independent as well.
+Multiplication and Lemma~\ref{lem:maj-support} give \eqref{eq:maj-upper}.
+
+For completeness, the tail bound used here follows by writing
+$\phi(u)=\ln\mathbb E\exp(u(Z-\mathbb E Z))$ for a Bernoulli variable
+$Z$. Then $\phi(0)=\phi'(0)=0$ and $\phi''(u)$ is the variance under
+exponential tilting, at most $1/4$. Thus $\phi(u)\le u^2/8$. For an
+average of $k$ independent such variables, exponential Markov with
+$u=\pm4\eta$ gives a bound $\exp(-2k\eta^2)$ on each tail at distance
+$\eta>0$ from the mean.
+\end{proof}
+
+\paragraph{Comparison with disjoint blocks.}
+For $k$ disjoint blocks of equal odd size $M=2a+1$, the product
+bound from \eqref{eq:maj-support} already follows from the XOR correlation
+estimate of Chattopadhyay et al.\ \cite[Section~2.3, pp.~6--7]{majchl1}.
+Indeed, for any nonempty set $J$ of blocks, fix every variable outside
+those blocks. The XOR of the selected predictors still has degree at most
+$D$ over $\mathbb F_2$. For the error bits $e_i=P_i+Y_i$ their estimate,
+averaged over the fixed variables, gives
+\[
+ \left|\mathbb E(-1)^{\sum_{i\in J}e_i}\right|
+ \le \beta^{|J|},\qquad
+ \beta=2^{1-M}\sum_{j=\max(0,a-D+1)}^a\binom Mj .
+\]
+Expanding $2^{-k}\prod_i(1+(-1)^{e_i})$ and using binomial symmetry gives
+\[
+ \Pr[e=0]\le ((1+\beta)/2)^k
+ =\left(2^{-M}\sum_{j=0}^{\min(M,a+D)}\binom Mj\right)^k .
+\]
+The precise binomial sum comes from the first version. The revised
+Theorem~1 \cite{majchl2} gives $(4D/\sqrt M)^k$ for XOR correlation
+with Boolean-valued polynomials over any field. The disjointness
+condition matters. For two triples sharing two bits, constant zero
+predictors succeed together with probability $3/8$, exceeding the
+disjoint probability $1/4$. In Proposition~\ref{prop:maj-upper} we
+list the unions in advance so that the support itself can determine
+which constraint it violates.
+
+\section{From exact projections to small XOR frequencies}\label{sec:maj-xor}
+We now choose parameters independently of the local notation in Section~\ref{sec:baseapprox}. Here $E$ bounds the number of exceptions per label, $Q$ is the table size, $t$ counts table lookups and $r$ counts majority bits. The counts $t$ and $r$
+can differ substantially. Our construction encodes the original label
+in the high coefficients of a polynomial and appends enough low
+coefficients to preserve the projections. The majority bits are used
+only after the lookups.
+
+\begin{proposition}[Finite construction]\label{prop:maj-xor}
+Let $X=\{0,1\}^w$. Suppose labels $s\in\{0,1\}^L$, $L\ge Kw$, specify
+functions $f_s:X\to X$ with exactly $2^{L-wu}$ labels meeting any
+prescription on $u\le K$ distinct inputs. For each $s$, suppose there is
+a vector $p_s$ of polynomials of degree at most $D$ over $\mathbb F_2$
+such that $f_s(x)\ne p_s(x)$ for at most $E$ inputs.
+Use $D,\ell,m$ as in Proposition~\ref{prop:maj-upper}. For positive
+integers $g,b$ set
+\[
+ t=g\ell,\qquad r=g2^{\ell-1},\qquad Q=2^b,\qquad c=\lceil L/b\rceil .
+\]
+Assume
+\begin{equation}\label{eq:maj-width}
+ tb+g\ell m\le w,\qquad tb+r-1\le w,\qquad Q\ge 2(tK+c).
+\end{equation}
+There are functions $h_{s,z}:X\to X$ indexed by all pairs $(s,z)$ of bit strings
+of lengths $L$ and $tKb$. With $B=L+tKb$, exactly $2^{B-wu}$ labels meet
+each such prescription. For all different labels $(s,z),(s',z')$
+and every $a\in X$,
+\begin{equation}\label{eq:maj-rate}
+ \Pr_{x\text{ uniform on }X}
+   [h_{s,z}(x)\oplus h_{s',z'}(x)=a]
+ \le 2^{-t}+\exp(-t/512)+2E\,2^{-w}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Represent $\mathbb F_Q$ in a binary polynomial basis. Pad $s$ on the
+right with zeros and split it into $c$ field elements. Use these as
+the coefficients of degrees $tK$ through $tK+c-1$ of a polynomial
+$F_{s,z}$ over $\mathbb F_Q$. Use the $tKb$ bits of $z$ in order for
+the coefficients of degrees $0$ through $tK-1$. Tabulate the polynomial
+at all $Q$ field elements.
+
+Read the first $tb$ bits of $x$ as $t$ field elements, allowing repetitions.
+Concatenate the table values at these addresses, in order, into a string
+$v_{s,z}(x)$ of $tb$ bits. Use the next $g\ell m$ bits for the groups of
+Proposition~\ref{prop:maj-upper}. Form the $r$-bit vector $Y(x)$ in group
+order and within a group in increasing order of the binary masks selecting
+an odd number of blocks. Any remaining input bits are used only by $f_s$.
+
+Read strings $v,Y$ as coefficient lists in $\mathbb F_2[T]$, constant
+coefficient first. Write $J(v,Y)$ for the $w$ bits of their ordinary
+polynomial product, padded with zeros. The second inequality in
+\eqref{eq:maj-width} ensures there is no truncation or modular reduction.
+Set
+\[
+ h_{s,z}(x)=f_s(x)\oplus J(v_{s,z}(x),Y(x)).
+\]
+Apply this rule at every input, including exceptional inputs of $f_s$.
+
+\paragraph{Counting labels.}
+Fix $u$ distinct inputs and the desired output at each. They use
+$j\le tu\le tK$ distinct addresses altogether. Prescribe values at
+just these $j$ addresses. This fixes all the product terms, so the
+adjusted output prescriptions admit exactly $2^{L-wu}$ choices of $s$.
+For each such $s$, choose the coefficients of degrees $j$ through
+$tK-1$ freely. Interpolation at the $j$ distinct addresses now gives
+unique coefficients of degrees below $j$. Summing over all prescriptions
+of table values gives
+\[
+ 2^{bj}\,2^{L-wu}\,2^{b(tK-j)}=2^{B-wu}.
+\]
+Conditioning on the entire table instead would reveal the high coefficients
+and hence $s$.
+
+\paragraph{Fixing two labels.}
+Their table polynomials differ, since all label bits are present in the
+coefficient lists. The difference has degree at most $tK+c-1$, hence
+vanishes at fewer than half the addresses. For uniform $x$ the $t$
+addresses are independent draws with replacement. The probability that
+$v_{s,z}(x)\oplus v_{s',z'}(x)=0$ is therefore at most $2^{-t}$.
+
+First replace both base functions by $p_s,p_{s'}$, charging the union
+of their exceptional sets globally at cost at most $2E\,2^{-w}$.
+Fix addresses giving a nonzero difference string $v$ and fix all tail
+bits. The bits in the majority groups remain independent and fair.
+Since $\mathbb F_2[T]$ is an integral domain, multiplication by $v$ gives
+an injective linear map from $r$ bits to $w$ bits. Choose a linear left
+inverse $R_v$. By bilinearity the prescribed XOR for the polynomial
+versions forces
+\[
+ Y(x)=R_v\big(p_s(x)\oplus p_{s'}(x)\oplus a\big).
+\]
+Each right-hand bit has total degree at most $D$ in all the remaining
+variables. Proposition~\ref{prop:maj-upper} bounds the conditional
+probability by $\exp(-t/512)$. Averaging and including both charges
+proves \eqref{eq:maj-rate}. The left inverse is used only in the proof.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Use Proposition~\ref{prop:base} with $L=d+15Kw=\Theta_A(Kw)$,
+$D=\Theta_A(\log w)$ and $E=K$. For sufficiently large $w$ we have
+$D\ge2^{32}$. With $\ell,m$ as in Proposition~\ref{prop:maj-upper} take
+\[
+ b=\min\{j\ge1:j2^j\ge8L\},\qquad
+ g=\left\lfloor\frac{w}{2\ell m}\right\rfloor .
+\]
+Then $b=\Theta_A(\log w)$ and $Qb=O(L)$ by minimality.
+Since $m=\Theta_A((\log w)^2/(\log\log w)^2)$, eventually $g\ge1$,
+$b\le m$ and $2^\ell\le D\le m$. Hence $tb\le g\ell m\le w/2$
+and $r\le g\ell m\le w/2$. Also $tKb\le Kw\le L$, so
+$2b(tK+c)\le4L+2b\le8L\le bQ$ for large $w$.
+This verifies \eqref{eq:maj-width}.
+
+Since $w/(\ell m)$ tends to infinity and $K\le w^A$, we obtain
+\[
+ t=g\ell=\Theta_A\left(\frac{w(\log\log w)^2}{(\log w)^2}\right),\qquad
+ 2^{-t}+\exp(-t/512)+2K\,2^{-w}
+ =2^{-\Omega_A(w(\log\log w)^2/(\log w)^2)}.
+\]
+The bound in \eqref{eq:maj-rate} is eventually below one. Taking $a=0$ shows that all labels give
+distinct functions. Drawing exactly
+\[
+ B=L+tKb=L+O_A\big(Kw(\log\log w)^2/\log w\big)
+\]
+independent fair bits therefore makes the functions equiprobable,
+and the projection counts give exact $K$-wise independence.
+
+\paragraph{Preprocessing.}
+All parameter choices use integer comparisons. As $Q$ is polynomial
+in $w$ for fixed $A$, we can find a monic irreducible of degree $b$
+over $\mathbb F_2$ by enumeration and trial division up to degree
+$\lfloor b/2\rfloor$, with fixed ordering. Existence follows from
+the finite-field theorem. Construct the table by Horner evaluation at
+each point with ordinary polynomial arithmetic in the chosen basis.
+The coefficient list occupies $b(tK+c)=O(L)$ bits and the packed
+table occupies $Qb=O(L)$ bits. Enumerations reuse workspace. This
+adds deterministic polynomial bit time in $w$ and $O_A(Kw)$ bits,
+including temporary storage.
+
+\paragraph{Read-only queries.}
+Each packed entry spans at most two words. The $t$ reads and concatenation
+take $O(t)$ word operations. Count the weights of the blocks one bit
+at a time, keeping just the $\ell$ current weights. In each group scan
+the $2^\ell$ masks. Spend $O(\ell)$ operations per mask counting selected
+blocks and adding their weights. For each odd mask, compare twice that
+sum to the number of selected bits. For the resulting bit in position
+$j$ starting at zero, XOR $v$ shifted left by $j$ into an accumulator
+if the bit is one. The width bound ensures that no high bit is lost.
+All offsets fit in a word. The extra work is
+\[
+ O(t+g\ell m+g\ell2^\ell+r)=O(w)
+\]
+word operations with $O(\ell+1)$ auxiliary words. Include this work on
+every branch, even when the base routine returns zero or finds an entry
+in its replacement table. Together with Proposition~\ref{prop:base}
+the total space is $O_A(Kw)$ bits and the worst-case query cost is
+$w\operatorname{poly}_A(\log w)$ word operations.
+\end{proof}
+
+\subsection{A comparison for smaller \texorpdfstring{$K$}{K}}\label{sec:scan}
+A generalized Reed--Solomon evaluation already gives a stronger XOR bound
+when a query can afford a scan of all coefficients. We use the nonzero
+column multipliers of \cite[equation~(1) of the authors' version]{majgrs}.
+Fix an integer $A\ge2$. Throughout this subsection take $w$ sufficiently large in terms of $A$. For $w\le K\le w^A$ the following direct implementation uses $O(Kw)$
+bits and $O(w+K\log^2 w)$ word operations per query. Thus for
+$K\le w(\log w)^C$ with $C$ fixed, that method also meets a
+$w\operatorname{poly}(\log w)$ query budget. At $K=w^2$ the scan alone
+takes at least $K$ operations, whereas Theorem~\ref{thm:main} uses $o(K)$.
+This comparison concerns specific implementations.
+
+Let $n$ be the smallest integer above $w$ of the form $e3^j$ with
+$e\in\{4,6,8,10\}$ and $j\ge0$. Successive ratios are at most $3/2$,
+so $n\le 3w/2$ for $w\ge4$. Put $N=3^j$ and choose a generator $\omega$
+of $\mathbb F_{2^e}^*$. The ring
+$\mathbb F_{2^e}[T]/(T^N-\omega)$ is a field. Indeed any root has order
+$N(2^e-1)$ since $3\mid 2^e-1$. For positive $a$,
+$v_3(2^{ea}-1)=v_3(2^e-1)+v_3(a)$, where $v_3$ counts factors of three.
+This follows by factoring the difference of powers, since an exponent
+coprime to three adds no factor and cubing adds exactly one for bases
+congruent to one modulo three. Thus the least extension degree containing
+a root is $N$.
+
+Embed the inputs by zero padding and choose a fixed field element $c$
+outside the image. With $K$ independent uniform coefficients let $P$
+have degree below $K$ and output the first $w$ binary coordinates of
+$(x+c)P(x)$. Interpolation, nonzero scaling and coordinate projection
+give exact independence. For distinct labels, $(x+c)(P-P')(x)$ is
+nonconstant of degree at most $K$, including when $P-P'$ is constant.
+Each XOR word has $2^{n-w}$ lifts and each lift at most $K$ preimages.
+The frequency is at most $K2^{n-2w}\le K2^{-w/2}$, below one since $w^A2^{-w/2}<1$ for the chosen range.
+Thus the $nK$ fair bits index distinct functions.
+
+For the word cost, use $e$ binary coefficient planes of length $N$.
+In each plane split into segments of $\lfloor w/(2s)\rfloor$ bits
+with $s=\lceil\log(w+1)\rceil$ and $2s\le w$. Expand each bit to the low bit of an
+$s$-bit slot. A pair of segments multiplies in one word with no carry
+between slots, since each convolution coefficient is below $2^s$.
+A mask retains its parity. Accumulate the shifted segment products by
+XOR, combine planes by the fixed small-field multiplication tensor, and
+fold the high coefficients using $T^N=\omega$. Each segment product
+and its folded part span constantly many aligned words. There are
+$O(\log^2 w)$ segment pairs.
+
+Store the coefficients tightly packed. To expand one segment, pad its
+length to the next power of two $B_0$, with $B_0s\le w$. For
+$p=B_0/2,B_0/4,\ldots,1$, keep the lower half of each current group of
+$2p$ bits and shift its upper half by $p(s-1)$ positions, using the same
+two masks for all groups at this level. This places each new group's start
+at $s$ times its original index while leaving the group internally packed.
+Each coefficient therefore expands in $O(\log^2 w)$ operations.
+Horner evaluation uses only a constant number of expanded field elements
+at a time. Input conversion and final packing cost $O(w)$ operations.
+The $O(\log w)$ mask words and working registers fit the stated space,
+and all initialization takes polynomial bit time.
+
+\section{The limit of prediction by low-degree polynomials}\label{sec:maj-lower}
+For a nonempty family $\mathcal S$ of at most $n$ odd-sized subsets of
+$[n]$, let its value be the largest fraction of the cube where all the
+majorities $Y_S$ are predicted correctly by one degree-$\le D$ polynomial
+over $\mathbb F_2$ per set, each allowed to use all $n$ variables.
+Let $\mathcal A(n,D)$ be the minimum value over these families.
+The targets use the original bits, with no sign changes depending on
+the set.
+
+\begin{theorem}\label{thm:maj-extremal}
+For $D,\ell,m$ as in Proposition~\ref{prop:maj-upper} and $n\ge2\ell m$,
+\[
+ -\ln\mathcal A(n,D)=\Theta\big(n(\ln D)^2/D^2\big)
+\]
+with absolute constants.
+\end{theorem}
+
+\begin{proof}
+For the hard family choose $g=\lfloor n/(\ell m)\rfloor$.
+Then $g2^{\ell-1}\le g\ell m\le n$ and $g\ell\ge n/(2m)$.
+Proposition~\ref{prop:maj-upper} gives the required lower bound on
+the negative logarithm.
+
+For the other direction allow any family of at most $n$ sets, even
+of even size. First bias all bits in the same direction. Under the
+product measure $\mu$ with one-bit probability
+$p=1/2-16\ln(D)/D\in(0,1/2)$, each majority admits a predictor $Q_S$
+on its own variables of degree at most $D$ with error at most $D^{-4}$.
+Indeed, if $a=|S|\ge D^2/(128\ln D)$, the constant zero works by
+Hoeffding's bound $\exp(-2a(1/2-p)^2)\le D^{-4}$. The empty set is
+immediate.
+
+For smaller positive $a$, let $M$ be the largest power of two at most
+$D+1$ and let $W$ be the weight on $S$. Take the unique representative of
+$W\bmod M$ in $[pa-M/2,pa+M/2)$ and predict whether it exceeds $a/2$.
+Since $M>D/2$, the error probability is at most
+$2\exp(-M^2/(2a))\le2D^{-16}\le D^{-4}$.
+The predictor has degree at most $M-1$ by the low-bit representation
+of symmetric functions \cite[Lemma~11]{majviola}. Indeed, for $2^j<M$
+the elementary symmetric polynomial of degree $2^j$ extracts bit $j$
+of $W$, by comparing coefficients in
+$(1+T)^W=\prod_{j:W_j=1}(1+T^{2^j})$ over $\mathbb F_2$.
+Any truth table on these bits has a multilinear expansion, giving
+degree at most $1+2+\cdots+M/2=M-1$ after substitution.
+One can alternatively interpolate on the consecutive weight layers
+in the interval intersected with $[0,a]$ \cite[Theorem~22]{majstv} and reduce modulo two.
+
+Pad the error vector $(Q_S+Y_S)_S$ to length $n$. Its expected weight
+is at most $nD^{-4}$, so at least half the mass lies on vectors of weight
+at most $\rho n$, where $\rho=2D^{-4}$. Their number is at most
+\[
+ \sum_{j\le\rho n}\binom nj
+ \le \exp\big(n[-\rho\ln\rho-(1-\rho)\ln(1-\rho)]\big)
+ \le \exp(n/D^2).
+\]
+The first inequality follows from the binomial expansion with parameter
+$\rho$ by bounding each per-vector mass below by
+$\rho^{\rho n}(1-\rho)^{(1-\rho)n}$. The last uses
+$\rho\ln(e/\rho)\le D^{-2}$.
+Thus some fixed error vector occurs on a set $G$ of $\mu$-mass at least
+$\exp(-n/D^2)/2$. Add its bits to the predictors as constants, correcting
+all of them on $G$.
+
+For uniform measure $U$ write $Z=\mu/U$ pointwise.
+Independence gives $\mathbb E_U Z^2=(1+4(1/2-p)^2)^n$.
+By Cauchy--Schwarz,
+\[
+ U(G)\ge\frac{\mu(G)^2}{\mathbb E_U Z^2}
+ \ge \tfrac14\exp\big(-(1024(\ln D)^2+2)n/D^2\big).
+\]
+This completes the proof since $n(\ln D)^2/D^2$ is bounded below by
+a positive constant in the stated range.
+\end{proof}
+
+The predictors used in this existence argument need not arise from
+any pair of labels. The theorem gives a limit for this majority
+prediction problem. It gives no lower bound on the actual collision
+frequency or query time in Theorem~\ref{thm:main}.
+
+\section*{Verification and disclosure}
+Lean checks cover selected bucket counts, bounds on addresses and table sizes, two segment-length identities under capacity assumptions, a degree reduction and selected size estimates for the overlapping tests. The total number of correction bits, the full storage analysis, the distribution, the implementation and the two main theorems rely on the arguments in the text.
+
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript.
+
+\clearpage\small
+\begin{thebibliography}{99}
+\bibitem{dlw}
+Y. Dodis, S. Lovett and D. Wichs.
+\href{https://doi.org/10.1145/3798129.3800855}{Locally computable high independence hashing}.
+STOC 2026, 1465--1476. Numbering from the \href{https://cs.nyu.edu/~dodis/ps/twise.pdf}{author version}.
+\bibitem{cpt}
+T. Christiani, R. Pagh and M. Thorup.
+\href{https://doi.org/10.1145/2746539.2746620}{From independence to expansion and back again}.
+STOC 2015, 813--820. See the \href{https://www.rasmuspagh.net/papers/expanders.pdf}{author version}.
+\bibitem{ku}
+K. S. Kedlaya and C. Umans.
+\href{https://doi.org/10.1109/FOCS.2008.13}{Fast modular composition in any characteristic}.
+FOCS 2008, 146--155. See the \href{https://users.cms.caltech.edu/~umans/papers/KU08b.pdf}{author version}.
+\bibitem{oldword}
+J. Zhang. \emph{Stateless hashing from algebraic geometry codes over growing fields}.
+\href{https://github.com/ypp6rc46vr-commits/orthogonal-arrays-and-stateless-hashing/blob/fc3b510f28033814a1d2aafa0da00ab6623c1168/hashing.tex}{Preprint at revision \texttt{fc3b510f}} (2026).
+\bibitem{companion}
+J. Zhang. \emph{Uniform stateless hashing and differences between functions}. Companion manuscript, version 2 (2026).
+\bibitem{baseAGM}
+N.~Alon, O.~Goldreich and Y.~Mansour.
+\href{https://doi.org/10.1016/S0020-0190(03)00359-4}{Almost $k$-wise independence versus $k$-wise independence}.
+\emph{Inform. Process. Lett.} \textbf{88} (2003), 107--110.
+Numbering follows the \href{https://www.tau.ac.il/~nogaa/PDFS/agolman6.pdf}{author version}.
+\bibitem{baseJustesen}
+J.~Justesen.
+\href{https://doi.org/10.1109/TIT.1972.1054893}{Class of constructive asymptotically good algebraic codes}.
+\emph{IEEE Trans. Inform. Theory} \textbf{18} (1972), 652--656.
+\bibitem{baseGUV}
+V.~Guruswami, C.~Umans and S.~Vadhan.
+\href{https://doi.org/10.1145/1538902.1538904}{Unbalanced expanders and randomness extractors from Parvaresh--Vardy codes}.
+\emph{J. ACM} \textbf{56} (2009), Article 20, 1--34.
+\bibitem{baseTUZ}
+A.~Ta-Shma, C.~Umans and D.~Zuckerman.
+\href{https://doi.org/10.1007/s00493-007-0053-2}{Lossless condensers, unbalanced expanders, and extractors}.
+\emph{Combinatorica} \textbf{27} (2007), 213--240.
+Numbering follows the \href{https://www.cs.tau.ac.il/~amnon/Papers/TUZ.C07.pdf}{author version}.
+\bibitem{baseHLW}
+S.~Hoory, N.~Linial and A.~Wigderson.
+\href{https://doi.org/10.1090/S0273-0979-06-01126-8}{Expander graphs and their applications}.
+\emph{Bull. Amer. Math. Soc.} \textbf{43} (2006), 439--561.
+\bibitem{majchl1} E. Chattopadhyay, P. Hatami, C. H. Lee, S. Lovett, A. Tal and E. Viola.
+\href{https://arxiv.org/pdf/2609.28839v1#page=6}{Exponential correlation bounds for polynomials}.
+arXiv:2609.28839v1, 2026, Section~2.3, pp.~6--7.
+\bibitem{majchl2} E. Chattopadhyay, P. Hatami, C. H. Lee, S. Lovett, A. Tal and E. Viola.
+\href{https://arxiv.org/pdf/2609.28839v2#page=2}{Exponential correlation bounds for polynomials}.
+arXiv:2609.28839v2, 2026, Theorem~1 and Section~2.
+\bibitem{majfoot} O. Geil and U. Mart\'inez-Pe\~nas.
+\href{https://doi.org/10.1017/S0963548318000342}{Bounding the number of common zeros of multivariate polynomials and their consecutive derivatives}.
+Combin. Probab. Comput. 28 (2019), 253--279.
+See \href{https://arxiv.org/pdf/1707.01354v1#page=6}{the authors' version, Corollary~1}.
+\bibitem{majgrs} P. Beelen, D. Glynn, T. H{\o}holdt and K. Kaipa.
+\href{https://doi.org/10.3934/amc.2017057}{Counting generalized Reed--Solomon codes}.
+Adv. Math. Commun. 11 (2017), 777--790.
+See \href{https://arxiv.org/pdf/1611.04341v1#page=2}{the authors' version, equation~(1)}.
+\bibitem{majviola} E. Viola.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2021.111}{Fourier conjectures, correlation bounds, and majority}.
+ICALP, LIPIcs 198 (2021), 111:1--111:15.
+\bibitem{majstv} S. Srinivasan, U. Tripathi and S. Venkitesh.
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2019.28}{On the probabilistic degrees of symmetric Boolean functions}.
+FSTTCS, LIPIcs 150 (2019), 28:1--28:14.
+\end{thebibliography}
+\end{document}

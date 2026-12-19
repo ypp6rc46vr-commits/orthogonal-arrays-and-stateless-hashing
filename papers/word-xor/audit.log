@@ -1,0 +1,42 @@
+Label124.obs (b e a H G : ℕ) (h : e ≤ b) (D : ℕ) (k : b + a * H ≤ D) :
+  G * e + G * (b - e) = G * b ∧ G * (a * H) + G * (D - (b + a * H)) = G * D - G * b
+'Label124.obs' depends on axioms: [propext, Quot.sound]
+Label124.joint (H G a e B : ℤ) : G * e * H + G * a * H * B = G * H * (e + a * B)
+'Label124.joint' depends on axioms: [propext]
+Label124.cancel {α β : Type} [Fintype α] [Fintype β] (append : α ≃ β) (u : α → ℤ) (v : β → ℤ)
+  (h : ∀ (i : α), u i = -v (append i)) (empty single : ℤ) (hs : empty = -single) :
+  empty + ∑ i, u i + single + ∑ j, v j = 0
+'Label124.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Label124.retained (q N r s hits H total : ℕ) (a : 1024 * N * r ≤ q) (b : q * s ≤ 128 * hits)
+  (c : q * s ≤ H + 2 * N * r * s) (d : hits + 2 * H ≤ total + 2 * (q * s)) : q * s ≤ 256 * total
+'Label124.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fast124.support (n U j : ℕ) (size : U ≤ j) (keep : 15 * j ≤ 16 * n) : U ≤ 2 * n
+'Fast124.support' depends on axioms: [propext, Quot.sound]
+Fast124.light (U R B P T G : ℕ) (p : 0 < P) (ceil : U * R ≤ B * P) (hit : 3 * B ≤ 4 * (T + G))
+  (heavy : 8 * P * T < 2 * U * R) : 2 * G ≥ B
+'Fast124.light' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fast124.weight (U R B P G L M W : ℕ) (ceil : U * R ≤ B * P) (good : B ≤ 2 * G) (width : M ≤ 8 * R * L)
+  (dist : G * P * L ≤ 64 * W) : U * M ≤ 1024 * W
+'Fast124.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fast124.address (U M g v : ℕ) (hv : v < U * g) (h : g ≤ M) : v / g < U ∧ v % g < M
+'Fast124.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fast124.table (b c t K L Q : ℕ) (hb : 0 < b) (high : c * b ≤ L + b) (big : 8 * L ≤ b * Q) (en : t * K * b ≤ L)
+  (le : b ≤ L) : 2 * (t * K + c) ≤ Q
+'Fast124.table' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fast124.indices (L w u t K b j : ℕ) (old : w * u ≤ L) (read : j ≤ t * K) :
+  2 ^ (L - w * u) * 2 ^ (b * (t * K - j)) * 2 ^ (b * j) = 2 ^ (L + t * K * b - w * u)
+'Fast124.indices' depends on axioms: [propext, Quot.sound]
+Overlap124.drop {I : Type} [DecidableEq I] (A S : Finset I) (a D b : ℕ) (h : a + D < (S ∩ A).card)
+  (prod : b ≤ (S \ A).card + a + D) : b < S.card
+'Overlap124.drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overlap124.odd (l n : ℕ) (hl : 32 ≤ l) (good : l ≤ 16 * n) : ∃ k ≤ n, k % 2 = 1 ∧ l ≤ 32 * k
+'Overlap124.odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overlap124.gap (l k D u : ℝ) (hd : 0 < D) (hk : l ≤ 32 * k) (hu : 0 ≤ u) (size : 256 * D ≤ l * u) : D < k * u / 4
+'Overlap124.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overlap124.ratio (e : ℝ) (h : 3 / 32 ≤ e) : 1 / 512 ≤ 2 * (e - 1 / 16) ^ 2
+'Overlap124.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overlap124.widths (l b g m r w : ℕ) (budget : 2 * l * m * g ≤ w) (power : 2 ^ (l - 1) ≤ l * m) (hb : b ≤ m)
+  (outputs : r = g * 2 ^ (l - 1)) : g * l * b + g * l * m ≤ w ∧ g * l * b + r - 1 ≤ w
+'Overlap124.widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Overlap124.change (p u c a : ℝ) (pa : 0 ≤ a) (lo : a / 2 ≤ p) (cauchy : p ^ 2 ≤ u * c) : a ^ 2 ≤ 4 * u * c
+'Overlap124.change' depends on axioms: [propext, Classical.choice, Quot.sound]
