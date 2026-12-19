@@ -1,0 +1,835 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=27mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143B4D}
+\definecolor{sea}{HTML}{006B69}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\usepackage{needspace}
+\hypersetup{pdftitle={Uniform stateless hashing and differences between functions},pdfauthor={Jiming Zhang}}
+\newcommand{\sect}[1]{Section~\ref{sec:#1}}
+\emergencystretch=1em
+\clubpenalty=5000\widowpenalty=5000
+\newcommand{\polylog}{\operatorname{polylog}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}UNIFORM STATELESS HASHING}
+\fancyhead[R]{\small\sffamily\color{sea}PREPRINT}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Discrete mathematics\quad\textbar\quad Algebraic coding theory}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\parskip}{2.7pt}
+\setlength{\parindent}{1em}
+\setlist{leftmargin=1.6em,topsep=3pt,itemsep=3pt,parsep=0pt}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\{0,1\}}
+\newcommand{\A}{A_d}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\secname}[2]{\par\Needspace{6\baselineskip}\bigskip\refstepcounter{section}\label{sec:#1}\pdfbookmark[1]{#1. #2}{s#1}\noindent{\Large\sffamily\bfseries\color{ink}\textcolor{sea}{#1}\quad #2\par}\medskip}
+\newcommand{\lead}[1]{\par\Needspace{3\baselineskip}\medskip\noindent\textsf{\textbf{\color{ink}#1}}\enspace}
+\newcommand{\thm}[1]{\par\Needspace{3\baselineskip}\medskip\noindent\textsf{\textbf{\color{sea}#1}}\enspace}
+\newcommand{\pg}{\par}
+\raggedbottom
+\linespread{1.07}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\abs}[1]{\left|#1\right|}
+\begin{document}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\done}{\hfill$\square$}
+\noindent{\fontsize{23}{27}\selectfont\sffamily\bfseries\color{ink}Uniform stateless hashing and\\differences between functions\par}\medskip
+\noindent{\large Jiming Zhang}\par\bigskip
+\noindent\textbf{Abstract.}
+We sample a uniform member of a family of distinct functions from $m$ inputs to $n$ symbols. On any $t$ distinct inputs the outputs are exactly uniform and independent. For $s=n+m/t$, one construction achieves $s^{O(t)}$ functions, $O(t\log s)$ stored bits and expected fair bits, expected $O(t)+\polylog(m+n)$ initialization and worst-case $O(t)$ stateless evaluation simultaneously. In the large-domain branch, a sparse integer correction to an algebraic geometry code separates sampling from evaluation.
+
+We also ask how often two fixed functions differ by a prescribed residue at a random input. Two other constructions encode the entire sampling index in polynomial coefficients. For six symbols and $t\le10^{-5}\sqrt m$, every such frequency for different indices lies within $0.045$ of $1/6$, with the same time bounds. For growing alphabets we give an explicit upper bound of order $t/m+t/n$ when $m$ is polynomially bounded in $t$ and the bound is below one.
+
+\secname{1}{Two directions of uniformity}
+\noindent
+Let $[m]=\{1,\ldots,m\}$, $[n]_0=\{0,\ldots,n-1\}$, $n\ge2$, $1\le t\le m$, $r=m/t$ and $s=n+r$. Identify outputs with $\Z/n$. A random function $H:[m]\to[n]_0$ is $t$-independent if the outputs on each $t$-set are uniform on $[n]_0^t$. Writing all functions of a uniform family as rows gives an orthogonal array without repetitions when the functions are distinct.
+For example, a sampler used to replay a computation must return the same value whenever an input recurs. It may be cheap to generate labels and expensive to store all $m$ answers. If several labels describe one function, uniform sampling of labels may also give that function extra weight. We require equal probabilities on the functions themselves.
+
+There is a second sampling experiment. Fix two distinct rows $f,g$, choose a column uniformly and consider
+\[
+ D_z(f,g)=\frac{1}{m}\#\{i\in[m]:f(i)-g(i)=z\bmod n\}.
+\]
+Testing equality at one uniform input misses a difference with probability $D_0$. In a uniform family of size $N$, column balance fixes the \emph{average} of $D_0$ over distinct ordered pairs at $(N/n-1)/(N-1)$ by counting equal entries in each column. The maximum can be much larger. When $m=t$, exact uniformity requires all functions, including two differing at just one input. We therefore separate the all-parameter question from results controlling every pair.
+
+\thm{Theorem 1.}
+There is a uniform algorithm sampling a $t$-independent function uniformly from a set of at most $s^{Ct}$ distinct functions for an absolute $C$. The bounds are
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Construction, expected & $O(t)+\operatorname{polylog}(m+n)$ word operations\\
+Evaluation, worst case & $O(t)$ word operations, deterministic and stateless\\
+Stored object & $O(t\log s)$ bits\\
+Randomness, expected & $O(t\log s)$ independent fair bits\\
+Evaluation workspace & $O(t)$ words\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Model.} Put $u=m+n$ and $\lambda=\lceil\log_2 u\rceil$. Use a word RAM with word length a sufficiently large constant times $\lceil\log_2(m+n)\rceil$, indexed memory, word arithmetic including multiplication, quotient and remainder, and bit operations including shifts. One operation may request any specified number of independent fair bits up to a word. Count every returned bit. Draw a uniform integer below $a$ by rejection on $\lceil\log_2 a\rceil$ bits, in fewer than two attempts on average. Fixed draw widths and packing strides are computed once by integer operations in polylogarithmic time. No shared advice is used. All preprocessing is charged. The storage bound concerns the resulting object. Construction may use additional temporary space, in particular on a rare exact arithmetic path. The letter $u$ also denotes a local scan length, bucket width or equation right side where specified. Queries are read-only and use no fresh randomness.
+
+\lead{What changes from the earlier construction.}
+Our earlier preprint \cite[Theorem 1 and Corollary 6]{old} achieved the two linear time terms with support at most $s^{O(t)}$. Its equal-weight representation allowed repeated functions. For every fixed $\varepsilon>0$, \cite[Theorems 7 and 9]{old} also gave uniform sampling of distinct functions with $O_\varepsilon(t\log s)$ stored bits and expected fair bits. The two compact implementations had an $O_\varepsilon(t^{1+\varepsilon})$ term in either initialization or evaluation. Corollary 10 of that paper gave both linear time terms with $u=m+n$ in place of $s$ in the size and bit bounds. Theorem 1 here achieves both linear terms at scale $s$ for uniform sampling of distinct functions. All initialization bounds include an additive polylogarithmic term in $u$.
+
+For example, take fixed $n$ and $m=t\lceil\log_2 t\rceil^2$ as $t$ tends to infinity. Then $\log s=\Theta(\log\log t)$ whereas $\log u=\Theta(\log t)$. This comparison concerns the stated upper bounds.
+
+The change is in the large-domain branch. The earlier compact construction assigned replacement symbols in order of the exceptional positions determined by two codewords \cite[Sections 12--15]{old}. We use a single coefficient rectangle and draw a colored set independently of its coefficients. The expected set size can grow with $t$. Sections 13--16 give a hard size bound, preserve the exact prescribed marginals and make every completed label equally likely. A query can read its correction directly from the sampled set.
+
+Several ingredients are shared with \cite{old}. Sections 3--4 there already use independent colored corrections for small means. Sections 5--11 below reproduce the tower construction and its cost analysis with minor changes. Section 12 combines the earlier small-domain method with equal-weight sampling, and Sections 17--18 reuse the prefix of \cite[Lemma 8 and Theorem 9]{old}. The support argument in Section 19 also follows that paper. Readers familiar with these steps can start with Lemma 2, equations (4)--(6) and Section 18.
+
+For six symbols, a column relabelling of an earlier whole-array construction \cite{oldarrays}
+already gives asymptotically uniform differences at the same family size
+(Section~21). Theorem~10 supplies a finite bound and fast local access
+without constructing that table. Both fixed-pair constructions use Lemmas 2 and 3 directly, without the tower or the prefix.
+
+\lead{Three separate families.}
+In the table, initialization is expected and queries are worst case. Every row gives uniform distinct functions with $N\le s^{O(t)}$ and $O(t\log s)$ stored bits and expected fair bits. Constants in the last row may depend on $d$. Write $\Delta=\max_{f\ne g,z}|D_z(f,g)-1/n|$.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result and domain & Pair guarantee & Initialization & Query\\
+\midrule
+Theorem 1, all & none required & $O(t)+\polylog u$ & $O(t)$\\
+Theorem 10, $n=6$, $10^5t\le\sqrt m$ & $\Delta<0.045$ & $O(t)+\polylog u$ & $O(t)$\\
+Theorem 11, $m\le t^d$, $B_d<1$ & $D_z\le B_d$ & $O_d(at+\log u)$ & $O_d(at)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $d=2^h$ for fixed $h\ge1$, $B_d=2^{d-2}(44t/m+35t/n)$ and $a=2+\max(1,\lfloor\log_q n\rfloor)$ for a specified $m<q\le2m$. For instance $d=2$, $m=n=t^2$ gives $B_2=79/t$ and $a=3$ for $t\ge80$. For both pair results the query needs only constant additional words, and an arbitrary valid binary index can also be decoded in polynomial bit time in $t,\log u$. Theorem 1 gives output-sensitive listing instead (Corollary 9).
+
+\lead{A convention on retries.}
+Each terminating transcript fixes a prefix of the fair bit stream, leaving the unused bits independent and fair. Return a constant without reading bits when the range has size one. With independent attempts, success probability $p>0$, mass $p_\ell$ for a successful label and unconditional mean cost $G$ per attempt, the final mass is $p_\ell/p$ and the expected cost is $G/p$. Indeed reaching attempt $j$ depends only on earlier attempts and has probability $(1-p)^{j-1}$. This applies separately to operations and bits even if the cost and outcome within an attempt are correlated. Bounded worst-case fair-bit use is impossible even for one uniform six-valued output, since it would give dyadic probabilities.
+
+\secname{2}{From uniform labels to a new alphabet}
+\noindent
+Harvey and Sahami \cite[Theorem 14 and Section 7]{hs} ask about duplicate rows, unconditional initialization time and local access to algebraic geometry codes. In our first construction, a short label initially permits repetitions. Sections 17--18 encode it in a random prefix. In the other constructions the label affects the entire polynomial. The following lemma allows both uses.
+
+\thm{Lemma 2 (range correction).}
+Let $A=n\lceil Q/n\rceil=Q+b$ with $0\le b<n$. Choose maps $g:[Q]_0\to[n]_0$ and $w:[b]_0\to[n]_0$ such that $|g^{-1}(y)|+|w^{-1}(y)|=A/n$ for every $y$. A discrete record $U$ determines a subset $S$ with colors in $[b]_0$. Assume
+\begin{enumerate}
+\item each prescription of $i\le t$ distinct members and their colors holds with probability $A^{-i}$, allowing other members freely,
+\item conditional on any positive-probability record, the raw symbols $X_x$ on any $j\le t$ different inputs are jointly uniform on $[Q]_0^j$.
+\end{enumerate}
+Return $w(\operatorname{color}(x))$ at selected positions and $g(X_x)$ elsewhere. The result is $t$-independent.
+
+\lead{Proof.}
+Before fixing the record, inclusion-exclusion gives the probability of $i$ specified colors and $v$ specified absences, $i+v\le t$, as
+\[
+ A^{-i}\sum_{j=0}^v(-1)^j\binom vj(b/A)^j=A^{-i}(Q/A)^v.
+\]
+Thus the tested states have product law. Fixing the record, count the raw symbols jointly at just the absent positions. Summing over the states for targets $y_x$ on $h\le t$ inputs gives
+\[
+ \prod_x\left(\frac QA\frac{|g^{-1}(y_x)|}{Q}+
+                  \frac{|w^{-1}(y_x)|}{A}\right)=n^{-h}.
+\]
+The argument may be repeated in each fixed outer environment and then averaged. It needs no independence between the full raw table and the record.\done
+
+In Sections 3--20 take $g(X)=X\bmod n$ and $w(c)=n-b+c$. Each of the last $b$ buckets lacks one preimage. For $b=0$ all positions are absent. In Sections 21 onwards we change both the maps and the way $U$ enters the raw symbols.
+
+\lead{Two regimes.}
+When $m\le(5s)^4$, a prime field with $2mn<Q\le4mn$ still has $\log Q=O(\log s)$. The correction can have size at most $t$ by a sparse construction based on Karloff and Mansour \cite[Section 5]{km}. The challenge is to draw equal-weight labels while using few actual random bits.
+
+When $m>(5s)^4$, Sections 5--11 give a small-field $t$-independent vector. Now the expected number of corrections can grow with $t$. We cap it deterministically at $4t$ while preserving the required probabilities. Sections 13--16 make the multiplicities integral and the sampler exact. Since the correction is independent of the codeword we can build the entire list before any query. No search for exceptional points of a sampled codeword is needed.
+
+\secname{3}{A sparse draw for small means}
+\thm{Lemma 3.}
+For $M$ positions, $1\le u\le M$, integers $A>0$, $b\ge0$ with $Mb\le A$, a deterministic scan of $u$ independent uniform integers in $[A]_0$ produces a colored set of size at most $u$ satisfying the inclusion probabilities of Lemma 2 through order $u$. The scan takes worst-case $O(u)$ word operations on word-size data. If $Mb/A\le1/2$ and unused digits need not be retained, at most two digits are needed in expectation.
+
+\lead{Proof.}
+When $b=0$ return the empty set. Otherwise use the peak rule of \cite[Sections 3--4]{old}. In this proof alone write $m=M$, $t=u$ and $\lambda=b/A$. A draw $z<mb$ has label $1+\lfloor z/b\rfloor$ and color $z\bmod b$. Other draws are invalid. Let $a$ be the length of the longest valid strictly increasing prefix of labels. For $0\le k\le a$ let $J_k$ count the initial run immediately after this $k$-prefix of valid, strictly decreasing labels outside the prefix set. If $a=0$ select nothing. Otherwise retain the first $a$ labels if $J_a$ is even and the first $a-1$ if odd. Keep their colors. The scan costs $O(t)$ since a decreasing run can be checked against the increasing prefix by a single pointer moving backwards. Equality of positions stops the scan even if the colors differ.
+
+\lead{Parity identity.}
+Give $k$ the score $\sum_{j=0}^{J_k}(-1)^j$. These zero-one scores sum to one. Indeed, group terms by $\ell=k+j$. For $\ell>0$ a cut is possible precisely when the first $\ell$ labels are valid, distinct and increase to a peak and then decrease, allowing either side to be empty. The two cuts place the peak on opposite sides and cancel. Only the empty term survives. For $k\le a-2$ one has $J_k=1$, so the rule selects exactly the prefix with score one.
+
+\lead{Stopping early.}
+The draw at which the increasing run stops, if present, must be reused as the first possible member of the decreasing run. No draw after the first invalid draw can be needed. Truncated at $t$ draws, that stopping time has mean $\sum_{i=0}^{t-1}(mb/A)^i$, at most two when $mb/A\le1/2$. In particular, under this last condition taking $u=M$ and generating only the inspected draws costs expected $O(1)$ operations and $O(\log A)$ expected fair bits. In Theorem 1 the lazy full-strength draw is only a proposal, with a separate final label.
+
+\secname{4}{Exact probabilities and parameter choices}
+\noindent
+For a fixed $k$-set, the probability of drawing its sorted prefix is $\lambda^k$. Given that prefix, the probability that $J_k\ge j$ is $\binom{m-k}j\lambda^j$ for $0\le j\le t-k$. Its selection probability is consequently
+\[
+ w_k=\lambda^k\sum_{j=0}^{t-k}(-1)^j\binom{m-k}j\lambda^j .
+\]
+For a prescribed $i$-set, $i\le t$, inclusion therefore has probability
+\[
+ \sum_{k=i}^t\binom{m-i}{k-i}w_k
+ =\lambda^i\sum_{\ell=0}^{t-i}\binom{m-i}\ell\lambda^\ell
+                 \sum_{v=0}^\ell\binom\ell v(-1)^{\ell-v}
+ =\lambda^i .
+\]
+Inclusion-exclusion gives the required joint membership laws. The colors are independent uniform given the retained labels, giving the prescribed colored inclusion probability $A^{-i}$. The sparse law and the use of independent corrections have a direct antecedent in Karloff and Mansour \cite[Section 5]{km}. In particular the number of raw strings for one complete colored $k$-set is
+\[
+ \sum_{j=0}^{t-k}(-1)^j\binom{m-k}{j}b^j A^{t-k-j},
+\]
+obtained by multiplying $w_k$ by $A^t/b^k$. Sampling all digits by rejection, when required, takes expected $O(t)$ operations.\done
+
+\lead{Branch selection.}
+If $m\le4t$, simply draw and store the entire uniform function. In the rest of the proof suppose $m>4t$. Section 12 treats $m\le(5s)^4$ with Lemma 3. Now suppose $m>(5s)^4$. Choose the least prime in the following interval by trial division in $O(p^2)=O(t)$ operations by (1), and set the field parameters as follows.
+\[
+ \lceil s\rceil<p\le2\lceil s\rceil,\qquad q=p^2,\qquad K=\F_{q^2}.
+\]
+Thus $5\le p<5s$, $p^4<m$ and $r<p$. Let $d=p^j$ be the smallest power such that $d(q^2-q)\ge m$, and write $j=2H+e$ with $e\in\{0,1\}$. We have $d\ge p$ and
+\[
+        p^3\le qd<\frac{pm}{q-1}\le\frac{2m}{p}<2t .                 \tag{1}
+\]
+The factor $p$ in the minimality estimate comes from using a half step when $e=1$. The following sections produce a $t$-independent vector of symbols over $K$ with both linear setup and linear evaluation cost. We use $K$ for the field only. Letters $A$ and $B$ used in the tower estimates are local to that construction.
+
+\secname{5}{Interpolation from two pole bounds}
+\noindent
+Let $F/K(x)$ be a separable function field extension of degree $d$ with one rational place $P$ above infinity, totally ramified. Write $g_F$ for its genus. We use divisors and places in the usual function-field notation \cite{st}. For a divisor $D$ write $\LL(D)=\{f:(f)+D\ge0\}\cup\{0\}$. Write $(b)_\infty$ for the pole divisor of $b$.
+
+\thm{Lemma 4.}
+Let $(b_i)_{i=1}^d$ be a $K(x)$-basis, with trace dual $(b_i^*)$, so $\Tr_{F/K(x)}(b_i b_j^*)=\mathbf1_{i=j}$. Suppose there are effective divisors $D_+,D_*$ such that
+\[
+                  (b_i)_\infty\le D_+,\qquad (b_i^*)_\infty\le D_*
+                         \quad(1\le i\le d).
+\]
+For any nonnegative integer $A$, put $a=\lfloor A/d\rfloor$. Then
+\[
+  \LL(AP-D_*)\ \subseteq\
+  \VV=\operatorname{span}_K\{x^j b_i:0\le j\le a,\ 1\le i\le d\}
+          \ \subseteq\ \LL(AP+D_+).                                  \tag{2}
+\]
+At any $t$ distinct rational places disjoint from $P,D_+,D_*$, evaluation on $\VV$ is surjective if $A-\deg D_*-t>2g_F-2$.
+
+\lead{Proof.}
+The right inclusion uses $(x)_\infty=dP$. For $f$ on the left, every $fb_i^*$ is regular away from $P$, with pole order at most $A$ there. Its trace is integral at each finite base place. At infinity, each conjugate in a common splitting field has valuation at least $-A/d$ in base units, by uniqueness of the place above infinity. Their sum therefore has valuation at least $-\lfloor A/d\rfloor$. Thus the coefficient $\Tr(fb_i^*)$ is a polynomial in $x$ of degree at most $a$, which proves (2). Subtracting the sum of the $t$ places from $AP-D_*$ decreases the Riemann--Roch dimension by $t$ under the stated hypothesis \cite[Theorem 1.5.17]{st}. The kernel of evaluation on the left is precisely this smaller space.\done
+
+\lead{Role of the two bounds.}
+The upper bound on primal poles alone would control zeros. We need the opposite inclusion for independence. Subtracting the common dual pole bound from the divisor on the left of (2) makes all coordinate traces regular at the finite places. In particular we can draw a short rectangular coefficient array and evaluate using just the primal functions.
+
+\secname{6}{A tower with an intermediate step}
+\noindent
+Use the parameters in Section 4. The second Garcia--Stichtenoth tower \cite{gs,nw} is defined over $K=\F_{q^2}$ by
+\[
+ L(z)=z^q+z,\qquad \phi(z)=\frac{z^q}{z^{q-1}+1}=\frac{z^{q+1}}{L(z)},
+ \qquad L(x_{i+1})=\phi(x_i).
+\]
+Start with $F_0=K(x_0)$ and adjoin $x_1,\ldots,x_H$ successively. The pole of $x_0$ is totally ramified at each step, and $x_i$ has a simple pole there at level $i$. Indeed, if the right side has a simple pole, the equation for the reciprocal of the new variable is Eisenstein, as detailed below. Each step has degree $q$.
+
+If $e=1$, take one extra intermediate extension. Choose $c\ne0$ with $L(c)=0$ and adjoin $w=x_{H+1}^p-c^{p-1}x_{H+1}$ in place of $x_{H+1}$. The $q$ translations by $\ker L$ are the full group at a step. Exactly $\F_p c$ fixes $w$, so this step has degree $p$. Writing $\alpha=c^{p-1}$ gives
+\[
+              w^p+\alpha^p w=\phi(x_H)
+\]
+since $\alpha^{p+1}=-1$. Denote the resulting field by $F$. It has degree $d$ over $K(x_0)$ and a unique rational place $P$ over infinity, hence constant field $K$.
+
+\lead{Evaluation places.}
+Every base value with $L(x_0)\ne0$ in $K$ gives $\phi(x_0)\in\F_q^*$. Each further equation has $q$ distinct solutions of nonzero trace, with $p$ choices at an intermediate step. Thus we have $d(q^2-q)$ completely split rational places. Choose the first $m$ in the ordering of Section 11.
+
+\lead{Different bound.}
+For a tower starting at any variable and ending after degree $D$, including an optional intermediate step, the different has degree at most $2(q+1)D$. Its support lies over infinity and the $q$ zeros of $L$ on the base. Consequently the genus is at most $qD+1$ by Hurwitz \cite[Theorem 3.4.13]{st}. We recall the local verification to include the intermediate field.
+
+Write $u$ for the right side. The derivative with respect to the new generator is $1$ for a full step and $\alpha^p$ for the intermediate step. Both are units, so either extension is unramified wherever $u$ is integral. At a simple pole of $u$, first work in the full extension. For a root of $X^q+X=u$, its reciprocal $U$ satisfies $U^q-U^{q-1}/u-1/u=0$. The derivative of this polynomial at $U$ has valuation $2(q-1)$ upstairs. Each nonidentity translation changes the uniformizer $U$ by an element of valuation two. For the intermediate field, the subgroup $\F_p c$ fixing it gives different exponent $2(p-1)$ for the full extension over that field. By transitivity, the intermediate field over the base has different exponent $(2(q-1)-2(p-1))/p=2(p-1)$ \cite[Theorem 3.8.7 and Corollary 3.4.12]{st}. Thus the exponent is $2(e_Q-1)$ in either case.
+
+\secname{7}{Ramification and the bases of short blocks}
+\noindent
+At a pole, $\phi(z)-z$ is integral. At a nonzero trace-zero base value, $\phi$ has a simple pole. A first trace-zero value higher in the tower can only follow a string of zeros, because $\phi$ has its only zero at zero. For the branch above zero compare \cite[Section 4.1]{li}.
+
+Suppose $x_i$ first takes a nonzero value $\beta$ above zero, so $L(\beta)=0$, and put $a_0=\beta^{q+1}\in\F_q^*$. Congruences here mean equality modulo the local valuation ring. Since $x_i-\beta$ and $L(x_i)$ have equal positive valuation,
+\[
+            \phi(x_i)\equiv a_0/L(x_i)
+                  =a_0/\phi(x_{i-1})=L(a_0/x_{i-1}).
+\]
+Translate the next generator by $-a_0/x_{i-1}$. Its equation now has integral right side, so that step is unramified and $x_{i+1}\equiv a_0/x_{i-1}$. At zeros of $x_j$ with $j\ge1$,
+\[
+      1/x_j\equiv 1/L(x_j)=L(1/x_{j-1}).
+\]
+Using also $\phi(z)\equiv z$ at poles, the same translation argument continues to $x_{2i}\equiv a_0/x_0$ if the tower goes that far. This is a simple pole since the preceding steps here were unramified. All later steps are of simple-pole type. The argument may be stopped at any level. Transitivity preserves the exponent $2(e_Q-1)$, proving the asserted degree bound by summing over the $q+1$ base places.
+
+\lead{One block.}
+Consider $\ell\ge1$ consecutive full steps, rename their variables $y_0=x,y_1,\ldots,y_\ell$ and work first in $E=K(x,y_1,\ldots,y_\ell)$ over $K(x)$, of degree $D=q^\ell$. Let $P_E$ be its place at infinity. Over $R=K[x]$, take the integral closure in $E$. For each residue class modulo $D$ choose an element $b_i$ in this ring of smallest nonnegative pole order $w_i$ at $P_E$ in that class. Such orders exist and
+\[
+                 w_i\le 2g_E+D-1\le4qD
+\]
+by Riemann--Roch. These elements form a free $R$-basis. Independence follows by distinct orders modulo $D$. To span, cancel a leading term with a scalar times a suitable nonnegative power of $x$ times the element of the same residue class. The residue field at $P_E$ is $K$ and the order decreases until the remainder vanishes.
+
+\secname{8}{A common pole bound for the dual basis}
+\noindent
+At finite places the trace dual of the integral basis lies in the inverse different by its trace characterization \cite[Proposition 3.4.2 and Definition 3.4.3]{st}. At infinity the elements $b_i x^{-\lceil w_i/D\rceil}$ have valuations forming a permutation of $0,\ldots,D-1$. They form an integral basis locally, since they are independent modulo the base uniformizer by these valuations and total ramification. Their trace duals $b_i^* x^{\lceil w_i/D\rceil}$ belong to the inverse different. Multiplication by $x^{-\lceil w_i/D\rceil}$ retains this property. Thus the \emph{same} different divisor bounds the poles of every $b_i^*$, with degree at most $2(q+1)D$.
+
+\lead{Single steps.}
+For a single full step we may use $1,y_1,\ldots,y_1^{q-1}$. Its dual elements are $y_1^{q-1-j}+\mathbf1_{j=0}$ for $0\le j<q$, by the coefficients of the defining polynomial divided by $Y-y_1$ and its derivative at $y_1$ (equivalently, by Lagrange interpolation on its roots). See also \cite[proof of Theorem 3.5.10, (3.59)--(3.60)]{st}. For the intermediate step use the powers of $w$ through $p-1$. Its derivative in the equation of Section 6 is a nonzero constant, so its dual also consists of constant-coefficient polynomials of degree below $p$. Comparing pole degrees on both sides of each equation shows that $y_1$ and $w$ each have pole degree $q$ in their respective one-step fields. For either choice, the primal and dual bases have a common pole bound of degree at most $qD$, supported away from the split places.
+
+\lead{Combining the blocks.}
+Use $B$ blocks, counting the intermediate step separately when present. Shift the variables of a block starting at level $i$ to their original indices, as in \cite[Propositions III.1 and III.2]{nw}. The pole degree of $x_i$ in $F_i$ is $q^i$, by induction using the degrees $q$ of both $L$ and $\phi$. Thus $[F:K(x_i)]=d$, and a divisor of the block field pulls back with degree multiplier $d/D$. The extension of this block after enlarging the base to $F_i$ still has degree $D$ by the pole at infinity. Hence the basis and its trace pairing are preserved under this base change, by tensoring its multiplication matrices.
+
+Take all products of one basis element from each block. They form a basis over $K(x_0)$. Their trace duals are precisely the corresponding products of dual elements, by successive relative traces from the top. Adding the pulled-back common pole bounds yields $D_+,D_*$ as in Lemma 4, disjoint from the evaluation points, with
+\[
+                    \deg D_+,\deg D_*\le 4Bqd\le 8Bt .               \tag{3}
+\]
+
+\secname{9}{Uniform preprocessing for a short block}
+\thm{Lemma 5.}
+For $\ell\ge1$ full steps and $D=q^\ell$, all values of an integral basis as in Section 7 on the $(q^2-q)D$ split places can be prepared deterministically in $(qD)^{O(1)}$ word operations and words of space, with absolute exponents.
+
+\lead{Proof.}
+Shum et al.\ \cite[Section IV, Theorem 7]{shum} construct generator matrices. Narayanan and Weidner \cite[Section V-A]{nw} precompute evaluations on short towers. We give details so the dependence on a growing $q$ is explicit. First work in the monomial basis
+\[
+ u_I=\prod_{i=1}^{\ell} y_i^{I_i},\qquad 0\le I_i<q.
+\]
+Its trace dual $(u_I^*)$ consists of products of the one-step duals of Section 8. The dual is obtained from the monomials by an invertible matrix over $K$. Each monomial and dual monomial has pole degree at most $W=\ell(q-1)D$. Indeed each variable has pole degree $D$ on the block. Finite poles lie only over the zeros of $P_0=x^q+x$, by the equations of the tower.
+
+\lead{Computing multiplication.}
+With $T=P_0^{3W}$, the structure constants
+\[
+             T\Tr_{E/K(x)}(u_I u_J u_M^*)
+\]
+are polynomials of degree at most $3W(q+1)$. Multiplication by $T$ clears every finite pole before taking the trace. The pole order of the product without $T$ is at most $3W$ at infinity, and $\deg T=3Wq$. We use the loose bound displayed above.
+
+Interpolate over an extension of $K$ of size greater than $3W(q+1)+q+1$, taking the least sufficient extension degree. Its size is polynomial in $qD$, so one may find an irreducible by enumeration and trial division. At each nonbad base value form the fiber algebra successively by the monic relations of Section 6. All denominators are units. Indeed a value with $L(y_i)=0$ at a later step would force the previous variable to be zero and hence the initial value to be bad. Compute inverses by linear algebra. At each step extend the multiplication table using reduction of powers through $2q-2$. These computations specialize the monomial basis and its products, giving all the interpolation values after scaling. The interpolants descend to $K$ by uniqueness.
+
+\lead{An order.}
+The $R$-lattice $\mathcal A=R\cdot1+\sum_{I\ne0}R T u_I$ is closed under multiplication by the bound just proved. Its discriminant has degree $2(D-1)\deg T$, since the monomial trace matrix has constant nonzero determinant. Thus it already agrees with the integral closure away from $P_0=0$.
+
+\secname{10}{Normalization and reduction at infinity}
+\noindent
+For each linear factor $\pi=x-\alpha$ of $P_0$, repeat the following enlargement of the current order $\mathcal A$. This radical and idealizer method is a local instance of normalization by endomorphism rings of radical ideals \cite[Section 2]{bds}. We include the termination and cost arguments.
+
+\begin{enumerate}
+\item Compute $J=\sqrt{\pi\mathcal A}$. In the $D$-dimensional $K$-algebra $\mathcal A/\pi\mathcal A$, take the kernel of the map raising to the least power of $|K|$ at least $D$. This is a $K$-linear map with kernel the nilradical, since the nilpotence index of any nilpotent element is at most $D$. Lift this kernel together with $\pi\mathcal A$.
+\item Replace $\mathcal A$ by $(J:J)=\{f\in E:fJ\subseteq J\}$. Its elements are integral by their action on the full lattice $J$. It lies between $\mathcal A$ and $\pi^{-1}\mathcal A$ since $\pi\in J$. Thus it suffices to find constant-coordinate lifts $a$ from $\mathcal A/\pi\mathcal A$ such that $aJ\subseteq\pi J$. These are linear conditions modulo $\pi^2\mathcal A$. Complete a basis of the solution space to a constant change of basis, then divide just the solution columns by $\pi$.
+\item Stop at this factor when the order ceases to grow. Otherwise the discriminant degree drops by at least two, since the determinant of the change is a unit times a negative power of $\pi$.
+\end{enumerate}
+
+To see that stopping suffices, let $\overline{\mathcal A}$ denote the integral closure. If the quotient $\overline{\mathcal A}/\mathcal A$ still has a nonzero $\pi$-primary part, its submodule killed by $\pi$ is nonzero. On this submodule $J$ acts nilpotently. Thus a nonzero class represented by $f$ is killed by $J$. But
+\[
+             fJ\subseteq\mathcal A\cap\sqrt{\pi\overline{\mathcal A}}=J
+\]
+by lying over, contradicting termination. Each enlargement changes only the lattice at the chosen factor.
+
+\lead{Cost and reduced basis.}
+The number of steps is polynomial. Constant basis changes and division by linear factors preserve polynomial degree bounds on common denominators and numerators. Recompute multiplication from the original table and current coordinates by rational linear algebra, whose reduced entries have polynomial degree by minor bounds.
+
+The monomials have pole orders $\sum_i I_i q^{\ell-i}$, distinct modulo $D$. Their leading coefficients are one in the parameter $1/y_\ell$, since $y_i^q/y_{i-1}$ has residue one at infinity. Hence weights and leading terms of rational combinations are computable. If two integral basis elements have the same weight modulo $D$, cancel the larger leading term with a scalar times an $x$-power of the other. This unimodular move lowers the sum of nonnegative weights. The initial sum is polynomially bounded. Denominators do not grow and each multiplier has polynomial degree. The final weights are minimal in their classes by independence of residues. Substitution at the split places finishes Lemma 5.\done
+
+\secname{11}{Linear preprocessing and evaluation}
+\lead{Fields and indexing.}
+Use two quadratic extensions, with $K=\F_q+\omega\F_q$, $\omega^q=-\omega$. Enumerate the first nonsquare in each base field by Euler's criterion in $O(p^2\log p)=O(t)$ operations by (1). Store prime-field inverses by exponentiation within the same budget. Conjugation and norm then give inverses in both quadratic fields in constant time. Arithmetic and radix numbering in $K$ cost $O(1)$ word operations.
+
+Index split places by a base value $x_0=a_0+b_0\omega$ with $a_0\in\F_q^*$, $b_0\in\F_q$, followed by branch digits. After value $y$ each full step gives
+\[
+                   y_{\rm next}=\phi(y)/2+\beta\omega,\qquad \beta\in\F_q .
+\]
+For the intermediate step take $c=\omega$ and let $\beta$ run over representatives of $\F_q/\F_p$ using the second basis direction. Compute $w$ from this lift. The digits follow from mixed-radix indexing of the input minus one. Computing the chain uses $O(H+1+\log p)$ operations, including the last $p$-th power. The relevant indices fit in words by (1) and $d(q^2-q)<pm$.
+
+\lead{Choosing blocks without an unknown cutoff.}
+Run the algorithm of Lemma 5 for lengths $1,2,\ldots,H$ in that order with a combined budget of $t$ elementary operations, retaining completed tables only. Let $L_0$ be the largest completed length, or zero. Use consecutive blocks of length $L_0$ and a possibly shorter final block if $L_0>0$. Otherwise use the single-step bases of Section 8 throughout. Always use the single-step basis for a final intermediate extension.
+
+The number $B$ of blocks is absolutely bounded. Indeed, increase an absolute integer $c_0\ge1$ so that preparing one length $\ell$ costs at most $q^{c_0(\ell+1)}$. For large $H$ the sum through $\lfloor H/(2c_0)\rfloor$ is at most $Hq^{H/2+c_0}\le q^H\le d<t$. For bounded $H$ even one block per step suffices. This argument also covers $H=0$, when there is only an intermediate step. The budget can be enforced by counting elementary instructions and memory writes, with no bulk allocation. Polynomial-size indices in a block computation fit an absolute constant number of words since $qD\le qd<2t$.
+
+A block table is indexed by its initial value and branch digits. Read its entire row of $D$ values once, or compute the single-step powers in $O(D)$ operations. The cost summed over the blocks is at most $O(Bd)$. Products indexed by the $d$ basis tuples now cost $O(Bd)$ as well.
+
+\secname{12}{Uniform labels in the small-domain branch}
+\noindent
+Suppose $m\le(5s)^4$ and $m>4t$. Then $\log(mn)=O(\log s)$. Choose a prime $2mn<P\le4mn$ by the procedure below. Use $Q=P$ in Lemma 2. A uniform polynomial of degree below $t$ over $\F_P$ evaluated at $1,\ldots,m$ gives the required vector by interpolation. Since $0<b<n$ and $mb/A<1/2$, the independent correction is supplied by Lemma 3 with $u=t$.
+
+\lead{Equal multiplicity.}
+The number of possible ordered lists of coefficient and correction pairs at fixed $P$ is $(PA)^t$, which varies with $P$. Put $M=40tm^2n^2$, so $PA\le20m^2n^2$. On each attempt first generate a prime and then draw $t$ independent uniform integers in $[M]_0$. If any is at least $PA\lfloor M/(PA)\rfloor$, discard the entire attempt, including the prime. Otherwise reduce each modulo $PA$ and use quotient and remainder by $A$ as a coefficient and a draw of Lemma 3. Conditional on acceptance and $P$ these are independent uniform pairs, and the probability of rejection at this step is at most $tPA/M\le1/2$.
+
+\lead{Finding a prime.}
+We need few actual random bits. Goldreich and Rosen \cite[author version, Theorem 4.10]{gr} use pairwise independent trials for prime generation. Put $L=\lceil\log_2(2mn)\rceil$ and $a=\lceil\log_2(L^2)\rceil$. Apply a binary $L\times a$ Toeplitz matrix with independent fair bits on its diagonals to the $2^a$ distinct $a$-bit vectors in order, adding the same independent uniform $L$-bit offset to each output. The outputs are pairwise independent uniform. Indeed the first nonzero coordinate of an input difference lets one prescribe the product by solving for one new diagonal in each successive row. The offset makes the first output independent of the difference. See also \cite[technical report, Proposition 3]{cs} up to column reversal.
+
+Write $X=2mn\ge20$. Discard outputs at least $X$ and add $X+1$ to the rest. Take the first prime in this order, restarting if there is none. For $X\ge21$ the hit count $Y$ has mean
+\[
+ 2^{a-L}(\pi(2X)-\pi(X))\ge 3L^2/(10\ln X)>1
+\]
+by \cite[Corollary 3, (3.8)]{primes}. At $X=20$ one has $a=L=5$ and 23 suffices. Since $\operatorname{Var}Y\le\EE Y$, Cauchy--Schwarz gives $\Pr(Y>0)\ge\EE Y/(1+\EE Y)\ge1/2$. Deterministic primality testing \cite{aks,akserr} on all these candidates takes polylogarithmic time. The prime need not be uniform.
+
+\lead{Resulting label.}
+The successful matrix, offset and unreduced $M$-draws are equiprobable as complete tuples. Encode all fields at fixed widths. This uses $O(t\log s)$ bits and the expected number of random bits is of that order at most. Store the decoded polynomial and correction list too. Horner evaluation and a scan take $O(t)$ operations. More precisely, write $\sigma$ for the $2L+a-1$ matrix and offset bits, and $F_\sigma=PA\lfloor M/(PA)\rfloor$ on a hit. The label count and width are
+\[
+ |\Lambda|=\sum_{\sigma\ {\rm hitting}} F_\sigma^t,\qquad
+ f=2L+a-1+t\lceil\log_2 M\rceil.
+\]
+The whole attempt succeeds with probability at least $1/4$. Each successful tuple has one-attempt probability $2^{-(2L+a-1)}M^{-t}$. Conditional on success and $\sigma$, use only the remainder digits as the record of Lemma 2. Even digits unused by the scan stay in the unreduced label.
+
+\secname{13}{A small field and integer multiplicities}
+\noindent
+Now let $m>(5s)^4$ and $m>4t$. Use (2) with $x=x_0$ and $A=(8B+8)t$ and apply (3). Since $g_F\le qd+1$,
+\[
+ A-\deg D_*-t\ge 7t>2g_F-2,\qquad k_0=(\lfloor A/d\rfloor+1)d\le A+d=O(t).
+\]
+Draw $k_0$ independent uniform coefficients in $K$. The evaluation vector at the $m$ places of Section 6 is uniform on any $t$ positions by Lemma 4. Number its symbols from $0$ to $Q-1$ with $Q=q^2=p^4$. For each basis tuple evaluate its coefficient polynomial by Horner's rule and multiply by the basis value. Section 11 gives cost $O(t)$, including the deterministic table construction. Store only the coefficients and recompute the tables when queried, using an identical instruction budget and deterministic tie breaking.
+
+\lead{A sparse correction.}
+From now on reset $A=n\lceil Q/n\rceil$, $b=A-Q$ as in Lemma 2. Since $n<p$, we have $1\le b<n$. Put
+\[
+             \mu=\frac{mb}{Q}<\frac{trn}{p^4}<\frac{t}{4p^2}\le\frac{t}{100}.
+\]
+We will use this bound in place of the small-mean hypothesis in Lemma 3.
+
+\thm{Lemma 6 (integer correction).}
+Let $A=Q+b$ with $Q,b$ positive integers, $m>4t$, $mb/Q\le t/100$, and $D=A^{16t}$. There exist positive integer multiplicities $c_k$ per colored $k$-set for $0\le k\le4t$, zero thereafter, such that each prescription of $j\le t$ specified colors on $j$ positions occurs in $D/A^j$ of the $D$ labels. For the ideal weight of one fixed colored set,
+\[
+      w_k=D A^{-k}(Q/A)^{m-k},\qquad
+      \left|c_k/w_k-1\right|<2^{-12t}\quad(0\le k\le4t).            \tag{4}
+\]
+Here $w_k/D$ is the probability of exactly that colored set under independent choices of each color with probability $1/A$ and absence with probability $Q/A$.
+
+\lead{Proof.}
+For $0\le j\le k$ put $T_{jk}=\binom{m-j}{k-j}b^{k-j}$, counting the extensions of a prescription. The ideal weights satisfy $\sum_{k=j}^m T_{jk}w_k=D/A^j$ by the binomial identity. Put $c_k=0$ above $4t$, take $c_k=\lfloor w_k\rfloor$ for $t<k\le4t$, then determine $c_j$ in decreasing order from $j=t$ to $0$ by
+\[
+                    c_j=D/A^j-\sum_{k=j+1}^{4t}T_{jk}c_k .
+\]
+This gives integers and enforces all the equations, including the total at $j=0$.
+
+\secname{14}{The cost of repairing the low layers}
+\noindent
+For $j\le t$, triangular inversion gives
+\[
+ c_j-w_j=(-1)^{t-j}\sum_{k>t} T_{jk}\binom{k-j-1}{t-j}(w_k-c_k).      \tag{5}
+\]
+Indeed the inverse on the low layers has entries $(-1)^{i-j}T_{ji}$, by
+$T_{ji}T_{ik}=T_{jk}\binom{k-j}{i-j}$. Summing the alternating binomial expansion through $i=t$ gives (5). This is the subset correction in Razborov and Sherstov \cite[proof of Lemma 3.2]{rs}, applied within a fixed coloring. For truncation and moment preservation see also Sherstov and Wu \cite[Sections 3--5, especially Lemma 5.9]{sw}. We need integer multiplicities and an error estimate that supports an exact fast sampler.
+
+Since $w_k/w_j=Q^{-(k-j)}$, the amplification factor for a relative error at $k$ is, with $h=k-j$,
+\[
+ T_{jk}\binom{k-j-1}{t-j}\frac{w_k}{w_j}
+ \le\frac{(2\mu)^h}{h!}.
+\]
+For $k\le4t$, $w_k\ge A^{12t}e^{-\mu}$ by $(1+b/Q)^m\le e^\mu$. Thus flooring loses a relative fraction at most $A^{-12t}e^\mu$ on each rounded layer. Its total effect in (5) is at most $A^{-12t}e^{3\mu}$. Truncating above $4t$ loses at most
+\[
+ \sum_{h\ge3t+1}\frac{(2\mu)^h}{h!}
+ \le\sum_{h\ge3t+1}(e/150)^h .
+\]
+Here $A\ge 3$ since $mb/Q\le t/100$ and $m>4t$. The sum of the two error bounds is below $2^{-12t}$. This proves (4) and positivity.\done
+
+\lead{Why round before sampling?}
+The independent distribution has simple probabilities, but a selected set might contain all $m$ positions. Even a hard cutoff would change its low-order marginals. The integer repair provides a bounded-size support for each selected set and a fixed denominator for all events. We use both features to encode the successful outcome in a short recoverable label.
+
+One may compute any $c_k$ exactly in polynomial bit time in $m$ in the present branch. Indeed $A<2m$ and the floors use $D Q^{m-k}/A^m$. The repaired entries are at most $D$ and summands and partial sums have polynomial bit length. The next two sections avoid paying for this calculation on typical draws.
+
+\secname{15}{Sampling each label with equal probability}
+\thm{Lemma 7.}
+In the large-domain branch, one can draw a uniform label of Lemma 6 in $O(t)+\operatorname{polylog}(m+n)$ expected word operations using $O(t\log s)$ expected fair bits. It has a fixed-width encoding in $O(t\log s)$ bits, and membership and color queries take worst-case $O(t)$ operations.
+
+\lead{Proof.}
+A label is a colored set $S$ of size $k\le4t$ and an integer $0\le j<c_k$. In one attempt first draw the independent proposal of probability $w_k/D$ per particular colored set. Partition the domain into consecutive buckets, the last possibly shorter, of width $u=\lceil r\rceil$. In each bucket independently use Lemma 3 at full bucket strength, reading only the draws needed. This is valid since $ub/A\le2rb/Q\le1/50$. Each bucket gives independent colors and absences, by the full inclusion laws. Thus a proposal costs $O(t)$ expected word operations and $O(t\log A)$ expected bits. Stop the attempt and restart if more than $4t$ positions are selected. Count only buckets whose parity decision is complete. The last increasing position in a bucket may still be dropped. Use the actual final bucket length and allocate scan space as needed, without initializing a whole bucket.
+
+For the observed $k$ choose a power of two $H$ deterministically with $2w_k\le H\le8w_k$. Draw a uniform integer $j$ below $H$. Accept exactly when
+\[
+                   j<c_k\qquad\text{and}\qquad U<\frac{H}{8w_k},     \tag{6}
+\]
+where $U$ is an independent uniform real in $[0,1)$ used only by bit comparisons. Otherwise restart. As $c_k\le H$, every valid label is produced on one attempt with probability
+\[
+                        \frac{w_k}{D}\frac1H\frac{H}{8w_k}
+                        =\frac1{8D}.
+\]
+The success probability is exactly $1/8$. There is no need to retain failed attempts or the random bits used for comparisons.
+
+\lead{Fixed-width encoding.}
+Use the bucket order. Encode all counts by runs of ones separated by zeros, including a final zero, padded to $5t$ bits. Append $4t$ slots for offsets within buckets and colors, using $\lceil\log_2 u\rceil$ and $\lceil\log_2 b\rceil$ bits per slot. Fill unused bits with zeros. For $j$ reserve $16t\lceil\log_2 A\rceil+3$ bits since $H\le8D$. This is injective, with length determined before the random choice. Scanning the count stream and the slots suffices for a query. It remains to justify the time and randomness for (6). Within each bucket use increasing zero-based offsets and no color bits when $b=1$. Including the $k_0$ coefficients in $\lceil\log_2 Q\rceil$ bits each gives total label count $|\Lambda|=Q^{k_0}D$ and fixes the full width $f$ before sampling.
+
+\secname{16}{Exact comparisons on the word RAM}
+\noindent
+We may use $C=10$ below. Computing $c_k$, $w_k$ and $H/(8w_k)$ exactly takes $O(m^C)$ bit operations. Store the repaired entries and update $T_{j,i+1}=T_{ji}(m-i)b/(i+1-j)$ by exact division. Powers, floors and all repairs take $O(m+t^2)$ operations on $O(m\log m)$-bit integers, even by school arithmetic. This budget also covers in expectation the time and bits of a rational coin after any fixed $O(\log m)$ initial bits of $U$. If a threshold lies in the current dyadic interval, rescale its position to that interval. More explicitly, for a threshold $N/V$ after reading a prefix $x$ of length $a$, draw the conditional coin with probability $\min(V,\max(0,2^aN-xV))/V$ by a uniform integer draw below $V$.
+
+Write $a=(C+4)\lceil\log_2 m\rceil$ and $\eta=2^{-a}$. Compute a positive lower dyadic approximation $v\le w_k\le(1+\eta)v$ by repeated squaring in $D Q^{m-k}/A^m$. This takes polynomial time in $\log m$. In detail, round each normalized positive mantissa outwards at $P=a+\lceil\log_2 m\rceil+12$ bits, keeping exponents separately. Round the numerator down, denominator up and quotient down. Unfolding the powering trees gives fewer than $8m$ rounding sites including division. Each contributes at most $2^{2-P}$ to the absolute logarithmic error, so the total is below $\log(1+\eta)$. Take $H=2^{\lfloor\log_2 v\rfloor+3}$. Then $4v<H\le8v$ and the required bounds hold.
+
+\lead{Deciding (6).}
+Use the interval
+\[
+ [(1-\rho)v,(1+\rho)(1+\eta)v],\qquad \rho=2^{-\min(12t,(C+4)\lceil\log_2 m\rceil)}
+\]
+for $c_k$. If $j$ lies inside, compute $c_k$ exactly. Otherwise its comparison is determined. The probability of ambiguity is $O(\rho+\eta+1/H)$, by interval length and the uniform integer draw. Leading bits suffice to compare $j$ with these dyadics, or one may scan its $O(t)$ words. The large-domain bound $m>(5s)^4$ implies $t>5m^{3/4}$, so $\rho$ and $1/H$ are $O_C(m^{-C-4})$ by (4) and the lower bound on $w_k$.
+
+Use $\lceil\log_2(1/\eta)\rceil$ initial bits of $U$ and the interval
+$[H/(8(1+\eta)v),H/(8v)]$ for its threshold. If the intervals intersect use the exact conditional procedure above. This has probability $O(\eta)$, as the latter interval has length at most $\eta$. All comparisons with the approximate bounds use only polylogarithmic overhead besides scanning $j$. Conditional on any eligible proposal, the probability of either ambiguity is $O(m^{-14})$. Multiply by the conditional expected budget $O(m^{10})$, then average over proposals. The ordinary bucket cost is charged unconditionally. Dividing both mean costs per attempt by $1/8$ gives $O(1)$ expected extra cost from exact arithmetic, including fair bits. The usual path draws $O(t\log A+\log m)=O(t\log s)$ bits for (6), in word-size batches. This proves Lemma 7.\done
+
+\secname{17}{A prefix code for every alphabet}
+\noindent
+We next remove repetitions in the uniform labels. To make a label recoverable we will encode it in the first few values of the function. The encoding must still be uniform on every $t$ positions even conditional on the label. We first give the code needed for this purpose.
+
+\lead{An earlier route to a universal code.}
+The asymptotic small matrix used below can already be obtained from the Druk--Ishai construction \cite{di} as presented by Bootle, Chiesa and Liu \cite[full version, Theorem 7.6 and proof]{bcl}. With their $k=L$ and $c=1$, the field-independent circuit has output length $L$ and is bilinear in a message $x$ and a parameter $R$. For every nonzero $x$ the map in $R$ has rank $L$ over every prime field. Write the circuit as a sum of $O(L)$ terms $v_i\ell_i(x)r_i(R)$ over the integers. Indeed in bidegree $(1,1)$ each product gate introduces at most two products of linear forms, and existing terms propagate linearly. Thus at least $L$ of the $\ell_i(x)$ are nonzero. Their coefficient rows give the desired matrix with $O(L)$ rows, constructible in polynomial time. We give a direct proof with an explicit row count.
+
+\thm{Lemma 8.}
+For integers $h,D=\Theta(t)$ with $h\ge 2t$, chosen as below, there is a $D\times h$ matrix $B$ over $\Z/n$ such that $\wt(Bv)>t$ for every nonzero $v\in(\Z/n)^h$. Any specified column can be computed from the parameters in $O(t)$ word operations and workspace words.
+
+\lead{Proof.}
+We first build an integer matrix $E$ with $L$ columns and $98L$ rows, for $L\ge2$, with minimum distance at least $L$ over every prime field. Its first $2L$ rows evaluate a polynomial of degree below $L$ at $1,\ldots,2L$. This suffices for primes $p>2L$.
+
+For each prime $p\le2L$ use the following code over $\F_p$ in the other $96L$ rows. Take $v$ least with $p^v\ge4L$, so $v\le2L$ and $p^v\le8L^2$. Pack the input into $c=\lceil L/v\rceil$ extension field symbols, padding with zeros. Evaluate the corresponding polynomial of degree below $c$ at $2c$ distinct field elements. A nonzero message gives at least $c+1$ nonzeros. Encode each symbol by a linear map from $v$ digits to $16v$ digits of distance greater than $v$. The concatenation has distance greater than $L$ and length $32cv\le96L$. Pad with zeros.
+
+For the inner map the expected number of nonzero messages of weight at most $v$ after random encoding is at most
+\[
+ p^v\binom{16v}{v}p^{-15v}\le(16e/p^{14})^v<1.
+\]
+Fix one output form at a time by minimizing this conditional expectation. Enumerate all messages and candidate forms, using the binomial tail for the remaining independent outputs. The counts have polynomial bit length. This takes $L^{O(1)}$ operations, including extension construction by trial division and evaluation on unit messages.
+
+Combine these small-prime matrices entrywise by the Chinese remainder theorem. For each prime multiply the product of the other small primes by its inverse residue modulo that prime to get the corresponding idempotent modulo their product. This gives an integer lift. We only need the lift modulo $n$, so all products can be computed modulo $n$ and the small primes. No factorization of $n$ is required. The cost is $O(L^{c_0})$ word operations for some absolute integer $c_0$, independent of $n$.
+
+\secname{18}{Uniform sampling without repeated functions}
+\noindent
+Fix an integer $j\ge c_0$ and take $L=\lceil(2t)^{1/j}\rceil$, $h=L^j$, $D=(98L)^j$, $B=E^{\otimes j}\bmod n$. Both dimensions are $\Theta(t)$. Over each prime field tensoring multiplies the distance lower bounds. Indeed encode along the first axis, obtaining at least $L$ nonzero slices, and continue by induction on the remaining axes. For $v$ of additive order $a>1$ modulo $n$, scale by $a/p$ for a prime $p\mid a$. The resulting vector has order $p$ and lies in a copy of $\F_p^h$. Thus even after scaling, the output has weight at least $L^j$. Building the small matrix costs $O(t)$ and expanding the requested column as a product of $j$ columns takes $O(D)$ operations.\done
+
+\lead{Proof of Theorem 1.}
+For $m>4t$, first compute the base width $f$ for the branch prescribed by Section 4, charging any deterministic preprocessing. Put $g=\lceil f/(h\lfloor\log_2 n\rfloor)\rceil$. If $g(D+h)\ge m$, draw the full uniform table as for $m\le4t$. These decisions precede all random choices. Otherwise proceed as follows.
+
+In Section 12 retain the entire successful tuple. In the large-domain branch use the coefficient list of Section 13 and, independently, the label of Lemma 7. By Lemma 2 the base function is $t$-independent. In each branch the resulting label is uniform, with a fixed-length binary encoding in $O(t\log s)$ bits. The encoded data include all unused entries, with any padding fixed. Logically cut it into digits of $\lfloor\log_2 n\rfloor$ bits in $\Z/n$ and group into blocks of $h$ digits, padding with zeros. For each block $a$ take a fresh uniform $z\in(\Z/n)^D$ and prepend
+\[
+                         (z,\ a-B^\top z).
+\]
+Replace the first $g(D+h)$ positions by these blocks in order. Keep the base function at its original inputs on the remaining positions.
+
+For binary coset coding see \cite[Section IV, (13)]{ow}. We count over the residue ring directly. Fix a label and let $I,J$ specify the tested mask and data positions of a block, $|I|+|J|\le t$. Modulo every prime dividing $n$, $B_{I^c,J}$ has full column rank. Otherwise a nonzero message supported on $J$ would give a word supported on $I$, contrary to the prime-field distance in Lemma 8. An invertible minor for each prime remains invertible modulo its full prime power. Solving separately and applying the Chinese remainder theorem gives exactly $n^{D-|I|-|J|}$ masks for each prescription. The minors may differ between primes. Multiply these counts across blocks and then average over labels to obtain the suffix marginals. The prefix reveals $z$ and recovers $a$ by adding back $B^\top z$. Hence $N=n^{gD}|\Lambda|$ distinct functions have equal probability, or $N=n^m$ for either full-table branch. In particular each prescription on $j\le t$ inputs has exactly $N/n^j$ solutions.
+
+\lead{Cost.}
+As $h=\Theta(t)$, there are $O(\log s/\log n)$ blocks. The masks or fallback table have $O(t\log s/\log n)$ symbols. For $t\le\lceil\log_2 s\rceil^2$ draw and pack individual symbols in polylogarithmic time. Otherwise group them in batches of the largest $b$ with $n^b\le s$, shortening the last batch. Draw each batch as one uniform radix-$n$ integer. There are $O(t)$ draws. Pack them in $\lceil\log_2(n^b)\rceil$ bits each. Store the powers through $n^b$ in $O(\log^2 s)$ bits for constant-time digit access. In either case the expected randomness and stored bits are $O(t\log s)$. Keep the binary label packed. Extract just the requested digit from its bit offset, without expanding all the digits. A prefix query needs at most one column and one inner product on one mask. Store the common batch width and a base address. Compute offsets by multiplication, padding the last batch to the same width after sampling. For a suffix query use the stored data of Section 12 or the recomputed basis and the correction list in Sections 13--15. Thus storage and expected randomness are $O(t\log s)$, and the number of distinct outcomes is $s^{O(t)}$.\done
+
+\lead{Why change the construction for pairs?}
+For fixed $n$ with $m/t\to\infty$, the prefix fraction is $O(t\log s/m)=o(1)$. The fallback tests eventually fail. Two different masks on the same base label then yield distinct functions agreeing on the entire suffix. Their $D_0$ tends to one.
+
+\secname{19}{Sharpness and comparison}
+\lead{Lower bound.}
+For $t\ge2$, take all products of nonconstant characters on exactly $a=\lfloor t/2\rfloor$ coordinates of $(\Z/n)^m$. These remain orthonormal for any $t$-independent law since two products involve at most $t$ coordinates. Each has modulus one. For an atom of mass $w$, Bessel's inequality applied to its normalized indicator gives
+\[
+      w\binom ma(n-1)^a\le1.
+\]
+Also $w\le n^{-t}$ by projection. Since $\binom ma\ge r^a$ and $s\le\max(n,r)^2$, we obtain $w\le s^{-t/6}$. A terminating fair-bit transcript for this atom has probability at most $w$, so even its length is at least $(t/6)\log_2 s$. Distinct functions need distinct stored states for deterministic evaluation. These arguments give the lower bounds on randomness, support size and worst-case stored bits. For $t=1$ a random constant suffices.
+
+\lead{Earlier work.}
+Kuperberg, Lovett and Peled \cite[Theorem 1.1]{klp} already proved existence of simple arrays of size $(Cnr)^{Ct}$, which has the same order in the exponent. Our earlier whole-array algorithm \cite[Theorem 2]{oldarrays} deterministically lists a simple array with at most $(C_\epsilon nr)^{(3/2+\epsilon)t}$ rows in polynomial time in the output size. Corollary 9 below lists the particular family admitting the local operations of Theorem 1. Harvey and Sahami \cite{hs} obtain small orthogonal arrays using nested algebraic geometry codes. Their local implementation uses Reed--Solomon evaluation with a dictionary. The present construction uses one evaluation space and an independent sparse correction. It answers the algorithmic question about algebraic geometry codes using a different tower from their modular curves. Its proof does not assume that deleting copies from an array preserves strength.
+
+The geometric input is the tower of Garcia and Stichtenoth \cite{gs}. Shum et al.\ \cite[Section IV]{shum} developed algorithms for constructing codes on it. Narayanan and Weidner \cite[Section III]{nw} use shifted short towers and products with controlled poles for fast encoding. Chao et al.\ \cite[Appendix C, Lemma C.4 and Proposition C.5]{ccmw} give a trace-dual expansion and entry algorithm in characteristic two with a denominator bound involving the tower height. Li \cite[Sections 4.1 and 4.5]{li} gives fast whole-code encoding over fixed fields. Li's normalized basis and invertible constant trace matrix already provide a common small pole bound for both bases on a block of full steps. Here we use an integral basis reduced at infinity, with a bounded number of blocks even as the field grows. The tables and uniform preprocessing are included in the cost.
+
+The low-degree correction in (5) is classical. In the proof of \cite[Lemma 3.2]{rs}, on a cube of dimension $k-j$ with cutoff $t-j$, the ratio of the zero-layer coefficient to the top coefficient gives $(-1)^{t-j+1}\binom{k-j-1}{t-j}$, exactly the signed low-layer adjustment per added top mass. The pointwise control of truncated measures in \cite[Lemma 5.9]{sw} also suggests a route to real weights with a larger cutoff. The point of the relative estimate is to sample exactly with short equal-weight labels and to charge large integer arithmetic only on sufficiently rare outcomes. This combines with the recoverable prefix to give simultaneous bounds for a uniform family of distinct functions. The constants in the block and tensor constructions can be very large. No practical running time is asserted.
+
+\secname{20}{Listing the array}
+\thm{Corollary 9.}
+Writing $N$ for the number of distinct functions of Theorem 1, the entire simple orthogonal array can be listed deterministically in polynomial bit time in the output size $mN\lceil\log_2 n\rceil$.
+
+\lead{Proof.}
+All branch decisions and lengths are computable deterministically in polynomial time in $m$ and $\log n$. In particular the prefix length does not depend on the sampled function. The two full-table cases are immediate. Otherwise enumerate the base labels and the independent masks, evaluating each resulting function at all $m$ inputs.
+
+In Section 12 enumerate the binary Toeplitz data and offsets and the $t$ integers in $[M]_0$, retaining just the successful tuples. This loop considers only a constant multiple of the number retained, by the two acceptance estimates. In Sections 13--16 enumerate the coefficient lists, then the colored subsets up to size $4t$, then the $c_k$ indices for each subset. Direct calculation of the multiplicities takes polynomial bit time in $m$. Every such subset has positive multiplicity. In either branch the masks form a Cartesian product of explicit intervals. All loops have polynomial overhead per accepted label on average. The prefix proves injectivity, and equal label probabilities give the required column counts. When simulating Section 11 in bit operations, enforce its cutoff on the simulated word instructions, including memory writes.\done
+
+\secname{21}{Six symbols and two fixed functions}
+
+\thm{Theorem 10.}
+Let $n=6$ and $1\le t\le10^{-5}\sqrt m$. There is a family indexed bijectively by $[N]_0$, where $N=(q(q+5))^t=s^{O(t)}$ and $q$ is chosen below. Every prescription on $j\le t$ distinct inputs holds for exactly $N/6^j$ indices. For any different indices $i,i'$ and every residue $z$,
+\[
+ |D_z(f_i,f_{i'})-1/6|<0.045 .
+\]
+In particular $D_0<1/4$. The maximum deviation tends to zero as $m\to\infty$ with $t=o(\sqrt m)$. Uniform sampling takes expected $O(t)+\lambda^{O(1)}$ word operations, and evaluation after initialization takes worst-case $O(t)$ operations and constant auxiliary words. The stored object and expected fair-bit use are each $O(t\log s)$ bits. Computing $N$, or evaluating from a valid binary index and an input, takes deterministic $\operatorname{poly}(t,\lambda)$ bit time.
+
+\lead{Why six frequencies matter.}
+A first complex correlation alone would not suffice. Equal masses at differences zero and three have zero first Fourier coefficient but collision probability $1/2$. The use of multiplicative characters of a polynomial times a power of a second polynomial has precedents in sequence design \cite[Construction 1 and Theorem 1]{wgy}. See also the squarefree polynomial comparison for quadratic characters in \cite[Section 1]{kopp}. We need all five nonconstant frequencies at the same input and exact projections in the other direction. The field alone creates a divisibility obstruction. A uniform list of $7^{kt}$ labels cannot give six equally frequent symbols even at one input. We let the extra digits that correct divisibility also determine high coefficients. This ensures that labels with identical corrections still define different polynomials.
+
+\lead{Choosing the field before assigning indices.}
+Use zero-based inputs $x\in[m]_0$, corresponding to input $x+1$ above. Put $\lambda=\lceil\log_2(m+6)\rceil$. Our first branch uses the smallest $q=7^k\ge10m$, so $q<70m$. Use it whenever $t^4>m$. Otherwise compute
+\[
+ b_*=2\lceil\log_2\lambda\rceil,\quad B=2^{b_*},\quad
+ p=\min\{\text{prime}>B\},\quad
+ k=\min\{j>0:2\mid j,\ B^j\ge10m\}.
+\]
+For these tentative parameters put
+\[
+ q_*=p^k,\qquad H=8(b_*+2),\qquad C=(k+1)(3p+1)H^{3k}.
+\]
+Use the second branch with $q=q_*$ precisely if
+\[
+                     (100 C)^4 q_*^2\le m^3 . \tag{7}
+\]
+If this test fails, recompute $q,k$ by the first rule. Each pair comparison is internal to the chosen family.
+
+Since $m\ge10^{10}$, we have $\lambda\ge34$, $\lambda^2\le B<4\lambda^2$, $B<p<2B$ by Bertrand's postulate, and $k\le\lambda$ in the tentative choice. In fact $10m\le B^k<10mB^2$ and $k=O(\lambda/\log\lambda)$. Thus $q_*<2^kB^k=m^{1+o(1)}$ and $\log C=O(\log\lambda+k\log\log\lambda)=o(\log m)$. The test eventually passes whenever attempted. Trial division and the integer comparison take $\lambda^{O(1)}$ bit operations. This asymptotic argument allows large constants.
+
+\lead{What whole-array generation already gives.}
+For sufficiently large $m$ in the range of Theorem~10, an application of
+\cite[Theorem~6 and Corollary~7]{oldarrays} gives even the same row count
+$N=(q(q+5))^t$ with all six deviations tending to zero.
+Write $r=m/t$. Both field choices give $q\equiv 1\bmod 6$, so $6^t\mid N$. We also have $10m\le q=m^{1+o(1)}$ and $r\le m\le r^2$.
+Consequently
+\[
+ 6^{4t/3}r^{11t/6}\le N,\qquad
+ \log N=O(t\log r)=o(m/r^{1/4}).
+\]
+In particular $N\le 6^{m/(64r^{1/4})}$ eventually. These bounds suffice for that corollary with $\epsilon=1/3$ and
+$\delta=1/8$. It gives a simple array with $|D_0-1/6|<2r^{-1/8}$
+for every pair of different rows.
+
+Independently in each column apply a uniform permutation of the six
+symbols to the entire column. This preserves all projection counts,
+distinctness and $D_0$. For a fixed ordered pair differing in $v$ columns
+and a fixed $z\ne0$, the new count $mD_z$ is binomial with parameters
+$v,1/5$, since an unequal pair becomes uniform on the 30 ordered unequal
+pairs. Put $h=\lfloor r^{1/8}\rfloor$. By Hoeffding's inequality the
+expected number of pair and residue choices with
+$|D_z-v/(5m)|\ge1/(2h)$ is at most
+$10N^2\exp(-m/(2h^2))<1$ eventually. For completeness, the natural logarithm of the moment generating function of a centered Bernoulli variable has value and derivative zero at zero and second derivative at most $1/4$ (the variance under exponential tilting). Summing over at most $m$ trials and applying Markov's inequality at $\pm2/h$ gives the displayed tail estimate after summing over the tests. Fix successive column permutations
+to minimize this conditional expectation. For each test the unfixed
+contribution is still binomial with one trial per remaining unequal
+column. Exact tails have denominators dividing $5^m$, so testing all
+$6!$ choices per column costs $(mN)^{O(1)}$ bit operations.
+No bad test remains. As $v/m=1-D_0$, every nonzero residue then has
+deviation below $1/(2h)+2r^{-1/8}/5<2r^{-1/8}$ for large $r$.
+
+This argument works even for $t$ proportional to $\sqrt m$ in the stated range. It constructs a full table, possibly with different functions, and gives an eventual bound. A uniform row number itself costs only $O(\log N)$ expected fair bits.
+Theorem~10 gives a numerical guarantee throughout its stated range and
+a local implementation, including deterministic evaluation from a binary
+index in $\operatorname{poly}(t,\lambda)$ bit time with no shared table.
+
+\lead{The index.}
+Either way $q\equiv1\bmod 6$. Set $A=q+5$ and write uniquely
+\[
+ i=\sum_{j<t} a_jq^j+q^t U,\qquad
+ U=\sum_{j<t}u_j A^j,\qquad a_j\in[q]_0,\quad u_j\in[A]_0,
+\]
+where sums of digits begin at zero. Under a uniform index these digits are independent and individually uniform. Scan the $t$ digits $u_j$ by Lemma 3 with $M=m$, $b=5$, translating positions to zero-based indices. At selected points write the color plus one. In either branch the raw map has $(q-1)/6+1$ preimages of zero and $(q-1)/6$ of each other residue. Thus $w(c)=c+1$ supplies the five missing symbols in Lemma 2. We retain \emph{every} digit, even if the scan rejects the first one. Use a deterministic polynomial basis for each field, with the same choices in initialization and binary-index decoding.
+
+\secname{22}{The characteristic-seven branch}
+
+Write $\iota(v)$ for the element of $F=\F_q$ whose polynomial coordinates are the base-seven digits of $v$, least significant first. Put
+\[
+ c_j=\iota(a_j),\quad c_{t+2j}=\iota(u_j\bmod q),\quad
+ c_{t+2j+1}=\iota(\lfloor u_j/q\rfloor)\qquad(0\le j<t).
+\]
+Since $A<q^2$, this is injective on the complete index. Set
+\[
+ T_i(X)=X^{21t}+X+\sum_{j<3t} c_j X^{7j}.
+\]
+The raw field value at $x$ is $T_i(\iota(x))$. Map it to $\ell(y)$, defined by $\ell(0)=0$ and $3^{\ell(y)}=y^{(q-1)/6}$ for $y\ne0$. The element 3 has order six in the prime field. The power map on $F^*$ has fibers of size $(q-1)/6$. Conditional on $U$, the first $t$ coefficients evaluate at distinct seventh powers, giving uniform joint values by Vandermonde interpolation. Lemma 2 proves the claimed projection counts.
+
+\lead{Mixed sums.}
+For $i\ne i'$ both polynomials are monic of degree $21t$ with derivative one. Their difference is nonzero of degree at most $21t-7$. Thus some root of $T_i$ over the algebraic closure is absent from $T_{i'}$. The polynomial $W=T_i T_{i'}^5$ has a simple root and $D\le42t$ distinct geometric roots. For $1\le j\le5$ set $\chi_j(y)=\exp(2\pi\mathrm{i}j\ell(y)/6)$ on $F^*$ and extend the character by zero at zero. For any additive character $\psi$ of $F$, including the trivial one, we have
+\[
+             \left|\sum_{y\in F}\chi_j(W(y))\psi(y)\right|
+             \le D\sqrt q .                                      \tag{8}
+\]
+
+Here are details of the reduction to the Hayes character bound. Factor $W=\prod_a F_a^{e_a}$ into monic irreducibles, put $M=\prod_a F_a$ and take a root $\alpha_a$ of each factor. Write $N_a$ for the norm from $F(\alpha_a)$ to $F$. Finite fields are perfect, so $\deg M=D$. For a monic polynomial $R$ write $r_1$ for its next-to-leading coefficient, zero for $R=1$. Use the character
+\[
+ R\longmapsto \chi_j\left(\prod_a N_a(R(\alpha_a))^{e_a}\right)\psi(-r_1).
+\]
+It is multiplicative and depends only on $R\bmod M$ and $r_1$, with value zero on nonunits. At a factor with $e_a=1$, norm surjectivity and the Chinese remainder theorem give a residue with nontrivial multiplicative value, taking one at all other factors. Realize this residue by $X^{D+1}+R_0$ with $\deg R_0<D$ so that $r_1=0$. Thus the character is nonprincipal even with the additive twist. Its $L$-polynomial has degree at most $D$ and inverse roots of modulus at most $\sqrt q$ by \cite[Section 3.1.2, (3.4)--(3.7)]{gor} with one leading coefficient. The linear term is the sum on monic $X-y$, for which the norm product is $(-1)^{\deg W}W(y)$. Comparing coefficients proves (8). This factorization is used only in the proof.
+
+\lead{Restricting to the required interval.}
+Let $\zeta=\exp(2\pi\mathrm{i}/6)$. On all of $F$ define
+\[
+ G_z(y)=\frac16\sum_{j=1}^5\zeta^{-jz}\chi_j(W(y)).
+\]
+Away from roots it is the indicator of the raw difference $z$ minus $1/6$. At a root it is zero, whereas actual evaluation uses $\ell(0)=0$. The total error on the required interval from roots and the two overwrite lists is at most $42t+2t$. For any additive coset, express its indicator as the average of the characters in the annihilator of the underlying subgroup, each multiplied by the phase for the translate. By (8) the absolute sum of $G_z$ on the coset is at most $(5/6)D\sqrt q\le35t\sqrt q$.
+
+For $0\le j\le J\le k$, let $L_j=q/7^j$ and round $m$ to the nearest multiple $M_j$ of $L_j$. Since $L_j$ is odd there is no tie. We have $M_0=0$, $M_1\le L_1$ and $|M_j-M_{j-1}|<4L_j$ for $j\ge2$. Consecutive rounded prefixes therefore differ by at most three aligned blocks of length $L_j$ after the first step. Each block maps under $\iota$ to an additive coset by fixing its high digits. Add or subtract the corresponding sums, extending only $G_z$ beyond the input interval. The leftover length is at most $L_J/2$ and $|G_z|\le1$. For $1\le J\le k$,
+\[
+ \left|D_z-1/6\right|\le\frac{44t}{m}+\frac{q}{2m7^J}
+                   +35(3J-2)\frac{t\sqrt q}{m}.                    \tag{9}
+\]
+Take $J=4$ to get less than $0.00044+0.0146+0.0294<0.045$. For $\delta=t/\sqrt m$ take $J=\lceil\log_7(1/\delta)\rceil\le k$ to get $O(\delta(1+\log(1/\delta)))$.
+
+\secname{23}{The branch with growing characteristic}
+
+Let $F=\F_p[Z]/(h_*)$ for a monic irreducible $h_*$ of degree $k$. Inject $v<B^k$ into $F$ by taking its $k$ base-$B$ digits as coefficients in increasing order of powers of $Z$, calling the result $I(v)$. In the opposite direction use the bijection $P(y)=\sum_{j<k} y_jp^j$ with $y_j\in[p]_0$ the coordinates of $y$. These two radices serve different purposes. Set
+\[
+ c_j=P^{-1}(a_j),\qquad c_{t+2j}=I(u_j\bmod B^k),\qquad
+ c_{t+2j+1}=I(\lfloor u_j/B^k\rfloor).
+\]
+Here $0\le j<t$. All digits fit since $A<(2B)^k+5<B^{2k}$. Define
+\[
+ e=\begin{cases}1&3t+2<p,\\p&3t+2\ge p,\end{cases}
+ \qquad T_i(X)=X^2\left((X^e)^{3t}+\sum_{j<3t}c_j(X^e)^j\right).
+\]
+The input is now $y=I(x+1)$. The raw symbol is $P(T_i(y))\bmod 6$. For fixed $U$ the evaluation matrix on the first free coefficients is Vandermonde at the distinct $y^e$, scaled by the nonzero $y^2$. The bucket counts follow from $q\equiv1\bmod6$. Lemma 2 again gives the exact counts.
+
+\lead{Fourier bounds for the digit maps.}
+For the canonical nontrivial trace character $\psi$ of $F$, put
+\[
+ \widehat g(\alpha)=q^{-1}\sum_y g(y)\overline{\psi(\alpha y)},\qquad
+ \|g\|_{\mathcal A}=\sum_\alpha|\widehat g(\alpha)|.
+\]
+The trace pairing is nondegenerate, so these frequencies enumerate all characters of the coordinate product group. For products of single-coordinate functions the norm factors. On one coordinate, the indicator of an interval in $[p]_0$ times $\exp(2\pi\mathrm{i}\theta v)$ has norm at most $H$ for every real $\theta$. Indeed the geometric series bounds coefficient $r$ by $\min(1,1/(2p\|\theta-r/p\|))$, using distance to the nearest integer and interpreting a zero distance by the bound one. Each shell $j\le p\|\theta-r/p\|<j+1$ contains at most four frequencies, giving $4+2\sum_{j=1}^p1/j\le H$.
+
+Let $D$ now denote the indicator of $I(\{1,\ldots,m\})$. Split $[0,m+1)$ into at most $k$ boxes by the first digit, starting at the most significant, smaller than that of $m+1$. High digits are fixed and lower digits range in $[B]_0$. Remove zero. Thus $\|D\|_{\mathcal A}\le(k+1)H^k$. For $1\le j\le5$ let $g_j(y)=\zeta^{jP(y)}$. Factoring the phase over base-$p$ digits gives $\|g_j\|_{\mathcal A}\le H^k$, and $\widehat g_j(0)=1/q$ by summing successive periods of six.
+
+\lead{The complete sum.}
+Distinct indices give distinct monic polynomials of the same degree. For $(\alpha,\beta)\ne(0,0)$ the polynomial $\alpha T_i+\beta T_{i'}$ is nonzero, even if the leading terms cancel. Its degree is $2+e j$ for some $0\le j\le3t$, at least two and prime to $p$ by the choice of $e$. Adding $\gamma X$ preserves that degree. The additive Weil bound \cite[(1), coprime degree case]{wan} gives
+\[
+ \left|\sum_{y\in F}\psi(\alpha T_i(y)+\beta T_{i'}(y)+\gamma y)\right|
+ \le(1+3te)\sqrt q\le(3p+1)t\sqrt q .
+\]
+Expand $D(y)g_j(T_i(y))\overline{g_j(T_{i'}(y))}$ in all three variables and sum over $y$. The two output frequencies simultaneously zero contribute $m/q^2$. The absolute contribution of the remaining terms is at most $Ct\sqrt q$ by the three norm bounds. Fourier inversion modulo six and at most $2t$ changed positions give
+\[
+ |D_z-1/6|\le2t/m+q^{-2}+Ct\sqrt q/m<0.011.
+\]
+Indeed (7) and $t^4\le m$ bound the last term by $1/100$, and asymptotically it is $m^{-1/4+o(1)}$ or smaller. Together with (9) this proves the uniform limit and also injectivity, since equal functions would have $D_0=1$.
+
+\secname{24}{Word costs for six symbols}
+
+Fix the basis by constructing a degree-$k$ irreducible over the prime field with Shoup's deterministic reduction and the factoring bound following it \cite[Theorem 3.1 and ensuing discussion]{shoup}. The time $p\,\operatorname{poly}(k,\log p)$ is polynomial in $\lambda$ both for $p=7$ and for $p<8\lambda^2$. Fix all tie breaking. The polynomial and all queries use the same basis. In either case the list of selected positions is built once by the scan in Lemma 3 and inspected linearly. We describe the remaining operations since unit-cost multiplication of arbitrary field elements is not part of our model.
+
+\lead{Base-seven digits in short blocks.}
+In the first branch draw each of the $2t$ integers separately by rejection, keeping the raw digits. Represent field elements by $k$ slots of five bits each, least significant coefficient first. A sum in a slot is at most 12. Add 16 and subtract 7 in each slot of a copy, extract the high flags and subtract seven times those flags from the original sum, shifting the flags to unit positions first. This reduces every slot without carries or borrows. Precompute the repeated masks.
+
+Use $b_0=\max(1,\lfloor(\log_2 t)/20\rfloor)$, $g=\lceil k/b_0\rceil$. Here $b_0\le k$ by $t\le\sqrt m$. Build three tables. For each pair of packed blocks of $b_0$ slots store their polynomial product reduced modulo the defining polynomial. For each single block store its product with $Z^k$ reduced in the same way. Invalid slot patterns receive zero. Finally convert any number below $7^{b_0}$ to its packed digit block by a table. Total size is $O(2^{10b_0})=O(1+\sqrt t)$ words. School arithmetic costs $O(k^2)$ per entry, hence $O(t+\lambda^4)$ time in total. Convert a raw digit on demand in $O(g)$ operations by repeated block division.
+
+To multiply by $Z^{b_0}$, shift the low $k-b_0$ slots and add the table value for the high block times $Z^k$. Multiply two elements by processing block pairs in decreasing order of the sum of their block indices, zero-padding the top blocks. At each successive diagonal multiply the accumulator by $Z^{b_0}$ and add all reduced products on that diagonal. This Horner recurrence costs $O(g^2)$ operations and constant working words. Polynomial evaluation, exponentiation by $(q-1)/6$ and comparison with the six powers of 3 therefore cost at most
+\[
+ O\left((t+\lambda)\left(1+\lambda/\log_2(2t)\right)^2\right).
+\]
+For $t^4>m$ this is $O(t)$. For $t^4\le m$ the first branch is used only on the finite set where (7) fails, so its time divided by $t$ there has an absolute upper bound. This is why the branch choice precedes the definition of the index.
+
+\lead{Grouped convolution for the second branch.}
+Set $w=32b_*$, $V=2^w$, $M=2^{6b_*}$ and $J=\lfloor4k/32\rfloor+2$. For coefficients through degree $4k$ use 32 words, the word for residue $r$ holding $\sum_{j\ge0} y_{32j+r}V^j$ with missing coefficients zero. A sufficiently large constant times $\lambda$ bits covers $4w(J+2)$ bits and addressing, since $b_*k=O(\lambda)$. Repeated masks for the low $a$ bits per slot are $(2^a-1)(V^J-1)/(V-1)$ for $a\le w$.
+
+For $0\le y<M$ put $r_*=\lceil M^2/p\rceil$. Then
+\[
+ 0\le yr_*/M^2-y/p<1/M\le1/p .
+\]
+The floors coincide because the fractions of $y/p$ are multiples of $1/p$. Multiply the packed word by $r_*$, shift right $12b_*$ bits and mask the low $6b_*$ bits of each slot. Products are below $M^3<V$, so this gives the exact slot quotients. Subtract $p$ times the quotient word. Reduce immediately after each addition, and add $p$ per slot before subtraction.
+
+For inputs of degrees at most $2k$, ordinary multiplication of each pair of groups gives slot convolutions bounded by $(2k+1)(p-1)^2<M$ since $k\le\lambda$ and $B\ge\lambda^2$. Reduce and accumulate in group $(r+r')\bmod32$, shifting left one slot first if $r+r'\ge32$. Truncating by $a$ low degrees and dividing by $Z^a$ uses output group $r$ from input group $(r+a)\bmod32$ shifted right $\lfloor(r+a)/32\rfloor$ slots. Missing terms are zero.
+
+Precompute $R_* = Z^{2k}\operatorname{\,div\,}h_*$. For the unreduced product $F_0=Q_*h_*+S_*$, $\deg F_0<2k$, $\deg S_*<k$, the identity
+\[
+ F_0R_*-Q_*Z^{2k}=S_*R_*-Q_*(Z^{2k}-R_*h_*)
+\]
+has right side of degree below $2k$. The high part of the second convolution gives $Q_*$, and a third convolution followed by subtraction gives $S_*$. Each convolution has only $32^2$ group pairs. Thus field multiplication takes constant time and constant scratch space.
+
+\lead{Conversions and randomness.}
+For $I(v)$ shift $v$ right by $rb_*$ bits and mask the low $b_*$ bits of each slot to form group $r$. Conversely reducing a group word modulo $V-1$ gives its true digit sum, since $k(p-1)<V-1$. Weight these sums by $p^r$ modulo six to obtain $P(y)\bmod 6$, using $p^{32}\equiv1\bmod 6$.
+
+Generate each of the first $t$ field coefficients directly. Per attempt request $w\lceil k/32\rceil$ fair bits in each of 32 groups, charging padding and discarded bits. Keep the low $4b_*$ bits at the $k$ true positions and clear every other slot. Reject the entire coefficient if any slot reaches $T=p\lfloor 2^{4b_*}/p\rfloor$. Test in parallel by adding $M$ per slot, subtracting $T$ and inspecting the $M$ flags. The rejection probability is below $kp/2^{4b_*}\le2\lambda/B^3<1/2$. Conditional on success the true slots are independent uniform below $T$, hence uniform modulo $p$ after reduction. Separately draw the $u_j$ below $A$ by rejection. Each coefficient or integer costs expected $O(1)$ word operations and $O(\lambda)$ bits.
+
+If $e=p$, then $p\le3t+2$, so even repeated multiplication gives $y^e$ in $O(t)$ steps. Horner evaluation with $3t$ steps, multiplication by $y^2$, conversion and the list scan cost $O(t)$ total. All masks and the polynomial quotient were built within the charged polynomial in $\lambda$.
+
+\lead{Completing Theorem 10.}
+Both branches store $O(t)$ words and use $O(t\lambda)$ expected bits. The working memory during setup fits in $O(t\lambda)+\lambda^{O(1)}$ bits. Since $t\le\sqrt m$, $\lambda=O(\log s)$ and $q=m^{O(1)}$. To compute $N$ use repeated long multiplication. To evaluate from an integer index, use long division to recover its digits, construct the same field and evaluate with ordinary polynomial arithmetic. Integers have $O(t\lambda)$ bits and all loops have polynomial length in $t,\lambda$. Random initialization need never materialize $N$ or the binary index.\done
+
+\secname{25}{Growing alphabets and a short index}
+
+\thm{Theorem 11.}
+Fix $d=2^h$ for an integer $h\ge1$. Suppose $m\le t^d$ and
+\[
+             B_d=2^{d-2}(44t/m+35t/n)<1.
+\]
+There is a bijectively indexed family of $N=(QA)^t\le s^{O_d(t)}$ functions with exactly $N/n^j$ indices for each prescription on $j\le t$ different inputs. Here $m<q\le2m$ is specified below, $a=2+\max(1,\lfloor\log_q n\rfloor)$, $Q=q^a$ and $A=n\lceil Q/n\rceil$. For any distinct indices and every $z$,
+\[
+                    D_z(f_i,f_{i'})\le B_d .
+\]
+Uniform initialization takes expected $O_d(at+\log u)$ word operations, and deterministic stateless queries cost worst-case $O_d(at)$ with $O_d(1)$ additional words. Storage and expected fair bits are each $O_d(t\log s)$. Computing $N$ or evaluating from a valid binary index takes deterministic $\operatorname{poly}_d(t,\log u)$ bit time.
+
+In particular $|D_z-1/n|\le B_d$ since $B_d\ge1/n$. These deviations tend uniformly to zero if both $m/t$ and $n/t$ tend to infinity within the stated range. If $n\le m^C$ for fixed $C$, both time bounds are $O_{d,C}(t)$, initialization in expectation. For $n$ much larger than $m$, at most $m$ differences occur, so total variation from uniform is at least $1-m/n$. The conclusion concerns individual frequencies.
+
+\lead{Choosing and representing the field.}
+Take $M=\max(2,\lfloor m^{1/d}\rfloor)$ and the least prime $p>M$. If $4p^d\le5m$ put $e=d$ and $q=p^d$. Otherwise reset $p=q$ to the least prime greater than $m$ and set $e=1$. Then $m<q\le2m$. Compute the root by integer binary search. A linear sieve up to $2M$ suffices by Bertrand's postulate. For clarity, in increasing order of integers $j\ge2$, append $j$ to the prime list if unmarked and mark $j\ell\le2M$ for primes $\ell$ up to the smallest prime factor of $j$ inclusive. Each composite is reached just once, through its smallest factor. This costs $O_d(t+\log m)$ including the root search. By the prime number theorem $p/M\to1$ before the reset. Thus the reset occurs for only finitely many $m$ for fixed $d$. Trial division up to $2m$ there costs $O_d(1)$ independently of $n$.
+
+For $e=d$ mark the squares in the prime field in $O(p)$ time. Choose the least positive nonsquare $c$, adjoin $\alpha^2=c$, and when further extension is needed choose the first $v$ with $v^2-c$ nonsquare. Indeed $(v-y)(v+y)=c$ has $p-1$ solutions, and no $v$ gives zero for $v^2-c$. Hence some $v$ has no such $y$. The norm of $b_1=v+\alpha$ is nonsquare, so $b_1$ is nonsquare. Continue with $b_{j+1}^2=b_j$ as needed. Each new root has nonsquare norm $-b_j$ since $-1$ is square from the first quadratic extension onwards. This proves the required degrees. At each stage take the old basis followed by its multiples by the new root. Let $\rho:[q]_0\to\F_q$ assign the base-$p$ digits, least significant first, to this basis. Arithmetic and both conversions cost $O_d(1)$ operations. In particular use $\xi=\rho(x+1)$ on $x\in[m]_0$, adding one in the integers before conversion. The inputs are distinct and nonzero even when $m>p$.
+
+\lead{Two trailing rows.}
+Write $L=a-2$, $b=A-Q$. Then $mb<mn<qn<Q\le q^3n$ and $A<2Q\le q^{a+1}$. Each index has the unique form
+\[
+ i=P+Q^tU,\quad 0\le P<Q^t,\quad
+ U=\sum_{j=0}^{t-1}u_j A^j,\quad u_j\in[A]_0 .
+\]
+Use the $at$ base-$q$ digits of $P$, least significant first, as the coefficients of degrees $1,\ldots,t$ in rows $T_1,\ldots,T_a$, one row at a time in increasing order. All constant coefficients are zero. Each digit enters the field via $\rho$. Let the row degree limits be
+\[
+ D_k=\begin{cases}
+ t & L<k\le L+2,\\
+ 7t & k=L=1,\\
+ 5t & k<L,\\
+ 4t & k=L\ge2 .
+ \end{cases}
+\]
+Use degrees $t+1$ through $D_k$ of the first $L$ rows for a second stream, again in increasing row and exponent order. First copy the $2t$ digits of the trailing rows, one digit per coefficient. Next append each $u_j$ as exactly $a+1$ base-$q$ digits, least significant first, retaining all leading zeros. This requires $(L+5)t$ slots. Capacity is $6t$ for $L=1$ and $(4L-1)t$ otherwise. Fill any unused slots with zeros. In particular the first $L$ polynomials determine the entire index. This is an assertion about formal coefficients. Injectivity after mapping to the final alphabet will follow from a root count.
+
+\lead{Why the top digit matters.}
+Even if $b=0$ we must propagate $U$ to distinguish indices. If $b>0$, omitting just the highest digit may also lose information. For $m=n=10000$, $t=100$, $d=2$, we have $B_2=0.79$, $q=10201$, $a=3$ and $b=9399$. Take the same $P$, with $u_0=mb$ in both indices, then $u_1=0$ in one and $u_1=Q$ in the other, and all later digits zero. The first digit is invalid for both scans and there are no overwrites. The low $a$ digits of $u_1$ agree.
+
+\lead{Exact projections.}
+Form
+\[
+ y_k=\rho^{-1}(T_k(\xi)),\qquad Y=\sum_{k=1}^a y_k q^{a-k},\qquad
+ g(Y)=\lfloor nY/Q\rfloor .
+\]
+For fixed $U$ and any target raw values at $j\le t$ inputs, solve the two trailing rows first. Each has $q^{t-j}$ solutions because the matrix for degrees one through $j$ is a nonzero diagonal scaling of a Vandermonde matrix. For each such choice the high coefficients of all earlier rows are fixed. Each earlier row again has $q^{t-j}$ solutions. Summing over the trailing choices gives $Q^{t-j}$ possible $P$.
+
+Apply Lemma 3 to the $t$ digits of $U$ with $M=m$ and these $A,b$. The size of bucket $z$ is
+\[
+ \left\lceil (z+1)Q/n\right\rceil-\left\lceil zQ/n\right\rceil
+ = A/n-\lfloor(z+1)b/n\rfloor+\lfloor zb/n\rfloor .
+\]
+For $b>0$ the jumps of the floor function occur exactly in buckets $w(c)=\lceil(c+1)n/b\rceil-1$, $0\le c<b$. Write those symbols at the corresponding selected positions. Skip overwriting for $b=0$. Lemma 2 gives the desired prescription counts. We use $mb\le A$ only, with all $t$ digits drawn, so no geometric stopping estimate is needed.
+
+\secname{26}{A window for the difference of two digits}
+
+For distinct indices, some row $k\le L$ gives a nonzero polynomial $H=T_k-T'_k$. Because it has zero constant term, $H-c$ is nonzero for every constant $c$. Fix this row, put $w=q^k$ and remove at most $2t$ overwritten positions. At each remaining input giving residue $z\in[n]_0$, write $g(Y)-g(Y')=z+n\ell$ and set
+\[
+ J=\lfloor wY/Q\rfloor-\lfloor wY'/Q\rfloor-\ell w .
+\]
+Then
+\[
+            |nJ-zw|<n+w,\qquad J\equiv y_k-y'_k\pmod q .          \tag{10}
+\]
+Indeed write $nY=Qg(Y)+R$ and $wY=Q\lfloor wY/Q\rfloor+S$ with remainders in $[Q]_0$, and similarly for $Y'$. Then $Q(nJ-zw)=w(R-R')-n(S-S')$. The congruence follows by retaining the first $k$ digits.
+
+There are at most $3+2w/n$ candidate integers $J$. For each residue $r=J\bmod q$, compute the integer addition $r+y'_k\equiv y_k\bmod q$ in base $p$. In coordinate $j$ the field difference is the digit $r_j$ plus the incoming carry, reduced modulo $p$. The lowest carry is zero, the remaining $e-1$ carries are binary, and the outgoing top carry is discarded. Thus at most $2^{e-1}$ field differences occur per candidate. Each requires $H(\xi)$ to take a specified value and hence holds at at most $D_k$ inputs. We obtain
+\[
+                mD_z\le2t+2^{e-1}D_k(3+2w/n).                  \tag{11}
+\]
+
+Write $F=2^{d-2}$. In the extension case with $L=1$ use $q\le5m/4$ in (11) to get $2t+42Ft+35Ftm/n\le F(44t+35tm/n)$. For $L\ge2$ the earlier rows have $w/n\le1/q$ and the last front row has $w/n\le1$. Their respective degree bounds $5t$ and $4t$ give at most $42Ft$ in both cases since $q\ge2$. For the prime-field fallback, $q\le2m$ gives $23t+28tm/n$ when $L=1$, and the same two estimates for $L\ge2$ give at most $22t$. These are within the stated bound. In particular $D_0<1$, proving injectivity.
+
+\lead{Packing across rows.}
+Find $L$ by successive multiplication, advancing also at equality with $n$. All of $q,Q,A$ fit in words since $Q\le q^3n$. Draw $t$ integers below $Q$ and $t$ below $A$ with independent retries per digit. This costs at most $2t(\lceil\log_2 Q\rceil+\lceil\log_2 A\rceil)$ expected fair bits. As $n>35t$, $u=m+n\le s^2$ and $\lambda=O(\log s)$. Thus the bit and family-size estimates hold.
+
+Build the low and high streams separately, including the copies of the trailing rows. The low stream can first be completed, and its last $2t$ digits read in forward order by scanning the relevant blocks and extracting their digits from the highest power down. For either stream, pack each sequence of $a$ digits in one word by $R\gets qR+c$, continuing across row boundaries. The low stream occupies $t$ words and the high stream at most $4t$. A final block of a stream of length $l$ holds exactly $1+((l-1)\bmod a)$ digits. Use repeated division on copies of the words starting at the end of each stream. Even if the quotient vanishes, read the full specified length.
+
+Process $k=a,\ldots,1$. Take $D_k-t$ digits from the high stream and $t$ from the low stream. This yields decreasing exponents, so Horner evaluation and a final multiplication by $\xi$ implement the zero constant term. Convert back through $\rho^{-1}$ and form $Y$ with successive weights $1,q,\ldots,q^{a-1}$. Scan the overwrite list. Two reverse cursors and a constant number of field elements suffice. The construction, including digit expansion, costs expected $O_d(at+\log u)$ time and $O_d(t)$ working words. Queries cost $O_d(at)$ worst case. The field selection and long integer conversions also have deterministic polynomial bit cost in $t,\log u$ from a binary index. This proves Theorem 11.\done
+
+The factor $a$ accounts for all rows, even when $n$ is exceptionally large. For example $m=t^2$, $n=2^{t^4}$ gives $a$ larger than $t$ for large $t$. A small number of stored words does not by itself bound the number of field operations by a constant per word.
+
+\secname{27}{Scope and verification}
+
+The first construction spends part of the input interval on a recoverable prefix. The last two propagate the correction record through the coefficients and distinguish indices on a large part of the interval. Their analytical inputs differ. The six-symbol result controls all nonconstant Fourier coefficients, whereas (10) restricts an integer difference to a short interval and uses a separate root bound for each possible carry pattern. No estimate compares functions from different families.
+
+\lead{Research tools.}
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript.
+
+\lead{Partial formal verification.}
+Lean 4 checks cover selected steps. For Theorem 1 these include retry and conditional coin identities, packing, and implications from specified distributional and resource hypotheses. For Theorem 10 they include the characteristic-seven scan and projection counts for given field data, the signed interval argument conditional on bounds for aligned blocks, and parts of the second branch's projection, degree, threshold and slot calculations. The character-sum estimates and the Fourier analysis remain paper proofs. For Theorem 11 the checks include bucket counts, interpolation and the carry and window arguments under explicit encoding hypotheses. The concrete field representations, the tower geometry, the full sampling and decoding programs and the end-to-end time and space bounds have not been formally verified.
+
+\Needspace{7\baselineskip}\pdfbookmark[1]{References}{refs}
+\begingroup\linespread{0.97}\selectfont\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{hs} N. Harvey and A. Sahami. \href{https://doi.org/10.1145/3618260.3649642}{Explicit orthogonal arrays and universal hashing with arbitrary parameters}. STOC 2024, 1259--1267. Numbering follows the \href{https://arxiv.org/abs/2405.08787v1}{author version}.
+\bibitem{km} H. Karloff and Y. Mansour. \href{https://doi.org/10.1007/BF01196134}{On construction of $k$-wise independent random variables}. Combinatorica 17 (1997), 91--107. Numbering follows the \href{https://www.tau.ac.il/~mansour/papers/97combinatorica.ps.gz}{journal author version}.
+\bibitem{aks} M. Agrawal, N. Kayal and N. Saxena. \href{https://doi.org/10.4007/annals.2004.160.781}{PRIMES is in P}. Ann. of Math. 160 (2004), 781--793.
+\bibitem{st} H. Stichtenoth. \href{https://doi.org/10.1007/978-3-540-76878-4}{Algebraic Function Fields and Codes}. Second edition, Graduate Texts in Mathematics 254, Springer, 2009.
+\bibitem{gs} A. Garcia and H. Stichtenoth. \href{https://doi.org/10.1006/jnth.1996.0147}{On the asymptotic behaviour of some towers of function fields over finite fields}. J. Number Theory 61 (1996), 248--273.
+\bibitem{nw} A. K. Narayanan and M. Weidner. \href{https://doi.org/10.1109/TIT.2019.2930538}{Subquadratic time encodable codes beating the Gilbert--Varshamov bound}. IEEE Trans. Inform. Theory 65 (2019), 6010--6021. Numbering follows the \href{https://mattweidner.com/assets/pdf/subquadratic_codes.pdf}{IEEE accepted manuscript}.
+\bibitem{shum} K. W. Shum, I. Aleshnikov, P. V. Kumar, H. Stichtenoth and V. Deolalikar. \href{https://doi.org/10.1109/18.945244}{A low-complexity algorithm for the construction of algebraic-geometric codes better than the Gilbert--Varshamov bound}. IEEE Trans. Inform. Theory 47 (2001), 2225--2241.
+\bibitem{ccmw} Z. Chao, J. Cen, H. Ma and H. Wang. \emph{Space-optimal algorithms for spanning forests in dynamic streams at every confidence level: With and without deletion constraints}. \href{https://arxiv.org/abs/2611.04365v1}{Preprint, 2026}.
+\bibitem{li} M. Li. \emph{Two fast encoding algorithms for AG codes from the Garcia--Stichtenoth towers}. \href{https://arxiv.org/abs/2612.19112v1}{Preprint, 2026}.
+\bibitem{rs} A. A. Razborov and A. A. Sherstov. \href{https://doi.org/10.1137/080744037}{The sign-rank of $\mathrm{AC}^0$}. SIAM J. Comput. Numbering follows the \href{https://people.cs.uchicago.edu/~razborov/files/sign.pdf}{author version}.
+\bibitem{sw} A. A. Sherstov and P. Wu. \href{https://doi.org/10.1137/20M1312459}{Near-optimal lower bounds on the threshold degree and sign-rank of $\mathrm{AC}^0$}. SIAM J. Comput. Numbering follows the \href{https://pwu.netlify.app/files/ac0-thrdeg-signrank.pdf}{author version}.
+\bibitem{klp} G. Kuperberg, S. Lovett and R. Peled. \href{https://doi.org/10.1007/s00039-017-0416-9}{Probabilistic existence of regular combinatorial structures}. Geom. Funct. Anal. 27 (2017). See the \href{https://arxiv.org/abs/1302.4295}{author version}.
+\bibitem{akserr} M. Agrawal, N. Kayal and N. Saxena. \href{https://doi.org/10.4007/annals.2019.189.1.6}{Errata: PRIMES is in P}. Ann. of Math. 189 (2019), 317--318.
+\bibitem{primes} J. B. Rosser and L. Schoenfeld. \href{https://doi.org/10.1215/ijm/1255631807}{Approximate formulas for some functions of prime numbers}. Illinois J. Math. 6 (1962), 64--94.
+\bibitem{bds} J. B\"ohm, W. Decker and M. Schulze. \href{https://doi.org/10.1142/S0218196714500064}{Local analysis of Grauert--Remmert-type normalization algorithms}. Int. J. Algebra Comput. 24 (2014), 69--94. \href{https://agag-mschulze.math.rptu.de/download/nor.pdf}{Author version}.
+\bibitem{gr} O. Goldreich and V. Rosen. \href{https://doi.org/10.1007/s00145-002-0038-7}{On the security of modular exponentiation with application to the construction of pseudorandom generators}. J. Cryptology 16 (2003), 71--93. See the \href{https://www.wisdom.weizmann.ac.il/~oded/PSX/vered.pdf}{author version of 5 December 2000}, p.~20.
+\bibitem{cs} R. Cramer and V. Shoup. \href{https://doi.org/10.1007/3-540-46035-7_4}{Universal hash proofs and a paradigm for adaptive chosen ciphertext secure public-key encryption}. EUROCRYPT 2002, 45--64. \href{https://www.brics.dk/RS/01/37/BRICS-RS-01-37.pdf}{BRICS RS-01-37}, 2001.
+\bibitem{di} E. Druk and Y. Ishai. \href{https://doi.org/10.1145/2554797.2554815}{Linear-time encodable codes meeting the Gilbert--Varshamov bound and their cryptographic applications}. ITCS 2014, 169--182.
+\bibitem{bcl} J. Bootle, A. Chiesa and S. Liu. \href{https://doi.org/10.1007/978-3-031-07085-3_10}{Zero-knowledge IOPs with linear-time prover and polylogarithmic-time verifier}. EUROCRYPT 2022, Part II, LNCS 13276, 275--304. \href{https://eprint.iacr.org/2020/1527.pdf}{Full version, ePrint 2020/1527}.
+\bibitem{ow} L. H. Ozarow and A. D. Wyner. \href{https://doi.org/10.1002/j.1538-7305.1984.tb00072.x}{Wire-tap channel II}. AT\&T Bell Laboratories Technical Journal 63 (1984), 2135--2157.
+\bibitem{old} J. Zhang. \emph{Stateless hashing from algebraic geometry codes over growing fields}. Preprint, 2026. \href{https://github.com/ypp6rc46vr-commits/orthogonal-arrays-and-stateless-hashing/blob/fc3b510f28033814a1d2aafa0da00ab6623c1168/hashing.tex}{Source at revision \texttt{fc3b510f}}.
+\bibitem{wgy} Z. Wang, G. Gong and N. Y. Yu. \href{https://cacr.uwaterloo.ca/techreports/2013/cacr2013-02.pdf}{New polyphase sequence families with low correlation derived from the Weil bound of exponential sums}. CACR 2013-02, author version, 2013.
+\bibitem{kopp} S. Kopparty. \href{https://arxiv.org/abs/2601.07137}{Recovering polynomials over finite fields from noisy character values}. Preprint, 2026.
+\bibitem{gor} O. Gorodetsky. \href{https://doi.org/10.1112/mtk.12032}{Mean values of arithmetic functions in short intervals and in arithmetic progressions in the large-degree limit}. Mathematika. Numbering follows \href{https://arxiv.org/abs/1810.00483v2}{arXiv:1810.00483v2}.
+\bibitem{wan} D. Wan and Q. Wang. \href{https://arxiv.org/abs/1507.00988v1}{Index bounds for character sums with polynomials over finite fields}. Author version, 2015.
+\bibitem{shoup} V. Shoup. \href{https://www.shoup.net/papers/detirred.pdf}{New algorithms for finding irreducible polynomials over finite fields}. Math. Comp. 54 (1990), 435--447. See the author version, p.~8.
+\bibitem{oldarrays} J. Zhang. \emph{Orthogonal arrays of prescribed size with distinct and separated rows}. Preprint, 2026. \href{https://github.com/ypp6rc46vr-commits/orthogonal-arrays-and-stateless-hashing/blob/fc3b510f28033814a1d2aafa0da00ab6623c1168/arrays.tex#L488-L515}{Section~16 at revision \texttt{fc3b510f}}.
+\end{thebibliography}
+\endgroup
+\end{document}

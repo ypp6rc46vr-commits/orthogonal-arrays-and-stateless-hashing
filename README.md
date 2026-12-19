@@ -2,7 +2,7 @@
 
 **Jiming Zhang** · Research preprints and partial Lean 4 formalizations
 
-These are author preprints, not peer-reviewed publications. The two papers address different aspects of the questions in Section 7 of [Harvey and Sahami, STOC 2024](https://arxiv.org/abs/2405.08787v1). Each paper can be read independently.
+These are author preprints, not peer-reviewed publications. The two original papers address different aspects of the questions in Section 7 of [Harvey and Sahami, STOC 2024](https://arxiv.org/abs/2405.08787v1). Each paper can be read independently.
 
 [Current checksums](SHA256SUMS) · [Original release (v1.0.0)](https://github.com/ypp6rc46vr-commits/orthogonal-arrays-and-stateless-hashing/releases/tag/v1.0.0) · [Original source tree](https://github.com/ypp6rc46vr-commits/orthogonal-arrays-and-stateless-hashing/tree/v1.0.0)
 
@@ -22,9 +22,13 @@ The sentence “the derivative is one” in [the original text](https://github.c
 
    Constructions of independent hash values on any prescribed set of up to $t$ inputs. The paper distinguishes the support of the distribution from uniform sampling over distinct functions and accounts separately for initialization, queries and random bits.
 
+3. **Uniform stateless hashing and differences between functions** · [English PDF](papers/uniform-hashing/en/main.pdf) · [LaTeX](papers/uniform-hashing/en/main.tex) · [Proof scope](papers/uniform-hashing/) · [Lean ZIP](papers/uniform-hashing/lean-source.zip)
+
+   The first construction samples uniformly from distinct functions and supports exact independence with compact storage and worst-case linear query time in the independence parameter. Two separate constructions address the difference distribution of each fixed pair of functions.
+
 Each source is self-contained. Run pdfLaTeX three times on the corresponding file to resolve references.
 
-## What Lean checks
+## What Lean checks for the two original papers
 
 [Download the Lean project](lean-source.zip) · [SHA-256 checksums](SHA256SUMS)
 
@@ -40,7 +44,7 @@ The [original Lean archive](https://github.com/ypp6rc46vr-commits/orthogonal-arr
 
 The list and label constructions and the full bit-time analysis are not verified end to end. The auxiliary hash result does not certify the full tower construction, compact sampler or distinct-function guarantees. Examples of earlier algorithms in the project are not proofs of the strengthened claims.
 
-## Reproduce the checks
+## Reproduce the checks for the two original papers
 
 With Lean installed via elan, unpack the archive in an empty directory. The project pins Lean 4.24.0 and mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
 
@@ -63,4 +67,4 @@ Generative AI tools were used in developing theorem proofs, writing Lean code, a
 
 ## License
 
-The [MIT License](LICENSE) applies only to the original Lean code, build files and accompanying software documentation in `lean-source.zip`. It does **not** cover the manuscripts, PDFs or LaTeX sources. Copyright 2026 Jiming Zhang. Third-party dependencies retain their own licenses.
+The [MIT License](LICENSE) applies only to the original Lean code, build files and accompanying software documentation in the Lean archives. It does **not** cover the manuscripts, PDFs or LaTeX sources. Copyright 2026 Jiming Zhang. Third-party dependencies retain their own licenses.

@@ -1,0 +1,599 @@
+LJ124.length (w x : ℕ) : (LJ124.bits w x).length = w
+'LJ124.length' depends on axioms: [propext]
+LJ124.read {w x : ℕ} (h : x < 2 ^ w) : LJ124.value (LJ124.bits w x) = x
+'LJ124.read' depends on axioms: [propext, Quot.sound]
+LJ124.short (x : List Bool) : LJ124.value x < 2 ^ x.length
+'LJ124.short' depends on axioms: [propext, Quot.sound]
+LJ124.back (x : List Bool) : LJ124.bits x.length (LJ124.value x) = x
+'LJ124.back' depends on axioms: [propext, Quot.sound]
+LJ124.stops {X : Type} (f : X → ℕ) (inj : Function.Injective f) {w : ℕ} (h : ∀ (x : X), f x < 2 ^ w) :
+  LJ124.Stops fun x => LJ124.bits w (f x)
+'LJ124.stops' depends on axioms: [propext, Quot.sound]
+LJ124.interval {w V : ℕ} (le : V ≤ 2 ^ w) : LJ124.Stops (LJ124.uniformCode w V)
+'LJ124.interval' depends on axioms: [propext, Quot.sound]
+LJ124.grouped {m b t u : ℕ} (hu : 0 < u) (cap : m ≤ t * u) (S : Finset (Fin m)) (c : { x // x ∈ S } → Fin b) (x : Fin m)
+  (y : Fin b) : (LJ124.slot hu x, y) ∈ LJ124.group hu cap S c (LJ124.bin hu cap x) ↔ ∃ (h : x ∈ S), c ⟨x, h⟩ = y
+'LJ124.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.occupied {m b t u : ℕ} (hu : 0 < u) (cap : m ≤ t * u) (S : Finset (Fin m)) (c : { x // x ∈ S } → Fin b) :
+  (List.ofFn (LJ124.group hu cap S c)).flatten.length = S.card
+'LJ124.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.copy {m b Q t : ℕ} (s : LinearRepair119.Small m b Q t) (x : LinearCoin119.Labels m b Q t) :
+  ↑x.snd.snd.2 < 2 ^ (16 * t * Nat.clog 2 (Q + b) + 3)
+'LJ124.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.scale {m n t : ℕ} (ht : 1 ≤ t) (hn : 2 ≤ n) (h : 4 * t < m) (big : (5 * (n * t + m)) ^ 4 < m * t ^ 4) :
+  30 ^ 4 < m ∧ 135000 < t ∧ m ≤ t ^ 2
+'LJ124.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.one {m n t b Q : ℕ} (s : LinearRepair119.Small m b Q t) (hn : 2 ≤ n) (big : (5 * (n * t + m)) ^ 4 < m * t ^ 4)
+  {k H : ℕ} (hk : k ≤ 4 * t) {v : ℝ} (hv : 0 < v) (lo : v ≤ LinearRepair119.w m Q (Q + b) t k)
+  (hi : LinearRepair119.w m Q (Q + b) t k ≤ (1 + LJ124.eta m) * v) (l : 4 * v < ↑H) (u : ↑H ≤ 8 * v) :
+  2 * LinearRepair119.w m Q (Q + b) t k ≤ ↑H ∧
+    ↑H ≤ 8 * LinearRepair119.w m Q (Q + b) t k ∧ ↑m ^ 10 * LJ124.hit m H v ≤ 6 / ↑m ^ 4
+'LJ124.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.mixture {m n t b Q : ℕ} {I : Type} [Fintype I] (s : LinearRepair119.Small m b Q t) (hn : 2 ≤ n)
+  (big : (5 * (n * t + m)) ^ 4 < m * t ^ 4) (k H : I → ℕ) (v μ : I → ℝ) (hk : ∀ (i : I), k i ≤ 4 * t)
+  (hv : ∀ (i : I), 0 < v i) (lo : ∀ (i : I), v i ≤ LinearRepair119.w m Q (Q + b) t (k i))
+  (hi : ∀ (i : I), LinearRepair119.w m Q (Q + b) t (k i) ≤ (1 + LJ124.eta m) * v i) (l : ∀ (i : I), 4 * v i < ↑(H i))
+  (u : ∀ (i : I), ↑(H i) ≤ 8 * v i) (prob : ∀ (i : I), 0 ≤ μ i) (sub : ∑ i, μ i ≤ 1) (K G : ℝ) (pos : 0 ≤ K) :
+  ∑' (j : ℕ), (7 / 8) ^ j * (G + ∑ i, μ i * (K * (↑m ^ 10 * LJ124.hit m (H i) (v i)))) ≤ 8 * G + 48 * K / ↑m ^ 4
+'LJ124.mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.joint {m n t b Q : ℕ} (s : LinearRepair119.Small m b Q t) (hn : 2 ≤ n) (big : (5 * (n * t + m)) ^ 4 < m * t ^ 4)
+  (H : ℕ → ℕ) (v : ℕ → ℝ) (hv : ∀ i ≤ 4 * t, 0 < v i) (lo : ∀ i ≤ 4 * t, v i ≤ LinearRepair119.w m Q (Q + b) t i)
+  (hi : ∀ i ≤ 4 * t, LinearRepair119.w m Q (Q + b) t i ≤ (1 + LJ124.eta m) * v i) (l : ∀ i ≤ 4 * t, 4 * v i < ↑(H i))
+  (u : ∀ i ≤ 4 * t, ↑(H i) ≤ 8 * v i) (μ : Fin (4 * t + 1) → ℝ) (prob : ∀ (i : Fin (4 * t + 1)), 0 ≤ μ i)
+  (sub : ∑ i, μ i ≤ 1) :
+  have label := LinearCoin119.chance fun i => ↑(H i);
+  ∑ x, label x = 1 / 8 ∧
+    (∀ (x : LinearCoin119.Labels m b Q t),
+        ↑↑x.snd.snd.2 < ↑(H ↑x.fst) ∧ ∑' (j : ℕ), (7 / 8) ^ j * label x = 1 / ↑(Q + b) ^ (16 * t)) ∧
+      ∀ (K G : ℝ),
+        0 ≤ K →
+          ∑' (j : ℕ), (7 / 8) ^ j * (G + ∑ i, μ i * (K * (↑m ^ 10 * LJ124.hit m (H ↑i) (v ↑i)))) ≤
+            8 * G + 48 * K / ↑m ^ 4
+'LJ124.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.under {V w : ℕ} (le : V ≤ 2 ^ w) (hi : 2 ^ w < 2 * V) {c : ℕ} (h : c ≤ V) : LJ124.below w V c = ↑c * (↑V)⁻¹
+'LJ124.under' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.conditional {V w N : ℕ} (le : V ≤ 2 ^ w) (hi : 2 ^ w < 2 * V) (ok : N ≤ V) (a : ℕ) :
+  ∑ x ∈ Finset.range (2 ^ a), LJ124.mass (LJ124.bits a x) * LJ124.below w V (LinearCoin119.rest V (2 ^ a * N) x) =
+    ↑N / ↑V
+'LJ124.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.undigit {n r : ℕ} [NeZero n] {xs ys : List Bool} (len : xs.length = ys.length) (hx : xs.length ≤ r)
+  (hr : 2 ^ r ≤ n) (e : ↑(LJ124.value xs) = ↑(LJ124.value ys)) : xs = ys
+'LJ124.undigit' depends on axioms: [propext, Quot.sound]
+LJ124.unpack {n r g : ℕ} [NeZero n] {xs ys : List Bool} (len : xs.length = ys.length) (fit : xs.length ≤ g * r)
+  (hr : 2 ^ r ≤ n) (e : ∀ i < g, ↑(LJ124.value (LJ124.piece r i xs)) = ↑(LJ124.value (LJ124.piece r i ys))) : xs = ys
+'LJ124.unpack' depends on axioms: [propext, Quot.sound]
+LJ124.decodeBits {n w g h : ℕ} [NeZero n] {L : Type} (A : LJ124.Pack L w) (fit : w ≤ g * h * Nat.log 2 n) :
+  Function.Injective (LJ124.digits A g h n)
+'LJ124.decodeBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.family {n w g h : ℕ} [NeZero n] {L δ α β S Y : Type} [Fintype δ] [Fintype α] [Fintype β] [DecidableEq δ]
+  [DecidableEq α] [DecidableEq β] [Fintype Y] [DecidableEq Y] [Fintype L] {t : ℕ} {B : δ → Fin h → ZMod n}
+  (dist : CloseDual119.distance B t) (A : LJ124.Pack L w) (fit : w ≤ g * h * Nat.log 2 n) (tail : L → S)
+  (f : α ↪ Fin g × δ) (k : β ↪ Fin g × Fin h) (small : Fintype.card α ≤ t) (τ : S → Y)
+  (law : ∀ (y : Y), Fintype.card Y * {l | τ (tail l) = y}.card = Fintype.card L) :
+  have R := LinearPrefix119.row (LJ124.digits A g h n) (CloseDual119.transpose (CloseDual119.blocks (Fin g) B)) tail;
+  Function.Injective R ∧
+    ∀ (x : CloseDual119.V n (α ⊕ β)) (y : Y),
+      Fintype.card (CloseDual119.V n (α ⊕ β) × Y) * {p | ((CloseDual119.readAt f k) (R p).1, τ (R p).2) = (x, y)}.card =
+        Fintype.card (L × CloseDual119.V n (Fin g × δ))
+'LJ124.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.sameProcess {n g h w t : ℕ} [NeZero n] {L δ α β S Y F T : Type} [Fintype δ] [Fintype α] [Fintype β]
+  [DecidableEq δ] [DecidableEq α] [DecidableEq β] [Fintype Y] [DecidableEq Y] [Fintype L] [DecidableEq L]
+  [DecidableEq S] {B : δ → Fin h → ZMod n} (dist : CloseDual119.distance B t) (A : LJ124.Pack L w)
+  (fit : w ≤ g * h * Nat.log 2 n) (tail : L → S) (f : α ↪ Fin g × δ) (k : β ↪ Fin g × Fin h)
+  (small : Fintype.card α ≤ t) (τ : S → Y)
+  (law : ∀ (y : Y), Fintype.card Y * {l | τ (tail l) = y}.card = Fintype.card L) (a : F ⊕ T → List Bool)
+  (out : T → L × CloseDual119.V n (Fin g × δ)) (stop : LJ124.Stops a)
+  (tot : (LJ124.reject a + LJ124.once a fun x => 1) = 1) (p : LJ124.reject a < 1)
+  (atom :
+    ∀ (z : L × CloseDual119.V n (Fin g × δ)),
+      (LJ124.once a fun s => if out s = z then 1 else 0) =
+        (1 - LJ124.reject a) * (↑(Fintype.card (L × CloseDual119.V n (Fin g × δ))))⁻¹) :
+  have R := LinearPrefix119.row (LJ124.digits A g h n) (CloseDual119.transpose (CloseDual119.blocks (Fin g) B)) tail;
+  have W := fun z => LJ124.path a z.1 z.2;
+  LJ124.Stops W ∧
+    ∑' (z : List F × T), LJ124.mass (W z) = 1 ∧
+      Function.Injective R ∧
+        (∀ (z : L × CloseDual119.V n (Fin g × δ)),
+            (∑' (i : List F × T), if R (out i.2) = R z then LJ124.mass (W i) else 0) =
+              (↑(Fintype.card (L × CloseDual119.V n (Fin g × δ))))⁻¹) ∧
+          (∀ (x : CloseDual119.V n (α ⊕ β)) (y : Y),
+              Fintype.card (CloseDual119.V n (α ⊕ β) × Y) *
+                  {q | ((CloseDual119.readAt f k) (R q).1, τ (R q).2) = (x, y)}.card =
+                Fintype.card (L × CloseDual119.V n (Fin g × δ))) ∧
+            ∀ (c : F ⊕ T → ENNReal),
+              ∑' (z : List F × T), LJ124.mass (W z) * LJ124.bill c z.1 z.2 ≤
+                (1 - LJ124.reject a)⁻¹ * (LJ124.failed a c + LJ124.once a fun s => c (Sum.inr s))
+'LJ124.sameProcess' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.draw {w V : ℕ} (le : V ≤ 2 ^ w) (hi : 2 ^ w < 2 * V) :
+  LJ124.Stops (LJ124.trail w V) ∧
+    ∑' (z : LJ124.Seq w V), LJ124.mass (LJ124.trail w V z) = 1 ∧
+      (∀ (x : Fin V), (∑' (z : LJ124.Seq w V), if z.2 = x then LJ124.mass (LJ124.trail w V z) else 0) = (↑V)⁻¹) ∧
+        ∑' (z : LJ124.Seq w V), LJ124.mass (LJ124.trail w V z) * ↑(LJ124.trail w V z).length ≤ 2 * ↑w
+'LJ124.draw' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.same {m b Q t u : ℕ} (hu : 0 < u) (cap : m ≤ t * u) (x y : LinearCoin119.Labels m b Q t)
+  (h : LJ124.bucket hu cap x = LJ124.bucket hu cap y) (j : ↑x.snd.snd.2 = ↑y.snd.snd.2) : x = y
+'LJ124.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.many {X : Type} {a : ℕ} (A : LJ124.Pack X a) (xs : List X) : (List.flatMap A.enc xs).length = xs.length * a
+'LJ124.many' depends on axioms: [propext]
+LJ124.recover {X : Type} {a : ℕ} (A : LJ124.Pack X a) {xs ys : List X} (h : xs.length = ys.length)
+  (e : List.flatMap A.enc xs = List.flatMap A.enc ys) : xs = ys
+'LJ124.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.run (i j : ℕ) (u v : List Bool) (e : List.replicate i true ++ false :: u = List.replicate j true ++ false :: v) :
+  i = j ∧ u = v
+'LJ124.run' depends on axioms: [propext]
+LJ124.parse {l r : List ℕ} (h : l.length = r.length) (u v : List Bool) (e : LJ124.unary l ++ u = LJ124.unary r ++ v) :
+  l = r ∧ u = v
+'LJ124.parse' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.zero {F : Type} (g : List F → ENNReal) : LJ124.layer g 0 = g []
+'LJ124.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.nextLayer {F : Type} (g : List F → ENNReal) (n : ℕ) :
+  LJ124.layer g (n + 1) = ∑' (f : F), LJ124.layer (fun l => g (f :: l)) n
+'LJ124.nextLayer' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.total {F : Type} (g : List F → ENNReal) : ∑' (l : List F), g l = ∑' (n : ℕ), LJ124.layer g n
+'LJ124.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.times {F S : Type} (a : F ⊕ S → List Bool) (u : S → ENNReal) (n : ℕ) :
+  LJ124.layer (LJ124.pay a u) n = LJ124.reject a ^ n * LJ124.once a u
+'LJ124.times' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.retry {F S : Type} (a : F ⊕ S → List Bool) (u : S → ENNReal) :
+  ∑' (z : List F × S), LJ124.mass (LJ124.path a z.1 z.2) * u z.2 = (1 - LJ124.reject a)⁻¹ * LJ124.once a u
+'LJ124.retry' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.terminates {F S : Type} (a : F ⊕ S → List Bool) (h : (LJ124.reject a + LJ124.once a fun x => 1) = 1)
+  (p : LJ124.reject a < 1) : ∑' (z : List F × S), LJ124.mass (LJ124.path a z.1 z.2) = 1
+'LJ124.terminates' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.totalSize {X : Type} (l : List (List X)) : (LJ124.unary (LJ124.counts l)).length = l.flatten.length + l.length
+'LJ124.totalSize' depends on axioms: [propext, Quot.sound]
+LJ124.splitRows {X : Type} {l r : List (List X)} (c : LJ124.counts l = LJ124.counts r) (f : l.flatten = r.flatten) :
+  l = r
+'LJ124.splitRows' depends on axioms: [propext]
+LJ124.headSize {X : Type} {t : ℕ} (l : LJ124.Rows X t) : (LJ124.headBits l).length = 5 * t
+'LJ124.headSize' depends on axioms: [propext, Quot.sound]
+LJ124.append (u v : List Bool) : LJ124.mass (u ++ v) = LJ124.mass u * LJ124.mass v
+'LJ124.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.fresh {X : Type} (code : X → List Bool) (u : X → ENNReal) (v : List Bool) :
+  ∑' (x : X), LJ124.mass (code x ++ v) * u x = (∑' (x : X), LJ124.mass (code x) * u x) * LJ124.mass v
+'LJ124.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.comp {X : Type} {code : X → List Bool} (h : LJ124.Stops code) {Y : X → Type} (b : (x : X) → Y x → List Bool)
+  (g : ∀ (x : X), LJ124.Stops (b x)) : LJ124.Stops fun z => code z.fst ++ b z.fst z.snd
+'LJ124.comp' depends on axioms: [propext]
+LJ124.terminal {F S : Type} {a : F ⊕ S → List Bool} (h : LJ124.Stops a) : LJ124.Stops fun z => LJ124.path a z.1 z.2
+'LJ124.terminal' depends on axioms: [propext]
+LJ124.fair {F S : Type} (a : F ⊕ S → List Bool) (l : List F) (s : S) :
+  LJ124.bill (fun z => ↑(a z).length) l s = ↑(LJ124.path a l s).length
+'LJ124.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.extend {F S : Type} (a : F ⊕ S → List Bool) (c : F ⊕ S → ENNReal) (n : ℕ) :
+  LJ124.layer (LJ124.ran a c) (n + 1) =
+    LJ124.failed a c * LJ124.layer (LJ124.pay a fun x => 1) n + LJ124.reject a * LJ124.layer (LJ124.ran a c) n
+'LJ124.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.work {F S : Type} (a : F ⊕ S → List Bool) (c : F ⊕ S → ENNReal)
+  (h : (LJ124.reject a + LJ124.once a fun x => 1) = 1) (p : LJ124.reject a < 1) :
+  ∑' (z : List F × S), LJ124.mass (LJ124.path a z.1 z.2) * LJ124.bill c z.1 z.2 ≤
+    (1 - LJ124.reject a)⁻¹ * (LJ124.failed a c + LJ124.once a fun s => c (Sum.inr s))
+'LJ124.work' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.budget {F S : Type} (a : F ⊕ S → List Bool) (c : F ⊕ S → ENNReal) {B : ENNReal}
+  (h : (LJ124.reject a + LJ124.once a fun x => 1) = 1) (p : LJ124.reject a < 1)
+  (one : (LJ124.failed a c + LJ124.once a fun s => c (Sum.inr s)) ≤ B) :
+  ∑' (z : List F × S), LJ124.mass (LJ124.path a z.1 z.2) * LJ124.bill c z.1 z.2 ≤ (1 - LJ124.reject a)⁻¹ * B
+'LJ124.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+LJ124.acceptedLabel {F S : Type} (a : F ⊕ S → List Bool) {L : Type} [DecidableEq L] (out : S → L) (x : L)
+  (p : LJ124.reject a < 1) (r : ENNReal)
+  (ok : (LJ124.once a fun s => if out s = x then 1 else 0) = (1 - LJ124.reject a) * r) :
+  (∑' (z : List F × S), if out z.2 = x then LJ124.mass (LJ124.path a z.1 z.2) else 0) = r
+'LJ124.acceptedLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.intervals (G : ℕ → ℝ) (z : G 0 = 0) (B : ℝ) (p : 0 ≤ B) (m j l : ℕ) (odd : l % 2 = 1)
+  (scale : 10 * m ≤ 7 ^ (j + 1) * l)
+  (bound : ∀ a ≤ j, ∀ (i : ℕ), |G ((i + 1) * (7 ^ a * l)) - G (i * (7 ^ a * l))| ≤ B) :
+  |G (Six124.atGrid m l)| ≤ (1 + 3 * ↑j) * B
+'Single124.intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.estimate (G : ℕ → ℝ) (z : G 0 = 0) (D s : ℝ) (ps : 0 ≤ s) (m t j l : ℕ) (odd : l % 2 = 1)
+  (scale : 10 * m ≤ 7 ^ (j + 1) * l)
+  (bound : ∀ a ≤ j, ∀ (i : ℕ), |G ((i + 1) * (7 ^ a * l)) - G (i * (7 ^ a * l))| ≤ 35 * ↑t * s)
+  (exc : |(D - 1 / 6) * ↑m - G m| ≤ 44 * ↑t) (rest : |G m - G (Six124.atGrid m l)| ≤ ↑l / 2) :
+  |D - 1 / 6| * ↑m ≤ 44 * ↑t + ↑l / 2 + 35 * (1 + 3 * ↑j) * ↑t * s
+'Single124.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.sharp {D s : ℝ} {m t l : ℕ} (hm : 1 ≤ m) (hi : 2401 * l ≤ 70 * m) (hs : s ^ 2 = 2401 * ↑l)
+  (ht : (100000 * ↑t) ^ 2 ≤ ↑m) (h : |D - 1 / 6| * ↑m ≤ 44 * ↑t + ↑l / 2 + 35 * (1 + 3 * 3) * ↑t * s) :
+  |D - 1 / 6| < 45 / 1000 ∧ D < 1 / 4
+'Single124.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.equal {K : Type} [Field K] [Fintype K] {q d : ℕ} (ι : Fin q ≃ K) (ell : K → ℕ) (size : q = 6 * d + 1)
+  (pos : 0 < d) (low : ∀ (x : K), ell x < 6) (power : ∀ (x : K), x ≠ 0 → 3 ^ ell x = x ^ d) [DecidableEq K] (y : ℕ)
+  (hy : y < 6) : {x ∈ Finset.univ.erase 0 | ell x = y}.card = d
+'Single124.equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.buckets {K : Type} [Field K] [Fintype K] {q A d : ℕ} (ι : Fin q ≃ K) (ell : K → ℕ) (size : q = 6 * d + 1)
+  (eq : A = q + 5) (pos : 0 < d) (low : ∀ (x : K), ell x < 6) (zero : ell 0 = 0)
+  (power : ∀ (x : K), x ≠ 0 → 3 ^ ell x = x ^ d) : Single124.Bucket ell A
+'Single124.buckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.count {m t A q : ℕ} [NeZero A] (ha : m * 5 ≤ A) (size : A = q + 5) (H Z : Finset ℕ)
+  (sub : H ∪ Z ⊆ Finset.range m) (dis : Disjoint H Z) (small : H.card + Z.card ≤ t) (y : ℕ → Fin 5) :
+  {z | ∀ i ∈ H ∪ Z, Single124.state m z i = if i ∈ H then some (1 + ↑(y i)) else none}.card =
+    q ^ Z.card * A ^ (t - (H.card + Z.card))
+'Single124.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.few {K : Type} [Field K] [DecidableEq K] {q A t m : ℕ} [NeZero A] (ι : Fin q ≃ K) (x : ℕ → K)
+  (a : Single124.Seed q A t) (ht : 1 ≤ t) (inj : Set.InjOn x ↑(Finset.range m)) : (Single124.bad m ι x a).card ≤ 22 * t
+'Single124.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.exceptional {K : Type} [Field K] [DecidableEq K] {q A t m : ℕ} [NeZero A] (ι : Fin q ≃ K) (x : ℕ → K)
+  (ell : K → ℕ) (a b : Single124.Seed q A t) (ht : 1 ≤ t) (hm : 1 ≤ m) (mq : m ≤ q)
+  (inj : Set.InjOn x ↑(Finset.range m)) (d : ℕ) :
+  |(Single124.delta m (Single124.output m ι x ell a) (Single124.output m ι x ell b) d - 1 / 6) * ↑m -
+        ∑ i ∈ Finset.range m, Single124.score ι x ell a b d i| ≤
+    44 * ↑t
+'Single124.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.remainder (f : ℕ → ℝ) (c : ∀ (i : ℕ), |f i| ≤ 1) (m l : ℕ) (odd : l % 2 = 1) :
+  |Single124.prefixSum f m - Single124.prefixSum f (Six124.atGrid m l)| ≤ ↑l / 2
+'Single124.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.full {K : Type} [Field K] [DecidableEq K] {q A t m : ℕ} [NeZero A] (ι : Fin q ≃ K) (x : ℕ → K) (ell : K → ℕ)
+  (a b : Single124.Seed q A t) (ht : 1 ≤ t) (hm : 1 ≤ m) (mq : m ≤ q) (inj : Set.InjOn x ↑(Finset.range m)) (d : ℕ)
+  {j l : ℕ} {s : ℝ} (pos : 0 ≤ s) (odd : l % 2 = 1) (scale : 10 * m ≤ 7 ^ (j + 1) * l)
+  (bound :
+    ∀ r ≤ j,
+      ∀ (i : ℕ),
+        |Single124.prefixSum (Single124.score ι x ell a b d) ((i + 1) * (7 ^ r * l)) -
+              Single124.prefixSum (Single124.score ι x ell a b d) (i * (7 ^ r * l))| ≤
+          35 * ↑t * s) :
+  |Single124.delta m (Single124.output m ι x ell a) (Single124.output m ι x ell b) d - 1 / 6| * ↑m ≤
+    44 * ↑t + ↑l / 2 + 35 * (1 + 3 * ↑j) * ↑t * s
+'Single124.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.interp {K : Type} [Field K] [Fintype K] {q A t : ℕ} (ι : Fin q ≃ K) (u : Fin t → Fin A) (x : ℕ → K)
+  {J : Finset ℕ} (size : J.card = t) (inj : Set.InjOn (fun i => x i ^ 7) ↑J) :
+  Function.Bijective fun p i => Single124.T ι u p (x ↑i)
+'Single124.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.conditional {K : Type} [Field K] [Fintype K] {q m A t : ℕ} (ι : Fin q ≃ K) (u : Fin t → Fin A) (x : ℕ → K)
+  {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t) (len : t ≤ m)
+  (inj : Set.InjOn (fun i => x i ^ 7) ↑(Finset.range m)) (f : ℕ → K → ℚ) :
+  (StocLaw119.avg q t fun p => ∏ i ∈ J, f i (Single124.T ι u p (x i))) = ∏ i ∈ J, (∑ b, f i b) / ↑q
+'Single124.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.reduce {K : Type} [Fintype K] {s r : ℝ} {t : ℕ} (h : Single124.Phases K (42 * ↑t * s) r) : |r| ≤ 35 * ↑t * s
+'Single124.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.fromPhases {K L : Type} [Field K] [Field L] [DecidableEq K] [DecidableEq L] [Fintype K] {q A t l : ℕ} {s : ℝ}
+  (ι : Fin q ≃ K) (x : ℕ → K) (ell : K → ℕ) (f : K →+* L)
+  (h :
+    ∀ (a b : Single124.Seed q A t),
+      have W := Polynomial.map f (Single124.poly ι a) * Polynomial.map f (Single124.poly ι b) ^ 5;
+      (∃ r, Polynomial.eval r W = 0 ∧ Polynomial.eval r (Polynomial.derivative W) ≠ 0) →
+        W.roots.toFinset.card ≤ 42 * t →
+          ∀ c < 6,
+            ∀ j ≤ 3,
+              ∀ (i : ℕ),
+                Single124.Phases K (42 * ↑t * s)
+                  (Single124.prefixSum (Single124.score ι x ell a b c) ((i + 1) * (7 ^ j * l)) -
+                    Single124.prefixSum (Single124.score ι x ell a b c) (i * (7 ^ j * l)))) :
+  Single124.Mixed ι x ell f t l s A
+'Single124.fromPhases' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.scanCost {A t : ℕ} [NeZero A] (m : ℕ) (z : Fin t → Fin A) :
+  (StocPeak119.linear (StocLaw119.labels 5 z) m t).1 = StocLaw119.stop m 5 z ∧
+    (StocPeak119.linear (StocLaw119.labels 5 z) m t).2 ≤ 2 * (t + 1)
+'Single124.scanCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.rangeOut {K : Type} [Field K] [DecidableEq K] {q A t : ℕ} [NeZero A] (m : ℕ) (ι : Fin q ≃ K) (x : ℕ → K)
+  (ell : K → ℕ) (low : ∀ (v : K), ell v < 6) (a : Single124.Seed q A t) (i : ℕ) : Single124.output m ι x ell a i < 6
+'Single124.rangeOut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.identity (m : ℕ) (hm : 1 ≤ m) (u v : ℕ → ℕ) (e : ∀ i < m, u i = v i) : Single124.delta m u v 0 = 1
+'Single124.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.joint {K L : Type} [Field K] [Field L] [DecidableEq K] [DecidableEq L] {q A t m l d : ℕ} [NeZero A]
+  [Fintype K] [CharP K 7] [ExpChar K 7] (ι : Fin q ≃ K) (x : ℕ → K) (ell : K → ℕ) (f : K →+* L) (ht : 1 ≤ t)
+  (len : t ≤ m) (lo : 10 * m ≤ q) (hi : q ≤ 70 * m) (eq : A = q + 5) (size : q = 6 * d + 1) (grid : q = 2401 * l)
+  (odd : l % 2 = 1) {s : ℝ} (ps : 0 ≤ s) (hs : s ^ 2 = ↑q) (small : (100000 * ↑t) ^ 2 ≤ ↑m)
+  (inj : Set.InjOn x ↑(Finset.range m)) (low : ∀ (v : K), ell v < 6) (zero : ell 0 = 0)
+  (power : ∀ (v : K), v ≠ 0 → 3 ^ ell v = v ^ d)
+  (sp : ∀ (a : Single124.Seed q A t), Polynomial.Splits (RingHom.id L) (Polynomial.map f (Single124.poly ι a)))
+  (mix : Single124.Mixed ι x ell f t l s A) :
+  have F := fun i => Single124.output m ι x ell ((Single124.num q A t).symm i);
+  (∀ (i : Fin ((q * A) ^ t)) (j : ℕ), F i j < 6) ∧
+    (∀ J ⊆ Finset.range m,
+        J.card ≤ t → ∀ (y : ℕ → ℕ), (∀ i ∈ J, y i < 6) → {a | ∀ i ∈ J, F a i = y i}.card * 6 ^ J.card = (q * A) ^ t) ∧
+      (Function.Injective fun a i => F a ↑i) ∧
+        ∀ (a b : Fin ((q * A) ^ t)),
+          a ≠ b →
+            ∀ c < 6, |Single124.delta m (F a) (F b) c - 1 / 6| < 45 / 1000 ∧ Single124.delta m (F a) (F b) c < 1 / 4
+'Single124.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.uniquePower {t : ℕ} : Function.Injective Single124.power
+'Single124.uniquePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.powerBound {t : ℕ} (i : Fin t × Fin 3) : Single124.power i ≤ 21 * t - 7
+'Single124.powerBound' depends on axioms: [propext, Quot.sound]
+Single124.rawDigits {q A t : ℕ} (cap : A ≤ q * q) : Function.Injective Single124.digit
+'Single124.rawDigits' depends on axioms: [propext, Quot.sound]
+Single124.bodyBound {K : Type} [Field K] {q A t : ℕ} (ι : Fin q ≃ K) (a : Single124.Seed q A t) :
+  (Single124.body ι a).natDegree ≤ 21 * t - 7
+'Single124.bodyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.degreeT {K : Type} [Field K] {q A t : ℕ} (h : 0 < t) (ι : Fin q ≃ K) (a : Single124.Seed q A t) :
+  (Single124.poly ι a).natDegree = 21 * t
+'Single124.degreeT' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.coefficient {K : Type} [Field K] {q A t : ℕ} (ι : Fin q ≃ K) (a : Single124.Seed q A t) (i : Fin t × Fin 3) :
+  (Single124.body ι a).coeff (Single124.power i) = ι (Single124.digit a i)
+'Single124.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.difference {K : Type} [Field K] {q A t : ℕ} (ι : Fin q ≃ K) (a b : Single124.Seed q A t) (cap : A ≤ q * q)
+  (h : a ≠ b) :
+  Single124.poly ι a - Single124.poly ι b ≠ 0 ∧ (Single124.poly ι a - Single124.poly ι b).natDegree ≤ 21 * t - 7
+'Single124.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.slope {K : Type} [Field K] {q A t : ℕ} [CharP K 7] (ι : Fin q ≃ K) (a : Single124.Seed q A t) :
+  Polynomial.derivative (Single124.poly ι a) = 1
+'Single124.slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.actual {K : Type} [Field K] {q A t : ℕ} (ι : Fin q ≃ K) (a : Single124.Seed q A t) (x : K) :
+  Polynomial.eval x (Single124.poly ι a) = Single124.T ι a.1 a.2 x
+'Single124.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.number {q A t : ℕ} [NeZero A] (a : Single124.Seed q A t) :
+  ↑((Single124.num q A t) a) = ∑ j, ↑(a.2 j) * q ^ ↑j + q ^ t * ∑ j, ↑(a.1 j) * A ^ ↑j
+'Single124.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.projection {K : Type} [Field K] [Fintype K] {q m A t : ℕ} [NeZero A] [ExpChar K 7] (ι : Fin q ≃ K) (x : ℕ → K)
+  (ell : K → ℕ) (inj : Set.InjOn x ↑(Finset.range m)) (bucket : Single124.Bucket ell A) (ha : m * 5 ≤ A)
+  (eq : A = q + 5) (len : t ≤ m) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t) (y : ℕ → ℕ)
+  (hy : ∀ i ∈ J, y i < 6) :
+  (StocLaw119.avg A t fun u =>
+      StocLaw119.avg q t fun p => if ∀ i ∈ J, Single124.output m ι x ell (u, p) i = y i then 1 else 0) =
+    (1 / 6) ^ J.card
+'Single124.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.rows {K : Type} [Field K] [Fintype K] {q m A t : ℕ} [NeZero A] [ExpChar K 7] (ι : Fin q ≃ K) (x : ℕ → K)
+  (ell : K → ℕ) (inj : Set.InjOn x ↑(Finset.range m)) (bucket : Single124.Bucket ell A) (ha : m * 5 ≤ A)
+  (eq : A = q + 5) (len : t ≤ m) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t) (y : ℕ → ℕ)
+  (hy : ∀ i ∈ J, y i < 6) :
+  {i | ∀ j ∈ J, Single124.output m ι x ell ((Single124.num q A t).symm i) j = y j}.card * 6 ^ J.card = (q * A) ^ t
+'Single124.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.distinctRoots {L : Type} [Field L] [DecidableEq L] {t : ℕ} (P Q : Polynomial L)
+  (p : Polynomial.derivative P = 1) (v : Polynomial.derivative Q = 1) (ht : 1 ≤ t) (deg : P.natDegree = 21 * t)
+  (deg' : Q.natDegree = 21 * t) (split : Polynomial.Splits (RingHom.id L) P) (ne : P - Q ≠ 0)
+  (small : (P - Q).natDegree ≤ 21 * t - 7) :
+  (∃ x, Polynomial.eval x (P * Q ^ 5) = 0 ∧ Polynomial.eval x (Polynomial.derivative (P * Q ^ 5)) ≠ 0) ∧
+    (P * Q ^ 5).roots.toFinset.card ≤ 42 * t
+'Single124.distinctRoots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.witness {K L : Type} [Field K] [Field L] [DecidableEq L] {q A t : ℕ} [CharP K 7] (ι : Fin q ≃ K)
+  (a b : Single124.Seed q A t) (cap : A ≤ q * q) (ht : 1 ≤ t) (h : a ≠ b) (f : K →+* L)
+  (sp : Polynomial.Splits (RingHom.id L) (Polynomial.map f (Single124.poly ι a))) :
+  have W := Polynomial.map f (Single124.poly ι a) * Polynomial.map f (Single124.poly ι b) ^ 5;
+  (∃ x, Polynomial.eval x W = 0 ∧ Polynomial.eval x (Polynomial.derivative W) ≠ 0) ∧ W.roots.toFinset.card ≤ 42 * t
+'Single124.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.valid {A t : ℕ} [NeZero A] (m : ℕ) (z : Fin t → Fin A) :
+  StocLaw119.chosen m 5 z ⊆ Finset.range m ∧
+    (StocLaw119.chosen m 5 z).card ≤ t ∧
+      ∀ i ∈ StocLaw119.chosen m 5 z, 1 ≤ StocLaw119.raw m 6 5 z i ∧ StocLaw119.raw m 6 5 z i ≤ 5
+'Single124.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.separate {A t : ℕ} [NeZero A] (m : ℕ) (z : Fin t → Fin A) (g : ℕ → Option ℕ → ℚ) :
+  ∏ i ∈ Finset.range m, g i (Single124.state m z i) =
+    StocLaw119.pay 5 (fun i c => g i (some (1 + c))) z (StocLaw119.stop m 5 z) *
+      ∏ i ∈ Finset.range m \ StocLaw119.chosen m 5 z, g i none
+'Single124.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.scan {A m t : ℕ} [NeZero A] (hA : m * 5 ≤ A) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t)
+  (g : ℕ → Option ℕ → ℚ) (outside : ∀ i ∈ Finset.range m, i ∉ J → ∀ (x : Option ℕ), g i x = 1) :
+  (StocLaw119.avg A t fun z => ∏ i ∈ Finset.range m, g i (Single124.state m z i)) =
+    ∏ i ∈ J, ((∑ c ∈ Finset.range 5, g i (some (1 + c))) / ↑A + (1 - 5 / ↑A) * g i none)
+'Single124.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.powers (K : Type) [Field K] [CharP K 7] : (Function.Injective fun j => 3 ^ ↑j) ∧ 3 ^ 6 = 1
+'Single124.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Single124.symbol {K : Type} [Field K] [CharP K 7] [Fintype K] {q d : ℕ} (ι : Fin q ≃ K) (size : q = 6 * d + 1) :
+  ∃ ell, (∀ (v : K), ell v < 6) ∧ ell 0 = 0 ∧ ∀ (v : K), v ≠ 0 → 3 ^ ell v = v ^ d
+'Single124.symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.blocks (y d : ℕ) (hy : y < 6) : (∑ i ∈ Finset.range (6 * d), if i % 6 = y then 1 else 0) = ↑d
+'Rt124.blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.buckets {K : Type} [Field K] [Fintype K] {q A : ℕ} (ι : Fin q ≃ K) (size : q % 6 = 1) (eq : A = q + 5) :
+  Single124.Bucket (fun v => ↑(ι.symm v) % 6) A
+'Rt124.buckets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.embedding {K : Type} [Field K] [Fintype K] {q p m : ℕ} [ExpChar K p] (I : Fin q ↪ K) [NeZero q] (zero : I 0 = 0)
+  (b : m < q) (x : ℕ → K) (spec : ∀ i ∈ Finset.range m, x i = I ⟨(i + 1) % q, ⋯⟩) (e : ℕ) (he : e = 1 ∨ e = p) :
+  (∀ i ∈ Finset.range m, x i ≠ 0) ∧ Set.InjOn (fun i => x i ^ e) ↑(Finset.range m)
+'Rt124.embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.necessary {m C q b k : ℕ} (hm : 0 < m) (lo : 12 ≤ b) (large : 10 * m ≤ q) (cap : 10 * m ≤ (2 ^ b) ^ k)
+  (cost : (8 * (b + 2)) ^ (3 * k) ≤ C) (test : (100 * C) ^ 4 * q ^ 2 ≤ m ^ 3) : 118 < b
+'Rt124.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.limit {m t q C s : ℝ} (hs : s ^ 2 = q) (big : 10 ^ 10 ≤ m) (lo : m ≤ q) (ct : 0 ≤ C) (ht : 0 ≤ t)
+  (small : t ^ 4 ≤ m) (test : (100 * C) ^ 4 * q ^ 2 ≤ m ^ 3) : 2 * t + m / q ^ 2 + C * t * s < 11 / 1000 * m
+'Rt124.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.highest {t p : ℕ} (hp : 3 < p) (j : ℕ) (hj : j ≤ 3 * t) :
+  have e := if 3 * t + 2 < p then 1 else p;
+  2 ≤ 2 + e * j ∧ 2 + e * j ≤ 2 + 3 * t * e ∧ ¬p ∣ 2 + e * j
+'Rt124.highest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.exponent {p t : ℕ} (h : 1 ≤ t) : (if 3 * t + 2 < p then 1 else p) ≤ 5 * t
+'Rt124.exponent' depends on axioms: [propext, Quot.sound]
+Rt124.interp {K : Type} [Field K] [Fintype K] {q A t R : ℕ} (e : ℕ) (I : Fin R ↪ K) [NeZero R] (ι : Fin q ≃ K)
+  (u : Fin t → Fin A) (x : ℕ → K) {J : Finset ℕ} (size : J.card = t) (nz : ∀ i ∈ J, x i ≠ 0)
+  (inj : Set.InjOn (fun i => x i ^ e) ↑J) : Function.Bijective fun p i => Rt124.T e I ι u p (x ↑i)
+'Rt124.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.conditional {K : Type} [Field K] [Fintype K] {q m A t R : ℕ} (e : ℕ) (I : Fin R ↪ K) [NeZero R] (ι : Fin q ≃ K)
+  (u : Fin t → Fin A) (x : ℕ → K) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t) (len : t ≤ m)
+  (nz : ∀ i ∈ Finset.range m, x i ≠ 0) (inj : Set.InjOn (fun i => x i ^ e) ↑(Finset.range m)) (f : ℕ → K → ℚ) :
+  (StocLaw119.avg q t fun p => ∏ i ∈ J, f i (Rt124.T e I ι u p (x i))) = ∏ i ∈ J, (∑ b, f i b) / ↑q
+'Rt124.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.exceptional {K : Type} [Field K] {q A R m t : ℕ} [NeZero A] [NeZero R] (e : ℕ) (I : Fin R ↪ K) (ι : Fin q ≃ K)
+  (x : ℕ → K) (a b : Single124.Seed q A t) (hm : 1 ≤ m) (d : ℕ) :
+  |(Single124.delta m (Rt124.table e I ι x m a) (Rt124.table e I ι x m b) d - 1 / 6) * ↑m -
+        ∑ i ∈ Finset.range m, Single124.centered (Rt124.raw6 e I ι x a i) (Rt124.raw6 e I ι x b i) d| ≤
+    2 * ↑t
+'Rt124.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.joint {K : Type} [Field K] {q A R m t : ℕ} [NeZero A] [NeZero R] (e : ℕ) (I : Fin R ↪ K) (ι : Fin q ≃ K)
+  (x : ℕ → K) [Fintype K] {s C : ℝ} (hs : s ^ 2 = ↑q) (ct : 0 ≤ C) (test : (100 * C) ^ 4 * ↑q ^ 2 ≤ ↑m ^ 3)
+  (big : 10 ^ 10 ≤ m) (lo : 10 * m ≤ q) (sm : t ^ 4 ≤ m) (len : t ≤ m) (eq : A = q + 5) (size : q % 6 = 1)
+  (nz : ∀ i ∈ Finset.range m, x i ≠ 0) (inj : Set.InjOn (fun i => x i ^ e) ↑(Finset.range m))
+  (analytic :
+    ∀ (a b : Single124.Seed q A t),
+      a ≠ b →
+        ∀ d < 6,
+          |∑ i ∈ Finset.range m, Single124.centered (Rt124.raw6 e I ι x a i) (Rt124.raw6 e I ι x b i) d| ≤
+            ↑m / ↑q ^ 2 + C * ↑t * s) :
+  (∀ J ⊆ Finset.range m,
+      J.card ≤ t →
+        ∀ (y : ℕ → ℕ),
+          (∀ i ∈ J, y i < 6) →
+            {j | ∀ i ∈ J, Rt124.table e I ι x m ((Single124.num q A t).symm j) i = y i}.card * 6 ^ J.card =
+              (q * A) ^ t) ∧
+    (∀ (a b : Single124.Seed q A t),
+        a ≠ b →
+          ∀ d < 6, |Single124.delta m (Rt124.table e I ι x m a) (Rt124.table e I ι x m b) d - 1 / 6| < 11 / 1000) ∧
+      Function.Injective fun a i => Rt124.table e I ι x m a ↑i
+'Rt124.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.projection {K : Type} [Field K] [Fintype K] {q m A t R : ℕ} [NeZero A] [NeZero R] (e : ℕ) (I : Fin R ↪ K)
+  (ι : Fin q ≃ K) (x : ℕ → K) (ell : K → ℕ) (nz : ∀ i ∈ Finset.range m, x i ≠ 0)
+  (inj : Set.InjOn (fun i => x i ^ e) ↑(Finset.range m)) (bucket : Single124.Bucket ell A) (ha : m * 5 ≤ A)
+  (eq : A = q + 5) (len : t ≤ m) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t) (y : ℕ → ℕ)
+  (hy : ∀ i ∈ J, y i < 6) :
+  (StocLaw119.avg A t fun u =>
+      StocLaw119.avg q t fun p => if ∀ i ∈ J, Rt124.output e I m ι x ell (u, p) i = y i then 1 else 0) =
+    (1 / 6) ^ J.card
+'Rt124.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.rows {K : Type} [Field K] [Fintype K] {q m A t R : ℕ} [NeZero A] [NeZero R] (e : ℕ) (I : Fin R ↪ K)
+  (ι : Fin q ≃ K) (x : ℕ → K) (ell : K → ℕ) (nz : ∀ i ∈ Finset.range m, x i ≠ 0)
+  (inj : Set.InjOn (fun i => x i ^ e) ↑(Finset.range m)) (bucket : Single124.Bucket ell A) (ha : m * 5 ≤ A)
+  (eq : A = q + 5) (len : t ≤ m) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t) (y : ℕ → ℕ)
+  (hy : ∀ i ∈ J, y i < 6) :
+  {i | ∀ j ∈ J, Rt124.output e I m ι x ell ((Single124.num q A t).symm i) j = y j}.card * 6 ^ J.card = (q * A) ^ t
+'Rt124.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.twist {K : Type} [Field K] {p t : ℕ} (hp : 3 < p) (a b : ℕ → K) (ma : a (3 * t) = 1) (mb : b (3 * t) = 1)
+  (ne : ∃ j ≤ 3 * t, a j ≠ b j) (α β : K) (nz : α ≠ 0 ∨ β ≠ 0) :
+  have e := if 3 * t + 2 < p then 1 else p;
+  ∃ j ≤ 3 * t,
+    α * a j + β * b j ≠ 0 ∧
+      (∀ l ≤ 3 * t, j < l → α * a l + β * b l = 0) ∧ 2 ≤ 2 + e * j ∧ 2 + e * j ≤ 2 + 3 * t * e ∧ ¬p ∣ 2 + e * j
+'Rt124.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.quotient {y M p r : ℕ} (hy : y < M) (hp : 0 < p) (pm : p ≤ M) (l : M ^ 2 ≤ p * r) (u : p * r < M ^ 2 + p) :
+  y * r / M ^ 2 = y / p
+'Rt124.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rt124.retry {k L B p : ℕ} (big : 34 ≤ L) (bk : k ≤ L) (sq : L ^ 2 ≤ B) (bp : p < 2 * B) : 2 * k * p < B ^ 4
+'Rt124.retry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.initialSum {Q n b c : ℕ} (hn : 0 < n) (hq : 0 < Q) (ha : Q + b = n * c) (z : ℕ) (hz : z ≤ n) :
+  ((∑ i ∈ Finset.range Q, if Sq124.splitAt Q n i < z then 1 else 0) +
+      ∑ i ∈ Finset.range b, if Sq124.color n b i < z then 1 else 0) =
+    ↑(z * c)
+'Sq124.initialSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.bucket {Q n b c : ℕ} (hn : 0 < n) (hq : 0 < Q) (ha : Q + b = n * c) (z : ℕ) (hz : z < n) :
+  ((∑ i ∈ Finset.range Q, if Sq124.splitAt Q n i = z then 1 else 0) +
+      ∑ i ∈ Finset.range b, if Sq124.color n b i = z then 1 else 0) =
+    ↑c
+'Sq124.bucket' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.carryZero (p r y : ℕ) : Sq124.carry p r y 0 = 0
+'Sq124.carryZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.quotient {p : ℕ} (hp : 0 < p) (r y i : ℕ) : (r + y) / p ^ i = r / p ^ i + y / p ^ i + ↑(Sq124.carry p r y i)
+'Sq124.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.reduce (K : Type) [Field K] (p : ℕ) [CharP K p] (a : ℕ) : ↑(a % p) = ↑a
+'Sq124.reduce' depends on axioms: [propext]
+Sq124.column {K : Type} [Field K] {p e : ℕ} [CharP K p] (hp : 0 < p) {r a y i : ℕ} (hi : i < e)
+  (h : r + y ≡ a [MOD p ^ e]) :
+  ↑(Sq124.digit p i a) = ↑(Sq124.digit p i r) + ↑(Sq124.digit p i y) + ↑↑(Sq124.carry p r y i)
+'Sq124.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.borrow {K : Type} [Field K] {p e : ℕ} [CharP K p] (hp : 0 < p) (E : ℕ → K) {r a y : ℕ}
+  (h : r + y ≡ a [MOD p ^ e]) : ∃ w, Sq124.rho p e E a - Sq124.rho p e E y = Sq124.rho p e E r + Sq124.shifts e E w
+'Sq124.borrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.countSigns (e : ℕ) : Fintype.card (Sq124.Signs e) = 2 ^ (e - 1)
+'Sq124.countSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.slots {L : ℕ} (a : 2 ≤ L) (t : ℕ) : (L + 5) * t ≤ (4 * L - 1) * t
+'Sq124.slots' depends on axioms: [propext, Quot.sound]
+Sq124.fee {m n q t F e w D : ℕ} (f : 1 ≤ F) (h : Sq124.band m n q t F e w D) :
+  2 * t * n + 2 ^ (e - 1) * D * (3 * n + 2 * w) ≤ F * (44 * t * n + 35 * t * m)
+'Sq124.fee' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.level {K : Type} [Field K] {m D : ℕ} (x : ℕ → K) (inj : Set.InjOn x ↑(Finset.range m)) (P : Polynomial K)
+  (ne : P ≠ 0) (base : Polynomial.eval 0 P = 0) (deg : P.natDegree ≤ D) (c : K) [DecidableEq K] :
+  {i ∈ Finset.range m | Polynomial.eval (x i) P = c}.card ≤ D
+'Sq124.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.collisions {K : Type} [Field K] {p e m n w Q D t : ℕ} [CharP K p] (hp : 0 < p) (E x : ℕ → K)
+  (inj : Set.InjOn x ↑(Finset.range m)) (P : Polynomial K) (ne : P ≠ 0) (base : Polynomial.eval 0 P = 0)
+  (deg : P.natDegree ≤ D) (Y Y' f g : ℕ → ℕ) (U V : Finset ℕ) (a : U.card ≤ t) (b : V.card ≤ t)
+  (left : ∀ i ∈ Finset.range m, i ∉ U → f i = Sq124.splitAt Q n (Y i))
+  (right : ∀ i ∈ Finset.range m, i ∉ V → g i = Sq124.splitAt Q n (Y' i))
+  (row :
+    ∀ i ∈ Finset.range m,
+      Polynomial.eval (x i) P = Sq124.rho p e E (Sq124.splitAt Q w (Y i)) - Sq124.rho p e E (Sq124.splitAt Q w (Y' i)))
+  (hq : 0 < Q) (hn : 0 < n) (hw : 0 < w) (dvd : p ^ e ∣ w) (z : ℕ) :
+  n * (Sq124.hits m n z f g).card ≤ 2 * t * n + 2 ^ (e - 1) * D * (3 * n + 2 * w)
+'Sq124.collisions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.triangular {Q A t L m : ℕ} {K : Type} [Field K] (C : Sq124.Codec K Q A t L) (x : ℕ → K)
+  (nz : ∀ i ∈ Finset.range m, x i ≠ 0) (inj : Set.InjOn x ↑(Finset.range m)) (Y : Single124.Seed Q A t → ℕ → ℕ)
+  (ltQ : ∀ (a : Single124.Seed Q A t), ∀ i ∈ Finset.range m, Y a i < Q)
+  (read :
+    ∀ (a a' : Single124.Seed Q A t),
+      ∀ i ∈ Finset.range m,
+        Y a i = Y a' i → ∀ (r : Fin (L + 2)), Polynomial.eval (x i) (C.T a r) = Polynomial.eval (x i) (C.T a' r))
+  (u : Fin t → Fin A) {S : Finset ℕ} (sub : S ⊆ Finset.range m) (size : S.card = t) :
+  Function.Bijective fun p i => ⟨Y (u, p) ↑i, ⋯⟩
+'Sq124.triangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.rawLaw {Q A t L m : ℕ} {K : Type} [Field K] (C : Sq124.Codec K Q A t L) (x : ℕ → K)
+  (nz : ∀ i ∈ Finset.range m, x i ≠ 0) (inj : Set.InjOn x ↑(Finset.range m)) (Y : Single124.Seed Q A t → ℕ → ℕ)
+  (ltQ : ∀ (a : Single124.Seed Q A t), ∀ i ∈ Finset.range m, Y a i < Q)
+  (read :
+    ∀ (a a' : Single124.Seed Q A t),
+      ∀ i ∈ Finset.range m,
+        Y a i = Y a' i → ∀ (r : Fin (L + 2)), Polynomial.eval (x i) (C.T a r) = Polynomial.eval (x i) (C.T a' r))
+  (hq : 0 < Q) (len : t ≤ m) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t) : Sq124.Uniform Y J
+'Sq124.rawLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.sparse {Q A t : ℕ} [NeZero A] (m n b : ℕ) (Y : Single124.Seed Q A t → ℕ → ℕ) (a : Single124.Seed Q A t) :
+  (Sq124.exc m b a.1).card ≤ t ∧
+    ∀ i ∈ Finset.range m, i ∉ Sq124.exc m b a.1 → Sq124.output m n b Y a i = Sq124.splitAt Q n (Y a i)
+'Sq124.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.joint {K : Type} [Field K] {p e m n b Q A t c L F : ℕ} [NeZero A] [CharP K p] (hp : 0 < p) (hn : 0 < n)
+  (hq : 0 < Q) (ha : m * b ≤ A) (eq : A = Q + b) (hc : A = n * c) (ht : t ≤ m) (hf : 1 ≤ F)
+  (cut : F * (44 * t * n + 35 * t * m) < m * n) (E x : ℕ → K) (nz : ∀ i ∈ Finset.range m, x i ≠ 0)
+  (inj : Set.InjOn x ↑(Finset.range m)) (C : Sq124.Codec K Q A t L) (Y : Single124.Seed Q A t → ℕ → ℕ)
+  (ltQ : ∀ (a : Single124.Seed Q A t), ∀ i ∈ Finset.range m, Y a i < Q)
+  (read :
+    ∀ (a : Single124.Seed Q A t),
+      ∀ i ∈ Finset.range m,
+        ∀ (r : Fin (L + 2)),
+          Polynomial.eval (x i) (C.T a r) = Sq124.rho p e E (Sq124.splitAt Q ((p ^ e) ^ (↑r + 1)) (Y a i)))
+  (restore : ∀ (a a' : Single124.Seed Q A t), (∀ (r : Fin (L + 2)), ↑r < L → C.T a r = C.T a' r) → a = a')
+  (degree :
+    ∀ (r : Fin (L + 2)),
+      ↑r < L →
+        ∃ D,
+          Sq124.band m n (p ^ e) t F e ((p ^ e) ^ (↑r + 1)) D ∧
+            ∀ (a : Single124.Seed Q A t), Polynomial.eval 0 (C.T a r) = 0 ∧ (C.T a r).natDegree ≤ D) :
+  (∀ J ⊆ Finset.range m,
+      J.card ≤ t →
+        ∀ (y : ℕ → ℕ),
+          (∀ i ∈ J, y i < n) → {j | ∀ i ∈ J, Sq124.table m n b Y j i = y i}.card * n ^ J.card = (Q * A) ^ t) ∧
+    (∀ (j k : Fin ((Q * A) ^ t)),
+        j ≠ k →
+          ∀ (z : ℕ),
+            n * (Sq124.hits m n z (Sq124.table m n b Y j) (Sq124.table m n b Y k)).card ≤
+              F * (44 * t * n + 35 * t * m)) ∧
+      Function.Injective fun j i => Sq124.table m n b Y j ↑i
+'Sq124.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.digits {q s i j : ℕ} (hi : i < q ^ s) (hj : j < q ^ s) (h : ∀ r < s, Sq124.digit q r i = Sq124.digit q r j) :
+  i = j
+'Sq124.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.recover {K : Type} [Field K] {q Q A L t : ℕ} (C : Sq124.Codec K Q A t L) (bound : A ≤ q ^ (L + 3))
+  (a a' : Single124.Seed Q A t) (front : ∀ (r : Fin (L + 2)), ↑r < L → C.T a r = C.T a' r)
+  (low : ∀ (r : Fin (L + 2)), ↑r < L → C.T a r = C.T a' r → C.low a.2 r = C.low a'.2 r)
+  (tails :
+    ∀ (i : Fin (L + 2)), L ≤ ↑i → ∀ (j : Fin t), ∃ r, ↑r < L ∧ (C.T a r = C.T a' r → C.low a.2 i j = C.low a'.2 i j))
+  (high :
+    ∀ (j : Fin t),
+      ∀ k < L + 3, ∃ r, ↑r < L ∧ (C.T a r = C.T a' r → Sq124.digit q k ↑(a.1 j) = Sq124.digit q k ↑(a'.1 j))) :
+  a = a'
+'Sq124.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.primeFee {t m n w D : ℕ} (hw : w ≤ n ∨ w ≤ 2 * m) (hd : D ≤ 9 * t) :
+  2 * t * n + 1 * D * (3 * n + 2 * w) ≤ 47 * t * n + 36 * t * m
+'Sq124.primeFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.projection {Q n b c A m t : ℕ} [NeZero A] (Y : Single124.Seed Q A t → ℕ → ℕ) (hq0 : 0 < Q) (hn0 : 0 < n)
+  (ha : m * b ≤ A) (eq : A = Q + b) (hc : A = n * c) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t)
+  (law : Sq124.Uniform Y J) (y : ℕ → ℕ) (hy : ∀ i ∈ J, y i < n) :
+  (StocLaw119.avg A t fun u =>
+      StocLaw119.avg Q t fun p => if ∀ i ∈ J, Sq124.output m n b Y (u, p) i = y i then 1 else 0) =
+    (1 / ↑n) ^ J.card
+'Sq124.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.rows {Q n b c A m t : ℕ} [NeZero A] (Y : Single124.Seed Q A t → ℕ → ℕ) (hq0 : 0 < Q) (hn0 : 0 < n)
+  (ha : m * b ≤ A) (eq : A = Q + b) (hc : A = n * c) {J : Finset ℕ} (sub : J ⊆ Finset.range m) (small : J.card ≤ t)
+  (law : Sq124.Uniform Y J) (y : ℕ → ℕ) (hy : ∀ i ∈ J, y i < n) :
+  {i | ∀ j ∈ J, Sq124.output m n b Y ((Single124.num Q A t).symm i) j = y j}.card * n ^ J.card = (Q * A) ^ t
+'Sq124.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.valid {A t : ℕ} [NeZero A] {b : ℕ} (hb : 0 < b) (m : ℕ) (z : Fin t → Fin A) :
+  StocLaw119.chosen m b z ⊆ Finset.range m ∧
+    (StocLaw119.chosen m b z).card ≤ t ∧ ∀ i ∈ StocLaw119.chosen m b z, StocLaw119.raw m b b z i < b
+'Sq124.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.separate {A t : ℕ} [NeZero A] {b : ℕ} (hb : 0 < b) (m : ℕ) (z : Fin t → Fin A) (g : ℕ → Option ℕ → ℚ) :
+  ∏ i ∈ Finset.range m, g i (Sq124.active m b z i) =
+    StocLaw119.pay b (fun i c => g i (some c)) z (StocLaw119.stop m b z) *
+      ∏ i ∈ Finset.range m \ StocLaw119.chosen m b z, g i none
+'Sq124.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.positive {A m t : ℕ} [NeZero A] {b : ℕ} (hb : 0 < b) (hA : m * b ≤ A) {J : Finset ℕ} (sub : J ⊆ Finset.range m)
+  (small : J.card ≤ t) (g : ℕ → Option ℕ → ℚ) (outside : ∀ i ∈ Finset.range m, i ∉ J → ∀ (x : Option ℕ), g i x = 1) :
+  (StocLaw119.avg A t fun z => ∏ i ∈ Finset.range m, g i (Sq124.active m b z i)) =
+    ∏ i ∈ J, ((∑ c ∈ Finset.range b, g i (some c)) / ↑A + (1 - ↑b / ↑A) * g i none)
+'Sq124.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.scan {A m t : ℕ} [NeZero A] {b : ℕ} (hA : m * b ≤ A) {J : Finset ℕ} (sub : J ⊆ Finset.range m)
+  (small : J.card ≤ t) (g : ℕ → Option ℕ → ℚ) (outside : ∀ i ∈ Finset.range m, i ∉ J → ∀ (x : Option ℕ), g i x = 1) :
+  (StocLaw119.avg A t fun z => ∏ i ∈ Finset.range m, g i (Sq124.state m b z i)) =
+    ∏ i ∈ J, ((∑ c ∈ Finset.range b, g i (some c)) / ↑A + (1 - ↑b / ↑A) * g i none)
+'Sq124.scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.width {n w z : ℕ} (p : 0 < n) (I : Finset ℤ) (h : ∀ J ∈ I, Sq124.inside n w z J) : n * I.card ≤ 3 * n + 2 * w
+'Sq124.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.residual {Q : ℕ} (p : 0 < Q) (n y y' : ℕ) :
+  have d := ↑n * (↑y - ↑y') - ↑Q * (↑(Sq124.splitAt Q n y) - ↑(Sq124.splitAt Q n y'));
+  -↑Q < d ∧ d < ↑Q
+'Sq124.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sq124.window {Q q n w z y y' : ℕ} (hQ : 0 < Q) (hn : 0 < n) (hw : 0 < w) (hq : 0 < q) (dv : q ∣ w)
+  (hit : z + Sq124.splitAt Q n y' ≡ Sq124.splitAt Q n y [MOD n]) :
+  ∃ J, Sq124.inside n w z J ∧ (J % ↑q).toNat + Sq124.splitAt Q w y' ≡ Sq124.splitAt Q w y [MOD q]
+'Sq124.window' depends on axioms: [propext, Classical.choice, Quot.sound]

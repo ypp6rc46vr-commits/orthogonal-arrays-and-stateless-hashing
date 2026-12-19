@@ -1,0 +1,1021 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [1568/1580] Built Check119.LJ124Tape (1.2s)
+ℹ [1570/1581] Built Check119.OAMax (1.8s)
+info: Check119/OAMax.lean:382:0: 'OAMax119.abs_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:383:0: 'OAMax119.abs_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:384:0: 'OAMax119.max_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:385:0: 'OAMax119.min_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:386:0: 'OAMax119.kernel_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:387:0: 'OAMax119.omit_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:388:0: 'OAMax119.erase_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:389:0: 'OAMax119.kernel_extremes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:390:0: 'OAMax119.singleton_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:391:0: 'OAMax119.peak_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:392:0: 'OAMax119.complement_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:393:0: 'OAMax119.endpoint_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:394:0: 'OAMax119.endpoint_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAMax.lean:395:0: 'OAMax119.endpoint_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1572/1581] Built Check119.LJ124Retry (1.4s)
+ℹ [1574/1581] Built Check119.StocFill (1.2s)
+info: Check119/StocFill.lean:83:0: 'StocFill119.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFill.lean:84:0: 'StocFill119.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFill.lean:85:0: 'StocFill119.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFill.lean:86:0: 'StocFill119.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1575/1581] Built Check119.LJ124Work (1.4s)
+ℹ [1576/1581] Built Check119.StocFillRound (1.2s)
+info: Check119/StocFillRound.lean:94:0: 'StocFill119.rem_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillRound.lean:95:0: 'StocFill119.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillRound.lean:96:0: 'StocFill119.margin_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillRound.lean:97:0: 'StocFill119.product_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1577/1582] Built Check119.LJ124Bits (1.2s)
+ℹ [1578/1586] Built Check119.StocFillInject (1.0s)
+info: Check119/StocFillInject.lean:135:0: 'StocFill119.mass_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillInject.lean:136:0: 'StocFill119.block_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillInject.lean:137:0: 'StocFill119.reproduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillInject.lean:138:0: 'StocFill119.product_mom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillInject.lean:139:0: 'StocFill119.law_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillInject.lean:140:0: 'StocFill119.bound_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillInject.lean:141:0: 'StocFill119.kernel_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillInject.lean:142:0: 'StocFill119.kernel_mom' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1699/1735] Built Check119.LJ124Pack (1.1s)
+✔ [1724/1735] Built Check119.OAUniform (833ms)
+✔ [1727/1735] Built Check119.LJ124Rows (1.1s)
+ℹ [1729/1736] Built Check119.OAUniformLift (1.1s)
+info: Check119/OAUniformLift.lean:148:0: 'OAUniform119.lift_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformLift.lean:149:0: 'OAUniform119.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformLift.lean:150:0: 'OAUniform119.balanced_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformLift.lean:151:0: 'OAUniform119.code_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformLift.lean:152:0: 'OAUniform119.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformLift.lean:153:0: 'OAUniform119.seed_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformLift.lean:154:0: 'OAUniform119.row_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1731/1739] Built Check119.StocFillSparse (1.5s)
+info: Check119/StocFillSparse.lean:88:0: 'StocFill119.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillSparse.lean:89:0: 'StocFill119.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1732/1739] Built Check119.OAUniformCount (1.1s)
+info: Check119/OAUniformCount.lean:88:0: 'OAUniform119.pattern_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformCount.lean:89:0: 'OAUniform119.conditional_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformCount.lean:90:0: 'OAUniform119.output_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformCount.lean:91:0: 'OAUniform119.projection_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformCount.lean:92:0: 'OAUniform119.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformCount.lean:93:0: 'OAUniform119.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1734/1866] Built Check119.OATransferMargin (984ms)
+info: Check119/OATransferMargin.lean:69:0: 'OATransferMargin119.match_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMargin.lean:70:0: 'OATransferMargin119.projected_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMargin.lean:71:0: 'OATransferMargin119.exact_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1967/1981] Built Check119.StocFillMain (1.9s)
+info: Check119/StocFillMain.lean:72:0: 'StocFill119.inject_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillMain.lean:73:0: 'StocFill119.integer_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillMain.lean:74:0: 'StocFill119.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillMain.lean:119:0: 'StocFill119.low_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillMain.lean:120:0: 'StocFill119.lemma_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1970/1982] Built Check119.OADistance (1.2s)
+info: Check119/OADistance.lean:99:0: 'OADistance119.binomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistance.lean:100:0: 'OADistance119.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistance.lean:101:0: 'OADistance119.total_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistance.lean:102:0: 'OADistance119.slot_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistance.lean:103:0: 'OADistance119.periods' depends on axioms: [propext, Quot.sound]
+ℹ [1972/1982] Built Check119.StocFillRows (1.3s)
+info: Check119/StocFillRows.lean:40:0: 'StocFill119.array_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFillRows.lean:41:0: def StocFill119.Bounded : {I : Type} → (I → ℚ) → Prop :=
+fun {I} p => ∀ (i : I), 1 / 4 ≤ p i ∧ p i ≤ 3 / 4
+info: Check119/StocFillRows.lean:42:0: def StocFill119.rows : ℕ → ℕ → ℕ → ℕ :=
+fun u t n => n ^ t * ⌈4 * 3 ^ t * ↑(∑ j ∈ range (t + 1), u.choose j) ^ 4 / ↑n ^ t⌉₊
+info: Check119/StocFillRows.lean:43:0: def StocFill119.margin : {I : Type} → [DecidableEq I] → [Fintype I] → (Finset I → ℤ) → Finset I → Finset I → ℤ :=
+fun {I} [DecidableEq I] [Fintype I] w A Z => ∑ B, if A ⊆ B ∧ Disjoint Z B then w B else 0
+info: Check119/StocFillRows.lean:44:0: StocFill119.lists {I : Type} [DecidableEq I] [Fintype I] {t n P : ℕ} (hn : 0 < n) (multiple : n ^ t ∣ P) (p : I → ℚ)
+  (hp : StocFill119.Bounded p) (den : ∀ (i : I), ∃ a, p i = ↑a / ↑n) (big : 3 ^ t * #(StocFill119.low I t) ^ 4 ≤ P) :
+  ∃ w,
+    (∀ (B : Finset I), 0 ≤ w B) ∧
+      ∑ B, w B = ↑P ∧
+        ∀ (A Z : Finset I),
+          Disjoint Z A → #A + #Z ≤ t → ↑(StocFill119.margin w A Z) = (↑P * ∏ i ∈ A, p i) * ∏ j ∈ Z, (1 - p j)
+info: Check119/StocFillRows.lean:45:0: StocFill119.lemma_two {I : Type} [DecidableEq I] [Fintype I] {t n : ℕ} (hn : 0 < n) (p : I → ℚ)
+  (hp : StocFill119.Bounded p) (den : ∀ (i : I), ∃ a, p i = ↑a / ↑n) :
+  have P := StocFill119.rows (Fintype.card I) t n;
+  ∃ w,
+    (∀ (B : Finset I), 0 ≤ w B) ∧
+      ∑ B, w B = ↑P ∧
+        ∀ (A Z : Finset I),
+          Disjoint Z A → #A + #Z ≤ t → ↑(StocFill119.margin w A Z) = (↑P * ∏ i ∈ A, p i) * ∏ j ∈ Z, (1 - p j)
+info: Check119/StocFillRows.lean:46:0: StocFill119.array_rows {I : Type} [DecidableEq I] [Fintype I] {t n : ℕ} (hn : 0 < n) (p : I → ℚ)
+  (hp : StocFill119.Bounded p) (den : ∀ (i : I), ∃ a, p i = ↑a / ↑n) :
+  have P := StocFill119.rows (Fintype.card I) t n;
+  ∃ X,
+    ∀ (A Z : Finset I),
+      Disjoint Z A → #A + #Z ≤ t → ↑(#{r | A ⊆ X r ∧ Disjoint Z (X r)}) = (↑P * ∏ i ∈ A, p i) * ∏ j ∈ Z, (1 - p j)
+ℹ [1973/2035] Built Check119.OADistanceBinomial (1.6s)
+info: Check119/OADistanceBinomial.lean:125:0: 'OADistance119.choose_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceBinomial.lean:126:0: 'OADistance119.outer_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceBinomial.lean:127:0: 'OADistance119.seed_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2088/2117] Built Check119.OAUniformRank (2.6s)
+info: Check119/OAUniformRank.lean:67:0: 'OAUniform119.encode_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformRank.lean:68:0: 'OAUniform119.encode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformRank.lean:69:0: 'OAUniform119.uniform_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformRank.lean:70:0: 'OAUniform119.agree_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformRank.lean:114:0: 'OAUniform119.encode_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformRank.lean:115:0: 'OAUniform119.outer_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2089/2117] Built Check119.OADistanceCount (1.3s)
+info: Check119/OADistanceCount.lean:78:0: 'OADistance119.witnesses_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceCount.lean:79:0: 'OADistance119.witnesses_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2091/2126] Built Check119.OAUniformIndex (951ms)
+info: Check119/OAUniformIndex.lean:50:0: 'OAUniform119.ordinal_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformIndex.lean:51:0: 'OAUniform119.ordinal_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformIndex.lean:52:0: 'OAUniform119.exists_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2092/2126] Built Check119.OASlots (1.2s)
+info: Check119/OASlots.lean:120:0: 'OASlots119.Remaining.pair_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlots.lean:121:0: 'OASlots119.Remaining.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlots.lean:122:0: 'OASlots119.exists_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2093/2126] Built Check119.OARandom (1.6s)
+info: Check119/OARandom.lean:64:0: 'OARandom119.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandom.lean:65:0: 'OARandom119.null_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandom.lean:66:0: 'OARandom119.null_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandom.lean:67:0: 'OARandom119.null_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandom.lean:105:0: 'OARandom119.bad_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandom.lean:106:0: 'OARandom119.avoid_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2094/2126] Built Check119.OAUniformSeed (1.9s)
+info: Check119/OAUniformSeed.lean:95:0: 'OAUniform119.block_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformSeed.lean:96:0: 'OAUniform119.block_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformSeed.lean:97:0: 'OAUniform119.block_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformSeed.lean:98:0: 'OAUniform119.conditional_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2096/2176] Built Check119.OADistanceSelect (1.2s)
+info: Check119/OADistanceSelect.lean:102:0: 'OADistance119.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceSelect.lean:103:0: 'OADistance119.Greedy.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2099/2176] Built Check119.OATransferMarginTags (2.3s)
+info: Check119/OATransferMarginTags.lean:94:0: 'OATransferMargin119.tag_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMarginTags.lean:95:0: 'OATransferMargin119.tags_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMarginTags.lean:96:0: 'OATransferMargin119.labels_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMarginTags.lean:97:0: 'OATransferMargin119.tags_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMarginTags.lean:98:0: 'OATransferMargin119.tags_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2100/2176] Built Check119.OAUniformMain (1.4s)
+info: Check119/OAUniformMain.lean:52:0: 'OAUniform119.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAUniformMain.lean:53:0: 'OAUniform119.rank_strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2101/2176] Built Check119.OARandomBound (1.9s)
+info: Check119/OARandomBound.lean:50:0: 'OARandom119.bad_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandomBound.lean:51:0: 'OARandom119.bad_columns_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandomBound.lean:52:0: 'OARandom119.bad_rows_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandomBound.lean:82:0: 'OARandom119.all_subsets_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandomBound.lean:83:0: 'OARandom119.avoid_subsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2102/2176] Built Check119.OADistanceRows (1.2s)
+info: Check119/OADistanceRows.lean:140:0: 'OADistance119.one_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceRows.lean:141:0: 'OADistance119.diff_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceRows.lean:142:0: 'OADistance119.expected_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceRows.lean:143:0: 'OADistance119.far_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2104/2176] Built Check119.OARankStep (4.4s)
+info: Check119/OARankStep.lean:91:0: 'OARankStep119.step_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:92:0: 'OARankStep119.matrix_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:93:0: 'OARankStep119.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:94:0: 'OARankStep119.restrict_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:170:0: 'OARankStep119.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:171:0: 'OARankStep119.transition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:172:0: 'OARankStep119.exact_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:200:0: 'OARankStep119.finish_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:201:0: 'OARankStep119.finish_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:258:0: 'OARankStep119.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:259:0: 'OARankStep119.greedy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:326:0: 'OARankStep119.residual_failures' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:327:0: 'OARankStep119.failures_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:328:0: 'OARankStep119.residual_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:329:0: 'OARankStep119.greedy_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankStep.lean:330:0: 'OARankStep119.greedy_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2105/2176] Built Check119.OASlotsConditional (1.3s)
+info: Check119/OASlotsConditional.lean:140:0: 'OASlots119.history_remaining' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsConditional.lean:141:0: 'OASlots119.Remaining.count_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsConditional.lean:142:0: 'OASlots119.Remaining.count_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsConditional.lean:143:0: 'OASlots119.Remaining.pair_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsConditional.lean:144:0: 'OASlots119.Remaining.known_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsConditional.lean:145:0: 'OASlots119.Remaining.known_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsConditional.lean:146:0: 'OASlots119.known_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2108/2176] Built Check119.OAFastSlotCore (915ms)
+ℹ [2109/2176] Built Check119.StocCycle (1.1s)
+info: Check119/StocCycle.lean:47:0: 'StocCycle119.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocCycle.lean:48:0: 'StocCycle119.range_share' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocCycle.lean:49:0: 'StocCycle119.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocCycle.lean:50:0: StocCycle119.cycle (n q : ℕ) (hn : 3 ≤ n) (hq : 4 * n ≤ q) :
+  ∃ e a extra,
+    (∀ (i : Fin n) (j : Fin 4), n ≤ 4 * a i j ∧ 4 * a i j ≤ 3 * n) ∧
+      ∀ (i : Fin n), n * extra i + 4 * n + ∑ j, a (e i) j = q + ∑ j, a i j
+ℹ [2110/2176] Built Check119.OATransferMarginPeriod (2.1s)
+info: Check119/OATransferMarginPeriod.lean:123:0: 'OATransferMargin119.period_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMarginPeriod.lean:124:0: 'OATransferMargin119.period_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMarginPeriod.lean:125:0: 'OATransferMargin119.agreement_scale' depends on axioms: [propext, Quot.sound]
+info: Check119/OATransferMarginPeriod.lean:126:0: 'OATransferMargin119.period_half' depends on axioms: [propext, Quot.sound]
+info: Check119/OATransferMarginPeriod.lean:127:0: 'OATransferMargin119.extended_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMarginPeriod.lean:128:0: 'OATransferMargin119.extended_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferMarginPeriod.lean:129:0: 'OATransferMargin119.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2111/2176] Built Check119.OAFallbackComponent (1.8s)
+info: Check119/OAFallbackComponent.lean:109:0: 'OAFallback119.large_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackComponent.lean:110:0: 'OAFallback119.Covers.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackComponent.lean:111:0: 'OAFallback119.Covers.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackComponent.lean:112:0: 'OAFallback119.matrix_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2112/2176] Built Check119.OADistancePeriod (1.0s)
+info: Check119/OADistancePeriod.lean:92:0: 'OADistance119.Far.puncture' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistancePeriod.lean:93:0: 'OADistance119.Far.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistancePeriod.lean:94:0: 'OADistance119.cycle_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2113/2176] Built Check119.OARandomExist (1.7s)
+info: Check119/OARandomExist.lean:64:0: 'OARandom119.outer_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARandomExist.lean:65:0: 'OARandom119.joint_inj' depends on axioms: [propext, Quot.sound]
+info: Check119/OARandomExist.lean:66:0: 'OARandom119.seed_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2114/2176] Built Check119.OADistanceMain (1.2s)
+info: Check119/OADistanceMain.lean:62:0: 'OADistance119.greedy_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceMain.lean:63:0: 'OADistance119.exists_balanced_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2115/2176] Built Check119.OARankElim (1.8s)
+info: Check119/OARankElim.lean:142:0: 'OARankElim119.Rep.nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankElim.lean:143:0: 'OARankElim119.clear_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankElim.lean:144:0: 'OARankElim119.Rep.insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankElim.lean:145:0: 'OARankElim119.Rep.rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2116/2176] Built Check119.OARankDP (1.4s)
+info: Check119/OARankDP.lean:109:0: 'OARankDP119.power_exact' depends on axioms: [propext]
+info: Check119/OARankDP.lean:110:0: 'OARankDP119.tab_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDP.lean:111:0: 'OARankDP119.sweep_exact' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDP.lean:112:0: 'OARankDP119.rows_exact' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDP.lean:113:0: 'OARankDP119.dp_exact' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDP.lean:114:0: 'OARankDP119.eval_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDP.lean:167:0: 'OARankDP119.sweep_work' depends on axioms: [propext]
+info: Check119/OARankDP.lean:168:0: 'OARankDP119.rows_work' depends on axioms: [propext]
+info: Check119/OARankDP.lean:169:0: 'OARankDP119.dp_work' depends on axioms: [propext, Quot.sound]
+ℹ [2117/2176] Built Check119.OASlotsUniform (1.1s)
+info: Check119/OASlotsUniform.lean:81:0: 'OASlots119.shuffles_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsUniform.lean:82:0: 'OASlots119.shuffles_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsUniform.lean:83:0: 'OASlots119.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsUniform.lean:84:0: 'OASlots119.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASlotsUniform.lean:85:0: 'OASlots119.expose_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2118/2176] Built Check119.OALevel (1.1s)
+ℹ [2119/2176] Built Check119.OARankBudget (2.6s)
+info: Check119/OARankBudget.lean:129:0: 'OARankStep119.future_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankBudget.lean:130:0: 'OARankStep119.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankBudget.lean:131:0: 'OARankStep119.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankBudget.lean:132:0: 'OARankStep119.outer_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankBudget.lean:133:0: 'OARankStep119.seed_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2120/2176] Built Check119.OATransferMarginParam (1.5s)
+info: Check119/OATransferMarginParam.lean:60:0: 'OATransferMargin119.label_capacity' depends on axioms: [propext, Quot.sound]
+info: Check119/OATransferMarginParam.lean:61:0: 'OATransferMargin119.period_sizes' depends on axioms: [propext, Quot.sound]
+info: Check119/OATransferMarginParam.lean:62:0: 'OATransferMargin119.transfer_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2121/2176] Built Check119.OAFallback (2.1s)
+info: Check119/OAFallback.lean:96:0: 'OAFallback119.component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallback.lean:97:0: 'OAFallback119.weight_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallback.lean:98:0: 'OAFallback119.combine_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallback.lean:99:0: 'OAFallback119.combine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallback.lean:100:0: 'OAFallback119.fallback_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallback.lean:101:0: 'OAFallback119.fallback' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2122/2176] Built Check119.OADistanceRun (1.1s)
+info: Check119/OADistanceRun.lean:59:0: 'OADistance119.run_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceRun.lean:60:0: 'OADistance119.survivors_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2123/2176] Built Check119.OADistanceCoeff (1.3s)
+info: Check119/OADistanceCoeff.lean:88:0: 'OADistance119.conditional_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceCoeff.lean:89:0: 'OADistance119.computed_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2124/2176] Built Check119.OADistanceArray (1.1s)
+info: Check119/OADistanceArray.lean:44:0: 'OADistance119.main_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2125/2176] Built Check119.OARankDPBits (1.4s)
+info: Check119/OARankDPBits.lean:84:0: 'OARankDP119.cell_le' depends on axioms: [propext]
+info: Check119/OARankDPBits.lean:85:0: 'OARankDP119.sweep_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPBits.lean:86:0: 'OARankDP119.rows_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPBits.lean:87:0: 'OARankDP119.dp_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPBits.lean:88:0: 'OARankDP119.bits_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDPBits.lean:163:0: 'OARankDP119.operands_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPBits.lean:164:0: 'OARankDP119.trace_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPBits.lean:165:0: 'OARankDP119.traces_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPBits.lean:166:0: 'OARankDP119.dp_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2126/2176] Built Check119.OARankElimCost (2.4s)
+info: Check119/OARankElimCost.lean:86:0: 'OARankElim119.run_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankElimCost.lean:87:0: 'OARankElim119.Rep.count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankElimCost.lean:88:0: 'OARankElim119.Rep.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankElimCost.lean:89:0: 'OARankElim119.Rep.feed_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankElimCost.lean:90:0: 'OARankElim119.matrix_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2127/2176] Built Check119.OAFastSlot (1.3s)
+info: Check119/OAFastSlot.lean:86:0: 'OAFastSlot119.State.Valid.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastSlot.lean:87:0: 'OAFastSlot119.State.Valid.allow_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastSlot.lean:88:0: 'OAFastSlot119.State.Valid.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastSlot.lean:89:0: 'OAFastSlot119.State.Valid.finished' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastSlot.lean:90:0: 'OAFastSlot119.State.Valid.prob_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2128/2176] Built Check119.OARankFamily (1.8s)
+info: Check119/OARankFamily.lean:74:0: 'OARankStep119.subset_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankFamily.lean:75:0: 'OARankStep119.subset_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankFamily.lean:76:0: 'OARankStep119.width_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankFamily.lean:77:0: 'OARankStep119.choose_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankFamily.lean:78:0: 'OARankStep119.choose_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2129/2176] Built Check119.OATransferRank (2.0s)
+info: Check119/OATransferRank.lean:108:0: 'OATransferMargin119.monotone_half' depends on axioms: [propext, Quot.sound]
+info: Check119/OATransferRank.lean:109:0: 'OATransferMargin119.test_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferRank.lean:110:0: 'OATransferMargin119.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferRank.lean:111:0: 'OATransferMargin119.tags_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OATransferRank.lean:112:0: 'OATransferMargin119.tag_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2130/2176] Built Check119.OADistanceHistory (1.3s)
+info: Check119/OADistanceHistory.lean:77:0: 'OADistance119.computed_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceHistory.lean:78:0: 'OADistance119.computed_exposed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceHistory.lean:79:0: 'OADistance119.chance_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2131/2176] Built Check119.OAFallbackGreedy (2.2s)
+info: Check119/OAFallbackGreedy.lean:184:0: 'OAFallback119.forbidden_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackGreedy.lean:185:0: 'OAFallback119.firstFree_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackGreedy.lean:186:0: 'OAFallback119.Good.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackGreedy.lean:187:0: 'OAFallback119.greedy_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackGreedy.lean:188:0: 'OAFallback119.large_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackGreedy.lean:189:0: 'OAFallback119.fallback_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFallbackGreedy.lean:190:0: 'OAFallback119.enumeration_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2132/2176] Built Check119.OADistanceRank (1.6s)
+info: Check119/OADistanceRank.lean:58:0: 'OADistance119.main_of_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2133/2178] Built Check119.OARankDPSelect (1.6s)
+info: Check119/OARankDPSelect.lean:94:0: 'OARankDP119.firstMin_exact' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPSelect.lean:95:0: 'OARankDP119.score_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDPSelect.lean:96:0: 'OARankDP119.score_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPSelect.lean:121:0: 'OARankDP119.score_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2134/2179] Built Check119.OAFastSlotLabel (1.2s)
+info: Check119/OAFastSlotLabel.lean:64:0: 'OAFastSlot119.labels_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastSlotLabel.lean:65:0: 'OAFastSlot119.labels_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2135/2179] Built Check119.OAFastSlotBound (1.2s)
+info: Check119/OAFastSlotBound.lean:78:0: 'OAFastSlot119.State.common_factorial' depends on axioms: [propext, Quot.sound]
+info: Check119/OAFastSlotBound.lean:79:0: 'OAFastSlot119.State.prob_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastSlotBound.lean:80:0: 'OAFastSlot119.State.Valid.prob_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastSlotBound.lean:81:0: 'OAFastSlot119.State.Valid.prob_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2136/2179] Built Check119.OADistanceMinimum (1.2s)
+info: Check119/OADistanceMinimum.lean:40:0: 'OADistance119.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2137/2179] Built Check119.StocSize (2.3s)
+info: Check119/StocSize.lean:423:0: 'StocSize119.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:424:0: 'StocSize119.choose_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:425:0: 'StocSize119.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:426:0: 'StocSize119.prime_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:427:0: 'StocSize119.fallback_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:428:0: 'StocSize119.up_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:429:0: 'StocSize119.width_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:430:0: 'StocSize119.width_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:431:0: 'StocSize119.block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:432:0: 'StocSize119.tags_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:433:0: 'StocSize119.height_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:434:0: 'StocSize119.initial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:435:0: 'StocSize119.picked' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:436:0: 'StocSize119.initial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:437:0: 'StocSize119.picked_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:438:0: 'StocSize119.pick_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:439:0: 'StocSize119.bounded_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:440:0: 'StocSize119.output_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:441:0: 'StocSize119.absorb_cost' depends on axioms: [propext]
+info: Check119/StocSize.lean:442:0: 'StocSize119.bounded_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocSize.lean:443:0: 'StocSize119.tag_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2138/2179] Built Check119.OADistanceDen (1.2s)
+info: Check119/OADistanceDen.lean:109:0: 'OADistance119.probability_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceDen.lean:110:0: 'OADistance119.conditional_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OADistanceDen.lean:111:0: 'OADistance119.cost_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2139/2179] Built Check119.OADistanceExist (1.5s)
+info: Check119/OADistanceExist.lean:42:0: 'OADistance119.main_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2140/2179] Built Check119.OARankArray (2.2s)
+info: Check119/OARankArray.lean:102:0: 'OARankStep119.unmark' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankArray.lean:103:0: 'OARankStep119.outer_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankArray.lean:104:0: 'OARankStep119.seed_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankArray.lean:105:0: 'OARankStep119.main_greedy_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2141/2182] Built Check119.OASize (1.5s)
+ℹ [2144/2182] Built Check119.OARankDPChoose (2.0s)
+info: Check119/OARankDPChoose.lean:105:0: 'OARankDP119.advance_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDPChoose.lean:106:0: 'OARankDP119.grade_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDPChoose.lean:107:0: 'OARankDP119.choose_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDPChoose.lean:108:0: 'OARankDP119.choose_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2145/2182] Built Check119.OAFastMap (1.1s)
+info: Check119/OAFastMap.lean:74:0: 'OAFastMap119.schedule_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastMap.lean:75:0: 'OAFastMap119.mem_schedule' depends on axioms: [propext, Quot.sound]
+info: Check119/OAFastMap.lean:76:0: 'OAFastMap119.calc_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastMap.lean:77:0: 'OAFastMap119.chooseLabel_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2146/2183] Built Check119.OAAny (1.2s)
+ℹ [2149/2183] Built Check119.OARankDPCost (1.2s)
+info: Check119/OARankDPCost.lean:67:0: 'OARankDP119.work_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPCost.lean:68:0: 'OARankDP119.arithmetic_bound' depends on axioms: [propext, Quot.sound]
+info: Check119/OARankDPCost.lean:69:0: 'OARankDP119.score_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2150/2183] Built Check119.OARankDPMatrix (1.6s)
+info: Check119/OARankDPMatrix.lean:44:0: 'OARankDP119.matrix_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDPMatrix.lean:45:0: 'OARankDP119.matrix_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2151/2184] Built Check119.OAIntCoeff (4.6s)
+info: Check119/OAIntCoeff.lean:153:0: 'OAIntCoeff119.scale_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntCoeff.lean:154:0: 'OAIntCoeff119.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntCoeff.lean:155:0: 'OAIntCoeff119.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntCoeff.lean:156:0: 'OAIntCoeff119.ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntCoeff.lean:157:0: 'OAIntCoeff119.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2152/2184] Built Check119.OAFastMapCore (1.1s)
+info: Check119/OAFastMapCore.lean:69:0: 'OAFastMap119.fresh_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2153/2184] Built Check119.OAConstruction (1.3s)
+ℹ [2156/2184] Built Check119.StocBlock (2.5s)
+info: Check119/StocBlock.lean:77:0: 'StocBlock119.pick_inj' depends on axioms: [propext, Quot.sound]
+info: Check119/StocBlock.lean:78:0: 'StocBlock119.block_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlock.lean:79:0: 'StocBlock119.block_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlock.lean:80:0: 'StocBlock119.small_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlock.lean:130:0: 'StocBlock119.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlock.lean:131:0: 'StocBlock119.poly_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlock.lean:132:0: 'StocBlock119.large_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2157/2184] Built Check119.OAEnumerate (1.8s)
+info: Check119/OAEnumerate.lean:90:0: 'OAEnumerate119.family_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAEnumerate.lean:91:0: 'OAEnumerate119.tests_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAEnumerate.lean:92:0: 'OAEnumerate119.tests_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAEnumerate.lean:93:0: 'OAEnumerate119.outer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAEnumerate.lean:94:0: 'OAEnumerate119.seed_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAEnumerate.lean:95:0: 'OAEnumerate119.vectors_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAEnumerate.lean:96:0: 'OAEnumerate119.vectors_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2158/2184] Built Check119.OARankDPField (1.9s)
+info: Check119/OARankDPField.lean:81:0: 'OARankDP119.charge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDPField.lean:82:0: 'OARankDP119.fieldWork_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OARankDPField.lean:83:0: 'OARankDP119.matrix_field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2160/2184] Built Check119.OAIntScore (1.3s)
+info: Check119/OAIntScore.lean:89:0: 'OAIntCoeff119.pad_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntScore.lean:90:0: 'OAIntCoeff119.single_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntScore.lean:91:0: 'OAIntCoeff119.single_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntScore.lean:92:0: 'OAIntCoeff119.total_val' depends on axioms: [propext, Quot.sound]
+info: Check119/OAIntScore.lean:93:0: 'OAIntCoeff119.total_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntScore.lean:94:0: 'OAIntCoeff119.peak_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2161/2185] Built Check119.OAFastMapModel (1.3s)
+info: Check119/OAFastMapModel.lean:90:0: 'OAFastMap119.good_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastMapModel.lean:91:0: 'OAFastMap119.ok_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastMapModel.lean:92:0: 'OAFastMap119.value_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2163/2185] Built Check119.OACost (1.3s)
+ℹ [2164/2185] Built Check119.OASelected (1.9s)
+info: Check119/OASelected.lean:109:0: 'OAEnumerate119.checked_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OASelected.lean:110:0: 'OAEnumerate119.checked_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2165/2188] Built Check119.StocBlockProduct (2.9s)
+info: Check119/StocBlockProduct.lean:90:0: 'StocBlock119.additive_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:91:0: 'StocBlock119.digit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:92:0: 'StocBlock119.alphabet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:93:0: 'StocBlock119.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:94:0: 'StocBlock119.prime_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:95:0: 'StocBlock119.product_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:96:0: 'StocBlock119.fallback_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:97:0: 'StocBlock119.arbitrary_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:128:0: 'StocBlock119.attainable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockProduct.lean:129:0: 'StocBlock119.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2166/2188] Built Check119.OAIntMap (1.3s)
+info: Check119/OAIntMap.lean:62:0: 'OAIntCoeff119.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntMap.lean:63:0: 'OAIntCoeff119.points_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntMap.lean:64:0: 'OAIntCoeff119.points_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2169/2189] Built Check119.OAFastMapGreedy (1.8s)
+info: Check119/OAFastMapGreedy.lean:65:0: 'OAFastMap119.pick_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastMapGreedy.lean:66:0: 'OAFastMap119.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastMapGreedy.lean:67:0: 'OAFastMap119.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2171/2306] Built Check119.OAIntPick (1.4s)
+info: Check119/OAIntPick.lean:118:0: 'OAIntCoeff119.best_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntPick.lean:119:0: 'OAIntCoeff119.best_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntPick.lean:120:0: 'OAIntCoeff119.update_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntPick.lean:121:0: 'OAIntCoeff119.loop_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2272/2306] Built Check119.OAFastMapFar (1.4s)
+info: Check119/OAFastMapFar.lean:49:0: 'OAFastMap119.assign_greedy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastMapFar.lean:50:0: 'OAFastMap119.make_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFastMapFar.lean:51:0: 'OAFastMap119.make_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2274/2306] Built Check119.StocExpose (1.4s)
+info: Check119/StocExpose.lean:170:0: 'StocExpose119.avg_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExpose.lean:171:0: 'StocExpose119.choose_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExpose.lean:172:0: 'StocExpose119.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExpose.lean:173:0: 'StocExpose119.construct_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExpose.lean:174:0: 'StocExpose119.avg_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExpose.lean:175:0: 'StocExpose119.start_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExpose.lean:176:0: 'StocExpose119.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExpose.lean:177:0: 'StocExpose119.avoid_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExpose.lean:178:0: 'StocExpose119.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2275/2306] Built Check119.OAFastMapArray (1.2s)
+info: Check119/OAFastMapArray.lean:36:0: 'OAFastMap119.make_array' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2276/2306] Built Check119.StocExposeBridge (1.1s)
+info: Check119/StocExposeBridge.lean:69:0: 'StocExpose119.unique_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeBridge.lean:70:0: 'StocExpose119.exact_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeBridge.lean:71:0: 'StocExpose119.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2277/2306] Built Check119.StocGrowth (3.4s)
+info: Check119/StocGrowth.lean:348:0: 'StocGrowth119.logs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:349:0: 'StocGrowth119.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:350:0: 'StocGrowth119.level' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:351:0: 'StocGrowth119.choose_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:352:0: 'StocGrowth119.monomial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:353:0: 'StocGrowth119.copies_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:354:0: 'StocGrowth119.initial_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:355:0: 'StocGrowth119.pick_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:356:0: 'StocGrowth119.block_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:357:0: 'StocGrowth119.tag_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:358:0: 'StocGrowth119.candidate_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:359:0: 'StocGrowth119.excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:360:0: 'StocGrowth119.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:361:0: 'StocGrowth119.high' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:362:0: 'StocGrowth119.lower_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:363:0: 'StocGrowth119.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:364:0: 'StocGrowth119.coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:365:0: 'StocGrowth119.log_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:366:0: 'StocGrowth119.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:367:0: 'StocGrowth119.small_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:368:0: 'StocGrowth119.log_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:369:0: 'StocGrowth119.height_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:370:0: 'StocGrowth119.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:371:0: 'StocGrowth119.base_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:372:0: 'StocGrowth119.high_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowth.lean:373:0: 'StocGrowth119.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2278/2306] Built Check119.OAIntRun (1.3s)
+info: Check119/OAIntRun.lean:83:0: 'OAIntCoeff119.work_bound' depends on axioms: [propext]
+info: Check119/OAIntRun.lean:84:0: 'OAIntCoeff119.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAIntRun.lean:85:0: 'OAIntCoeff119.verified_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2279/2306] Built Check119.StocExposeTail (1.1s)
+info: Check119/StocExposeTail.lean:57:0: 'StocExpose119.tail_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeTail.lean:58:0: 'StocExpose119.tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeTail.lean:59:0: 'StocExpose119.price_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeTail.lean:60:0: 'StocExpose119.price_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2280/2307] Built Check119.StocTilt (2.8s)
+info: Check119/StocTilt.lean:92:0: 'StocTilt119.rem_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTilt.lean:93:0: 'StocTilt119.tilt_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTilt.lean:94:0: 'StocTilt119.tilt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTilt.lean:95:0: 'StocTilt119.one_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTilt.lean:96:0: 'StocTilt119.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTilt.lean:97:0: 'StocTilt119.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2281/2308] Built Check119.StocExposePair (1.1s)
+info: Check119/StocExposePair.lean:52:0: 'StocExpose119.direct_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposePair.lean:53:0: 'StocExpose119.score_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2282/2308] Built Check119.OAExecutable (2.0s)
+info: Check119/OAExecutable.lean:100:0: 'OAExecutable119.build_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAExecutable.lean:101:0: 'OAExecutable119.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2284/2310] Built Check119.StocExposeHarmonic (1.2s)
+info: Check119/StocExposeHarmonic.lean:86:0: 'StocExpose119.one_win' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeHarmonic.lean:87:0: 'StocExpose119.status_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeHarmonic.lean:88:0: 'StocExpose119.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeHarmonic.lean:89:0: 'StocExpose119.harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2286/2310] Built Check119.StocMoment (2.0s)
+info: Check119/StocMoment.lean:95:0: 'StocTilt119.hit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocMoment.lean:96:0: 'StocTilt119.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocMoment.lean:97:0: 'StocTilt119.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2287/2310] Built Check119.StocExposeFast (1.2s)
+info: Check119/StocExposeFast.lean:35:0: 'StocExpose119.all_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeFast.lean:36:0: 'StocExpose119.all_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeFast.lean:37:0: 'StocExpose119.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeFast.lean:38:0: 'StocExpose119.fast_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2289/2310] Built Check119.OAFullWork (2.0s)
+info: Check119/OAFullWork.lean:115:0: 'OAExecutable119.matrixOps_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFullWork.lean:116:0: 'OAExecutable119.factor_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFullWork.lean:117:0: 'OAExecutable119.factor_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAFullWork.lean:118:0: 'OAExecutable119.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2290/2312] Built Check119.StocExposeBits (1.1s)
+info: Check119/StocExposeBits.lean:79:0: 'StocExpose119.operand_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeBits.lean:80:0: 'StocExpose119.partial_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeBits.lean:81:0: 'StocExpose119.score_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeBits.lean:82:0: 'StocExpose119.objective_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2292/2312] Built Check119.StocTails (1.9s)
+info: Check119/StocTails.lean:82:0: 'StocTilt119.two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTails.lean:83:0: 'StocTilt119.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTails.lean:84:0: 'StocTilt119.failure_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2293/2312] Built Check119.StocExposeWork (1.1s)
+info: Check119/StocExposeWork.lean:59:0: 'StocExpose119.sum_value' depends on axioms: [propext, Quot.sound]
+info: Check119/StocExposeWork.lean:60:0: 'StocExpose119.sum_work' depends on axioms: [propext, Quot.sound]
+info: Check119/StocExposeWork.lean:61:0: 'StocExpose119.rated_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2295/2312] Built Check119.OAStored (2.2s)
+info: Check119/OAStored.lean:155:0: 'OAStored119.fill_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAStored.lean:156:0: 'OAStored119.component_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAStored.lean:157:0: 'OAStored119.backup_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAStored.lean:158:0: 'OAStored119.store_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAStored.lean:159:0: 'OAStored119.assemble_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAStored.lean:160:0: 'OAStored119.big_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAStored.lean:161:0: 'OAStored119.little_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/OAStored.lean:162:0: 'OAStored119.gather_eq' depends on axioms: [propext, Quot.sound]
+info: Check119/OAStored.lean:163:0: 'OAStored119.held_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2296/2315] Built Check119.StocExposeRun (1.1s)
+info: Check119/StocExposeRun.lean:110:0: 'StocExpose119.best_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeRun.lean:111:0: 'StocExpose119.execute_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeRun.lean:112:0: 'StocExpose119.run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocExposeRun.lean:113:0: 'StocExpose119.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2298/2315] Built Check119.StocFar (2.9s)
+info: Check119/StocFar.lean:113:0: 'StocTilt119.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFar.lean:114:0: 'StocTilt119.rejected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFar.lean:115:0: 'StocTilt119.delta_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFar.lean:116:0: 'StocTilt119.near_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFar.lean:117:0: 'StocTilt119.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFar.lean:118:0: 'StocTilt119.fail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFar.lean:119:0: 'StocTilt119.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocFar.lean:120:0: 'StocTilt119.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2299/2315] Built Check119.StocTag (2.7s)
+info: Check119/StocTag.lean:98:0: 'StocTag119.left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTag.lean:99:0: 'StocTag119.right' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTag.lean:100:0: 'StocTag119.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTag.lean:101:0: 'StocTag119.tags_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTag.lean:177:0: 'StocTag119.label_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTag.lean:178:0: 'StocTag119.transfer_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTag.lean:179:0: 'StocTag119.tag_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocTag.lean:180:0: StocTag119.tags_matrix {B t l : ℕ} {Q : Type} [Field Q] [Fintype Q] {k a h : ℕ} [DecidableEq Q]
+  (e : Q ≃ Fin (Fintype.card Q)) (ht : 1 ≤ t) (hh : 4 ≤ h) (hB : B = 64 * h * (a + t)) (hl : l = 8 * (a + t))
+  (hq : h ^ 64 ≤ Fintype.card Q) (hk : k = dim (Fintype.card Q) B t) :
+  have M := StocTag119.selected e B t l k a;
+  (∀ (J : Finset (Fin B)), #J = t → ((topRows M).submatrix id Subtype.val).rank = t) ∧
+    ∀ (J : Finset (Fin B)), #J = l → (M.submatrix id Subtype.val).rank = k + a
+info: Check119/StocTag.lean:181:0: StocTag119.transfer_explicit {m t h a B l S k : ℕ} {Q D : Type} [Field Q] [Fintype Q] [DecidableEq Q] [AddCommGroup D]
+  [Fintype D] [DecidableEq D] (e : Q ≃ Fin (Fintype.card Q)) (X : Fin S → Fin m → D) (ht : 1 ≤ t) (hh : 4 ≤ h)
+  (hB : B = 64 * h * (a + t)) (hl : l = 8 * (a + t)) (high : h ^ 64 ≤ Fintype.card Q)
+  (hk : k = dim (Fintype.card Q) B t) (pos : 0 < B) (le : B ≤ m) (cap : S ≤ Fintype.card Q ^ a)
+  (hu : ∀ (J : Finset (Fin m)), #J = t → ∀ (a : { x // x ∈ J } → D), Fintype.card D ^ t * count (project J X) a = S) :
+  have M := StocTag119.selected e B t l k a;
+  have w := StocTag119.label e cap;
+  Injective w ∧
+    Injective (extended M w m pos) ∧
+      (∀ (p r : Fin S × (Fin k → Q)), p ≠ r → 4 * h * #{j | extended M w m pos p j = extended M w m pos r j} ≤ m) ∧
+        ∀ (f : Fin m → Q → D) (J : Finset (Fin m)),
+          #J = t →
+            ∀ (u : { x // x ∈ J } → D),
+              Fintype.card D ^ t * count (project J fun p j => X p.1 j + f j (extended M w m pos p j)) u =
+                S * Fintype.card Q ^ k
+info: Check119/StocTag.lean:182:0: StocTag119.tag_core {m t h a B l S k : ℕ} {Q D : Type} [Field Q] [Fintype Q] [DecidableEq Q] [AddCommGroup D]
+  [Fintype D] [DecidableEq D] (e : Q ≃ Fin (Fintype.card Q)) (X : Fin S → Fin m → D) (T b : ℕ) (ht : 1 ≤ t) (hh : 4 ≤ h)
+  (hb : 0 < b) (hq : Fintype.card Q = 2 ^ b) (hs : S ≤ 2 ^ T) (hm : 512 * h * t ≤ m) (hbT : 256 * h * T ≤ b * m)
+  (ha : a = (T + b - 1) / b) (hB : B = 64 * h * (a + t)) (hl : l = 8 * (a + t))
+  (hu : ∀ (J : Finset (Fin m)), #J = t → ∀ (a : { x // x ∈ J } → D), Fintype.card D ^ t * count (project J X) a = S)
+  (big : 64 * Nat.clog 2 h ≤ b) (hk : k = dim (Fintype.card Q) B t) :
+  have M := StocTag119.selected e B t l k a;
+  ∃ (pos : 0 < B),
+    ∃ w,
+      Injective w ∧
+        Injective (extended M w m pos) ∧
+          (∀ (p r : Fin S × (Fin k → Q)), p ≠ r → 4 * h * #{j | extended M w m pos p j = extended M w m pos r j} ≤ m) ∧
+            ∀ (f : Fin m → Q → D) (J : Finset (Fin m)),
+              #J = t →
+                ∀ (u : { x // x ∈ J } → D),
+                  Fintype.card D ^ t * count (project J fun p j => X p.1 j + f j (extended M w m pos p j)) u =
+                    S * Fintype.card Q ^ k
+ℹ [2300/2315] Built Check119.StocExposeSize (1.0s)
+info: Check119/StocExposeSize.lean:41:0: 'StocExpose119.cover' depends on axioms: [propext, Quot.sound]
+info: Check119/StocExposeSize.lean:42:0: 'StocExpose119.bound_mono' does not depend on any axioms
+info: Check119/StocExposeSize.lean:43:0: 'StocExpose119.budget_size' depends on axioms: [propext]
+info: Check119/StocExposeSize.lean:44:0: 'StocExpose119.output_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2302/2316] Built Check119.StocBlockSelect (3.2s)
+info: Check119/StocBlockSelect.lean:76:0: 'StocBlock119.marks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockSelect.lean:77:0: 'StocBlock119.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockSelect.lean:78:0: 'StocBlock119.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockSelect.lean:131:0: 'StocBlock119.component_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockSelect.lean:132:0: 'StocBlock119.parts_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockSelect.lean:133:0: 'StocBlock119.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockSelect.lean:150:0: 'StocBlock119.bounded_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBlockSelect.lean:151:0: StocBlock119.verified (m n t : ℕ) (hn : 2 ≤ n) (hm : t ≤ m) :
+  have r := StocBlock119.build m n t;
+  #r = ∏ p, #(StocBlock119.parts m n t p) ∧
+    n ^ t ≤ #r ∧
+      #r ≤ StocSize119.fallback m n t ∧
+        ∀ (T : Finset (Fin m)),
+          #T = t →
+            ∀ (a : { x // x ∈ T } → (p : Primes n) → StocBlock119.Digits n p),
+              n ^ t * OAUniform119.count (OAUniform119.project T fun x => ↑x) a = #r
+info: Check119/StocBlockSelect.lean:152:0: StocBlock119.bounded_program (K j : ℕ) :
+  ∃ C D,
+    1 ≤ C ∧
+      ∀ (m n t : ℕ),
+        1 ≤ t →
+          t ≤ m →
+            2 ≤ n →
+              m ≤ K * t →
+                have w := #(StocBlock119.build m n t);
+                have N := StocBlock119.actual m n t;
+                (∃ X, OAAny119.Spec t X) ∧
+                  n ^ t ≤ w ∧
+                    w ≤ StocSize119.fallback m n t ∧
+                      n ^ t ≤ N ∧
+                        N ^ j ≤ (C * n) ^ ((2 * j + 1) * t) ∧
+                          StocSize119.initial m n t ≤ N ^ D ∧ StocSize119.fallback m n t ≤ N ^ D
+ℹ [2304/2325] Built Check119.StocSelect (1.4s)
+info: Check119/StocSelect.lean:31:0: 'StocTilt119.choose_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2327/2357] Built Check119.StocInput (1.9s)
+info: Check119/StocInput.lean:150:0: 'StocInput119.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInput.lean:151:0: 'StocInput119.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInput.lean:152:0: 'StocInput119.up_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInput.lean:153:0: 'StocInput119.copies_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInput.lean:154:0: 'StocInput119.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInput.lean:155:0: 'StocInput119.fill_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2329/2357] Built Check119.StocGrowthWork (2.1s)
+info: Check119/StocGrowthWork.lean:113:0: 'StocGrowth119.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthWork.lean:114:0: 'StocGrowth119.ratio_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthWork.lean:115:0: 'StocGrowth119.input_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthWork.lean:116:0: 'StocGrowth119.pick_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthWork.lean:117:0: 'StocGrowth119.low_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthWork.lean:118:0: 'StocGrowth119.all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthWork.lean:119:0: 'StocGrowth119.fallback_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthWork.lean:120:0: 'StocGrowth119.lp_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2330/2357] Built Check119.StocInputLift (1.5s)
+info: Check119/StocInputLift.lean:82:0: 'StocInput119.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputLift.lean:83:0: 'StocInput119.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputLift.lean:84:0: 'StocInput119.hit_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputLift.lean:85:0: 'StocInput119.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputLift.lean:86:0: 'StocInput119.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2332/2357] Built Check119.StocJointLarge (3.7s)
+info: Check119/StocJointLarge.lean:196:0: 'StocTilt119.half_log_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:197:0: 'StocTilt119.large_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:198:0: 'StocTilt119.large_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:199:0: 'StocTilt119.large_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:200:0: 'StocTilt119.large_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:201:0: 'StocTilt119.large_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:202:0: 'StocTilt119.one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:203:0: 'StocTilt119.no_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:204:0: 'StocTilt119.large_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointLarge.lean:205:0: 'StocTilt119.initial_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2333/2357] Built Check119.StocBalanced (1.8s)
+info: Check119/StocBalanced.lean:87:0: 'StocBalanced119.plan_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBalanced.lean:88:0: 'StocBalanced119.slot_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocBalanced.lean:89:0: 'StocBalanced119.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2338/2357] Built Check119.StocInputShift (1.5s)
+info: Check119/StocInputShift.lean:128:0: 'StocInput119.fixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputShift.lean:129:0: 'StocInput119.good_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputShift.lean:130:0: 'StocInput119.numerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputShift.lean:131:0: 'StocInput119.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2339/2357] Built Check119.StocInputMain (2.1s)
+info: Check119/StocInputMain.lean:60:0: 'StocInput119.input_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputMain.lean:61:0: 'StocInput119.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputMain.lean:62:0: 'StocInput119.initial_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocInputMain.lean:63:0: StocInput119.initial_list (m n t : ℕ) (ht : 1 ≤ t) (hm : t ≤ m) (hn : 2 ≤ n)
+  (c : StocInput119.Channel (ZMod (2 ^ L m n t)) n) (bal : StocInput119.Balanced c)
+  (small : #{q | c.a q ≠ c.b q} ≤ 4 * n) : ∃ Y, StocInput119.Strength t Y
+ℹ [2340/2485] Built Check119.StocGrowthReal (3.4s)
+info: Check119/StocGrowthReal.lean:137:0: 'StocGrowth119.uniform_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthReal.lean:138:0: 'StocGrowth119.two_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthReal.lean:139:0: 'StocGrowth119.iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthReal.lean:140:0: 'StocGrowth119.log_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthReal.lean:141:0: 'StocGrowth119.log_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthReal.lean:142:0: 'StocGrowth119.exponent_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocGrowthReal.lean:143:0: 'StocGrowth119.asymptotic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2488/2521] Built Check119.StocShift (1.6s)
+info: Check119/StocShift.lean:146:0: 'StocShift119.step' depends on axioms: [propext, Quot.sound]
+info: Check119/StocShift.lean:147:0: 'StocShift119.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShift.lean:148:0: 'StocShift119.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShift.lean:149:0: 'StocShift119.scan_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShift.lean:150:0: 'StocShift119.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2490/2522] Built Check119.LJ124Draw (1.6s)
+ℹ [2494/2573] Built Check119.LinearPrefix (1.4s)
+info: Check119/LinearPrefix.lean:64:0: 'LinearPrefix119.decode' depends on axioms: [propext]
+info: Check119/LinearPrefix.lean:65:0: 'LinearPrefix119.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearPrefix.lean:66:0: 'LinearPrefix119.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2497/2573] Built Check119.Six124Round (1.2s)
+ℹ [2498/2573] Built Check119.StocShiftRun (1.9s)
+info: Check119/StocShiftRun.lean:88:0: 'StocShift119.least_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShiftRun.lean:89:0: 'StocShift119.run_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShiftRun.lean:90:0: 'StocShift119.select_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShiftRun.lean:91:0: 'StocShift119.score_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShiftRun.lean:138:0: 'StocShift119.program_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShiftRun.lean:139:0: StocShift119.program_ok {m n t : ℕ} {W Q : Type} [Fintype W] [Fintype Q] [DecidableEq Q] [AddCommGroup Q]
+  (x : W → Fin m → Q) (c : Channel Q n) (e : Q ≃ Fin (Fintype.card Q)) (ht : 1 ≤ t) (hm : t ≤ m) (hn : 2 ≤ n)
+  (hq : Fintype.card Q = 2 ^ L m n t) (hw : Fintype.card W = 2 ^ bits m n t)
+  (h : ∀ (T : Finset (Fin m)), #T = t → UniformOn T x) (small : #(StocShift119.activeSet c) ≤ 4 * n) :
+  have y := StocShift119.program x c e t;
+  y.steps ≤ m * Fintype.card Q ∧
+    (∀ (T : Finset (Fin m)), #T = t → UniformOn T fun w i => x w i + y.z i) ∧
+      ∀ (w : W), #(Active c fun i => x w i + y.z i) ≤ limit m n t
+info: Check119/StocShiftRun.lean:159:0: 'StocShift119.selected_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocShiftRun.lean:160:0: StocShift119.selected_list (m n t : ℕ) (ht : 1 ≤ t) (hm : t ≤ m) (hn : 2 ≤ n) (c : Channel (ZMod (2 ^ L m n t)) n)
+  (bal : StocInput119.Balanced c) (small : #(StocShift119.activeSet c) ≤ 4 * n) : ∃ Y, Strength t Y
+⚠ [2499/2573] Built Check119.Six124Constants (1.3s)
+warning: Check119/Six124Constants.lean:8:34: unused variable `ht`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Check119/Six124Constants.lean:9:19: unused variable `hc`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [2501/2573] Built Check119.StocLaw (1.3s)
+info: Check119/StocLaw.lean:86:0: 'StocLaw119.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocLaw.lean:87:0: 'StocLaw119.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocLaw.lean:88:0: 'StocLaw119.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocLaw.lean:89:0: 'StocLaw119.hash_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2504/2573] Built Check119.StocPeak (1.4s)
+info: Check119/StocPeak.lean:171:0: 'StocPeak119.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:172:0: 'StocPeak119.tail_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:173:0: 'StocPeak119.zero_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:174:0: 'StocPeak119.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:175:0: 'StocPeak119.move_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:176:0: 'StocPeak119.penultimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:177:0: 'StocPeak119.pick_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:178:0: 'StocPeak119.pick_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:179:0: 'StocPeak119.alt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeak.lean:180:0: 'StocPeak119.score_pick' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2505/2573] Built Check119.Sq124Window (1.1s)
+warning: Check119/Sq124Window.lean:13:27: unused variable `p`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2506/2573] Built Check119.Sq124Carry (1.1s)
+warning: Check119/Sq124Carry.lean:60:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [2507/2573] Built Check119.StocStart (2.4s)
+info: Check119/StocStart.lean:53:0: 'StocArrays119.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocStart.lean:54:0: 'StocArrays119.fallback_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocStart.lean:55:0: 'StocArrays119.base_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2509/2573] Built Check119.Single124Arc (1.3s)
+ℹ [2510/2573] Built Check119.StocPeakScan (1.3s)
+info: Check119/StocPeakScan.lean:133:0: 'StocPeak119.climb_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeakScan.lean:134:0: 'StocPeak119.descend_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeakScan.lean:135:0: 'StocPeak119.linear_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2512/2573] Built Check119.StocPeakSets (870ms)
+ℹ [2513/2573] Built Check119.StocDraw (2.4s)
+info: Check119/StocDraw.lean:114:0: 'StocLaw119.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocDraw.lean:115:0: 'StocLaw119.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocDraw.lean:116:0: 'StocLaw119.splitRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocDraw.lean:117:0: 'StocLaw119.score_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocDraw.lean:118:0: 'StocLaw119.score_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2514/2573] Built Check119.Sq124Hits (1.3s)
+ℹ [2515/2573] Built Check119.StocJoin (2.2s)
+info: Check119/StocJoin.lean:84:0: 'StocArrays119.number' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJoin.lean:85:0: 'StocArrays119.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2516/2573] Built Check119.StocPeakOrder (1.2s)
+info: Check119/StocPeakOrder.lean:107:0: 'StocPeak119.front_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeakOrder.lean:108:0: 'StocPeak119.sorted_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeakOrder.lean:109:0: 'StocPeak119.hit_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2517/2573] Built Check119.CloseDual (2.7s)
+info: Check119/CloseDual.lean:62:0: 'CloseDual119.faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/CloseDual.lean:63:0: 'CloseDual119.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/CloseDual.lean:64:0: 'CloseDual119.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/CloseDual.lean:65:0: 'CloseDual119.orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/CloseDual.lean:66:0: 'CloseDual119.onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2518/2573] Built Check119.StocArrays (2.8s)
+info: Check119/StocArrays.lean:72:0: 'StocArrays119.rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocArrays.lean:73:0: 'StocArrays119.theorem_one_math' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocArrays.lean:74:0: 'StocArrays119.work_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2519/2573] Built Check119.StocPeakSum (1.1s)
+info: Check119/StocPeakSum.lean:58:0: 'StocPeak119.score_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPeakSum.lean:59:0: 'StocPeak119.rearrange' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2520/2573] Built Check119.ClosePrefix (2.2s)
+info: Check119/ClosePrefix.lean:70:0: 'CloseDual119.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2521/2573] Built Check119.StocPuncture (2.1s)
+info: Check119/StocPuncture.lean:45:0: 'StocPuncture119.project_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPuncture.lean:46:0: 'StocPuncture119.singleton_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPuncture.lean:47:0: 'StocPuncture119.half_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2522/2573] Built Check119.StocColors (1.4s)
+info: Check119/StocColors.lean:102:0: 'StocLaw119.avg_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocColors.lean:103:0: 'StocLaw119.avg_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocColors.lean:104:0: 'StocLaw119.sorted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocColors.lean:105:0: 'StocLaw119.sampler' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocColors.lean:106:0: 'StocLaw119.colors' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2523/2573] Built Check119.CloseFamily (1.7s)
+info: Check119/CloseFamily.lean:48:0: 'CloseDual119.allBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/CloseFamily.lean:49:0: 'CloseDual119.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2524/2573] Built Check119.StocIndexSplit (1.6s)
+info: Check119/StocIndexSplit.lean:84:0: 'JointSplit119.residue_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocIndexSplit.lean:85:0: 'JointSplit119.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocIndexSplit.lean:86:0: 'JointSplit119.exact_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocIndexSplit.lean:87:0: 'JointSplit119.before' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocIndexSplit.lean:88:0: 'JointSplit119.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2525/2573] Built Check119.StocPolynomial (1.6s)
+info: Check119/StocPolynomial.lean:110:0: 'StocLaw119.replacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPolynomial.lean:111:0: 'StocLaw119.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPolynomial.lean:112:0: 'StocLaw119.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocPolynomial.lean:113:0: 'StocLaw119.polynomial_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2526/2573] Built Check119.LJ124Digits (1.4s)
+warning: Check119/LJ124Digits.lean:9:0: automatically included section variable(s) unused in theorem `LJ124.undigit`:
+  [NeZero n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2527/2573] Built Check119.Single124Field (1.4s)
+ℹ [2528/2573] Built Check119.StocJointUnion (1.7s)
+info: Check119/StocJointUnion.lean:69:0: 'JointUnion119.strength_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointUnion.lean:70:0: 'JointUnion119.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointUnion.lean:71:0: 'JointUnion119.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2529/2573] Built Check119.StocJointBlocks (2.1s)
+info: Check119/StocJointBlocks.lean:94:0: 'JointBlocks119.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointBlocks.lean:95:0: 'JointBlocks119.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointBlocks.lean:96:0: 'JointBlocks119.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointBlocks.lean:97:0: 'JointBlocks119.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointBlocks.lean:98:0: 'JointBlocks119.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2530/2573] Built Check119.StocHash (3.9s)
+info: Check119/StocHash.lean:113:0: 'StocLaw119.raw_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocHash.lean:114:0: 'StocLaw119.output_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocHash.lean:115:0: 'StocLaw119.individual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocHash.lean:116:0: 'StocLaw119.fixed_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2531/2573] Built Check119.StocJointFinish (2.4s)
+info: Check119/StocJointFinish.lean:94:0: 'JointUnion119.small_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointFinish.lean:95:0: 'JointUnion119.under_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointFinish.lean:96:0: 'JointUnion119.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointFinish.lean:97:0: 'JointUnion119.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2532/2573] Built Check119.Sq124Scan (1.5s)
+✔ [2533/2573] Built Check119.Single124Scan (1.3s)
+✔ [2534/2573] Built Check119.Sq124Bucket (1.3s)
+ℹ [2535/2573] Built Check119.StocJointBound (2.1s)
+info: Check119/StocJointBound.lean:54:0: 'JointUnion119.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointBound.lean:55:0: 'JointUnion119.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointBound.lean:56:0: 'JointUnion119.rank_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/StocJointBound.lean:57:0: 'JointUnion119.dimensions' does not depend on any axioms
+⚠ [2536/2573] Built Check119.Single124Projection (1.6s)
+warning: Check119/Single124Projection.lean:16:0: automatically included section variable(s) unused in theorem `Single124.number`:
+  [NeZero A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2537/2573] Built Check119.Single124Count (1.5s)
+✔ [2538/2573] Built Check119.Sq124Rows (1.6s)
+ℹ [2539/2573] Built Check119.LinearCoins (2.3s)
+info: Check119/LinearCoins.lean:66:0: 'LinearCoin119.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCoins.lean:67:0: 'LinearCoin119.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCoins.lean:68:0: 'LinearCoin119.shortcut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCoins.lean:69:0: 'LinearCoin119.perLabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCoins.lean:70:0: 'LinearCoin119.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCoins.lean:71:0: 'LinearCoin119.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCoins.lean:72:0: 'LinearCoin119.eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2540/2573] Built Check119.Rt124Field (1.3s)
+⚠ [2541/2573] Built Check119.Single124Poly (1.4s)
+warning: Check119/Single124Poly.lean:58:10: This simp argument is unused:
+  coeff_C_mul_X_pow
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵c̵o̵e̵f̵f̵_̵C̵_̵m̵u̵l̵_̵X̵_̵p̵o̵w̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Check119/Single124Poly.lean:84:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2542/2573] Built Check119.Single124Bucket (2.1s)
+✔ [2543/2573] Built Check119.Sq124Interp (1.5s)
+✔ [2544/2573] Built Check119.LJ124Coin (1.6s)
+ℹ [2545/2573] Built Check119.LinearRepair (2.2s)
+info: Check119/LinearRepair.lean:74:0: 'LinearRepair119.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearRepair.lean:75:0: 'LinearRepair119.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearRepair.lean:76:0: 'LinearRepair119.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearRepair.lean:77:0: 'LinearRepair119.equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearRepair.lean:78:0: 'LinearRepair119.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearRepair.lean:79:0: 'LinearRepair119.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearRepair.lean:80:0: 'LinearRepair119.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearRepair.lean:81:0: 'LinearRepair119.compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2546/2573] Built Check119.Rt124Rows (1.6s)
+ℹ [2547/2573] Built Check119.LinearCompare (3.4s)
+info: Check119/LinearCompare.lean:78:0: 'LinearCoin119.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCompare.lean:79:0: 'LinearCoin119.prefixCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCompare.lean:80:0: 'LinearCoin119.labelCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCompare.lean:81:0: 'LinearCoin119.enclose' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearCompare.lean:82:0: 'LinearCoin119.rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2548/2573] Built Check119.Single124Root (1.4s)
+✔ [2549/2573] Built Check119.Single124Symbol (1.3s)
+✔ [2550/2573] Built Check119.Sq124Fee (2.2s)
+ℹ [2551/2573] Built Check119.LinearInverse (2.0s)
+info: Check119/LinearInverse.lean:72:0: 'LinearRepair119.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearInverse.lean:73:0: 'LinearRepair119.invert' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2552/2573] Built Check119.Rt124Bucket (1.4s)
+warning: Check119/Rt124Bucket.lean:15:55: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Check119/Rt124Bucket.lean:15:55: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Check119/Rt124Bucket.lean:17:0: automatically included section variable(s) unused in theorem `Rt124.buckets`:
+  [Field K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Field K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Check119/Rt124Bucket.lean:35:0: automatically included section variable(s) unused in theorem `Rt124.embedding`:
+  [Fintype K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2553/2573] Built Check119.Single124Error (1.4s)
+✔ [2554/2573] Built Check119.Sq124Joint (1.3s)
+ℹ [2555/2573] Built Check119.LinearIdeal (2.4s)
+info: Check119/LinearIdeal.lean:64:0: 'LinearRepair119.pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearIdeal.lean:65:0: 'LinearRepair119.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearIdeal.lean:66:0: 'LinearRepair119.ideal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearIdeal.lean:67:0: 'LinearRepair119.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearIdeal.lean:68:0: 'LinearRepair119.floorLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2556/2573] Built Check119.Single124Joint (2.1s)
+warning: Check119/Single124Joint.lean:23:0: automatically included section variable(s) unused in theorem `Single124.rangeOut`:
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2557/2573] Built Check119.Sq124Recover (2.4s)
+ℹ [2558/2573] Built Check119.LinearSmall (3.9s)
+info: Check119/LinearSmall.lean:90:0: 'LinearRepair119.Small.strength' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearSmall.lean:91:0: 'LinearRepair119.Small.alphabet' depends on axioms: [propext, Quot.sound]
+info: Check119/LinearSmall.lean:92:0: 'LinearRepair119.Small.exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearSmall.lean:93:0: 'LinearRepair119.Small.heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearSmall.lean:94:0: 'LinearRepair119.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2559/2573] Built Check119.Rt124Cost (2.3s)
+warning: Check119/Rt124Cost.lean:19:5: unused variable `ct`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Check119/Rt124Cost.lean:19:16: unused variable `ht`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Check119/Rt124Cost.lean:25:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2560/2573] Built Check119.Single124Fourier (1.3s)
+ℹ [2561/2573] Built Check119.LinearTail (2.5s)
+info: Check119/LinearTail.lean:81:0: 'LinearRepair119.amp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearTail.lean:82:0: 'LinearRepair119.allTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearTail.lean:83:0: 'LinearRepair119.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearTail.lean:84:0: 'LinearRepair119.tailTerms' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2562/2573] Built Check119.Rt124Twist (1.9s)
+✔ [2563/2573] Built Check119.Rt124Joint (1.9s)
+ℹ [2564/2573] Built Check119.LinearInteger (2.8s)
+info: Check119/LinearInteger.lean:88:0: 'LinearRepair119.rounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearInteger.lean:89:0: 'LinearRepair119.lost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearInteger.lean:90:0: 'LinearRepair119.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearInteger.lean:91:0: 'LinearRepair119.relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearInteger.lean:92:0: 'LinearRepair119.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearInteger.lean:93:0: 'LinearRepair119.lemmaSix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2565/2573] Built Check119.LinearLabels (4.9s)
+info: Check119/LinearLabels.lean:46:0: 'LinearRepair119.countExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearLabels.lean:47:0: 'LinearRepair119.countExtensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearLabels.lean:48:0: 'LinearRepair119.countAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2566/2573] Built Check119.LinearBudget (2.6s)
+info: Check119/LinearBudget.lean:63:0: 'LinearCoin119.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearBudget.lean:64:0: 'LinearCoin119.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearBudget.lean:65:0: 'LinearCoin119.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearBudget.lean:66:0: 'LinearCoin119.bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearBudget.lean:67:0: 'LinearCoin119.allAttempts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2567/2573] Built Check119.LinearAccept (1.0s)
+info: Check119/LinearAccept.lean:62:0: 'LinearCoin119.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearAccept.lean:63:0: 'LinearCoin119.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check119/LinearAccept.lean:64:0: 'LinearCoin119.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2568/2573] Built Check119.LinearCost (2.3s)
+info: Check119/LinearCost.lean:43:0: 'LinearCoin119.comparisons' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2569/2573] Built Check119.LJ124Buckets (3.9s)
+⚠ [2570/2573] Built Check119.LJ124Budget (2.2s)
+warning: Check119/LJ124Budget.lean:6:15: unused variable `ht`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2571/2573] Built Check119.LJ124Labels (1.4s)
+✔ [2572/2573] Built Check119 (1.3s)
+Build completed successfully (2573 jobs).
