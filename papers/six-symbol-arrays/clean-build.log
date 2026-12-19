@@ -1,0 +1,7 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+✔ [1297/1308] Built Check119.Rate125 (1.3s)
+✔ [1303/1308] Built Check119.Jet125 (1.2s)
+✔ [1305/1308] Built Check119.TreeV125DP (1.2s)
+✔ [1306/1308] Built Check119.TreeV125 (1.4s)
+✔ [1307/1308] Built Check119 (1.2s)
+Build completed successfully (1308 jobs).

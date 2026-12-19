@@ -26,6 +26,10 @@ The sentence “the derivative is one” in [the original text](https://github.c
 
    The first construction samples uniformly from distinct functions and supports exact independence with compact storage and worst-case linear query time in the independence parameter. Two separate constructions address the difference distribution of each fixed pair of functions.
 
+4. **Simple orthogonal arrays of prescribed size over six symbols** · [English PDF](papers/six-symbol-arrays/en/main.pdf) · [LaTeX](papers/six-symbol-arrays/en/main.tex) · [Proof scope](papers/six-symbol-arrays/) · [Lean ZIP](papers/six-symbol-arrays/lean-source.zip)
+
+   For six symbols the sufficient size threshold is linear in the dimension of the marginal tests, up to a factor exponential in the strength. The algorithm constructs the whole array with the prescribed number of distinct rows. It does not guarantee extra separation or fast access to a single row.
+
 Each source is self-contained. Run pdfLaTeX three times on the corresponding file to resolve references.
 
 ## What Lean checks for the two original papers

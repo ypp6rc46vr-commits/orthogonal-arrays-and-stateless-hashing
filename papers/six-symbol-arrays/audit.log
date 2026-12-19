@@ -1,0 +1,89 @@
+Rate125.step {t : ℕ} (ht : 3 ≤ t) : Rate125.D t = 2048 * t * Rate125.D (t / 2)
+'Rate125.step' depends on axioms: [propext, Quot.sound]
+Rate125.mono (s t : ℕ) (h : s ≤ t) : Rate125.D s ≤ Rate125.D t
+'Rate125.mono' depends on axioms: [propext, Quot.sound]
+Rate125.size (t : ℕ) : Rate125.D t ≤ 2 ^ (25 * t) ∧ Rate125.D t ≤ (2048 * t) ^ Nat.log 2 t
+'Rate125.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate125.gate {L t : ℕ} (ht : 3 ≤ t) (hL : 2 ^ (204 * t) ≤ L) :
+  2 ^ (200 * t) ≤ L / (100 * t) ∧ 2 ^ (204 * (t / 2)) ≤ L / (100 * t)
+'Rate125.gate' depends on axioms: [propext, Quot.sound]
+Rate125.join {X Y Z t G e η err : ℝ} (ht : 0 ≤ t) (hg : 0 ≤ G) (he : 0 ≤ e) (hr : η = 2048 * t * e)
+  (hx : X ≤ 201 * t * G) (h : Y - t * X ≤ -η * G + err) (hc : err ≤ η * G / 2) (hz : (t - e) * X ≤ Z) :
+  Y ≤ (t - 4 * e) * X ∧ Y + 3 * e * X ≤ Z
+'Rate125.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate125.roots {F : Type} [CommRing F] {u v x y : F} (r : x ^ 2 + u * x + v = 0) (s : y ^ 2 + u * y + v = 0) [IsDomain F]
+  (hne : x ≠ y) : 2 * x + u = x - y ∧ 2 * y + u = -(x - y) ∧ 2 * x + u ≠ 0
+'Rate125.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate125.cover {m t d Q L S V C : ℕ} (hbig : 2 ^ (204 * t) ≤ L → 2 ^ 512 * t ≤ m ∧ (2 ^ (140 * t) * d * Q ^ 2) ^ 4 < V)
+  (hsmall : L < 2 ^ (204 * t) → 2 ^ (140 * t) * Q ^ 2 ≤ C ^ t) (hu : C ^ t * d ≤ S → 2 ^ 512 * t ≤ m)
+  (hl : 2 ^ (204 * t) ≤ L → d ^ Rate125.D t ≥ m ^ (t * Rate125.D t - 1))
+  (h : C ^ t * d ≤ S ∧ 1 ≤ C ∨ 2 ^ (204 * t) ≤ L ∧ m ^ (t * Rate125.D t - 1) ≤ S ^ Rate125.D t) :
+  2 ^ (204 * t) ≤ L ∧ m ^ (t * Rate125.D t - 1) ≤ S ^ Rate125.D t ∧ S ^ 4 ≤ V ∨
+    2 ^ 512 * t ≤ m ∧ 2 ^ (140 * t) * d * Q ^ 2 ≤ S
+'Rate125.cover' depends on axioms: [propext, Quot.sound]
+Rate125.absorb {t : ℕ} (ht : 3 ≤ t) {B G E : ℝ} (hb : 2 ^ (100 * t) ≤ B) (hg : G = B ^ 2) (he : E ≤ 2 ^ (10 * t) * B) :
+  E ≤ 1 / ↑(Rate125.D (t / 2)) * G / 2
+'Rate125.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rate125.oriented {α : Type} (P : α → α ≃ α) (N : α ≃ α) : Function.Bijective fun x => ((P x.2) x.1, N x.2)
+'Rate125.oriented' depends on axioms: [propext, Quot.sound]
+Rate125.trade (i₀ i₁ j₀ j₁ j₂ : ℤ) :
+  i₁ * j₁ + i₀ * j₂ - i₀ * j₁ - i₁ * j₂ + (i₀ * j₀ + i₁ * j₂ - i₁ * j₀ - i₀ * j₂) = (i₁ - i₀) * (j₁ - j₀)
+'Rate125.trade' depends on axioms: [propext, Quot.sound]
+Jet125.slices {ι : Type} [Fintype ι] [DecidableEq ι] (E : (ι → Fin 6) → ℤ)
+  (zero : ∀ (x : ι → Fin 6) (i : ι), ∑ a, E (Function.update x i a) = 0)
+  (dense : ∀ (x : ι → Fin 6), (∀ (i : ι), x i ≠ 0) → E x = 0) (x : ι → Fin 6) : E x = 0
+'Jet125.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Jet125.hermite {ι K : Type} [Fintype ι] [Field K] (x : ι → K) (inj : Function.Injective x) (s : ι → ℕ)
+  (f : Polynomial K) (hd : f.natDegree < ∑ i, s i) (same : ∀ (i : ι), (Polynomial.X - Polynomial.C (x i)) ^ s i ∣ f) :
+  f = 0
+'Jet125.hermite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Jet125.oneHeavy (t r s : ℕ) (ht : 3 ≤ t) (hr : t - 1 ≤ r) (hs : 0 < s) (budget : r + s ≤ t) : s = 1 ∧ r = t - 1
+'Jet125.oneHeavy' depends on axioms: [propext, Classical.choice, Quot.sound]
+Jet125.share (heavy light : Fin 6 → ℝ) (a : ℝ) (fixed : ∀ (e : Fin 6), heavy e = a) :
+  (∑ e, heavy e * light e) / 6 = a * ((∑ e, light e) / 6)
+'Jet125.share' depends on axioms: [propext, Classical.choice, Quot.sound]
+Jet125.mixture (q k t : ℕ) (n repair : ℤ) (deficit : repair = 6 * ↑k - 6 ^ t * n) :
+  6 ^ t * n + repair + 6 * (↑q - 1) * ↑k = 6 * ↑q * ↑k
+'Jet125.mixture' depends on axioms: [propext, Quot.sound]
+Jet125.budget (M S t a : ℕ) (ha : a < t) (h : 2 * t * M ≤ S) : S ≤ 2 * (S - a * M) ∧ a * M + (S - a * M) = S
+'Jet125.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Jet125.lastBound (q : ℕ) (h : 7 ≤ q) : 5 * (q - 1) ≤ 6 * (q - 2)
+'Jet125.lastBound' depends on axioms: [propext, Quot.sound]
+Jet125.avoid (t T B q : ℕ) (h : (T + 1) * B ≤ 6 * (q - 1)) (hB : 6 ^ t ∣ B) (hq : 6 ^ t ∣ q - 1) :
+  B ≤ 6 * (q - 1) - T * B ∧ 6 ^ t ∣ 6 * (q - 1) - T * B
+'Jet125.avoid' depends on axioms: [propext, Quot.sound]
+TreeV125.leaf (D : ℕ) (d : 5 ≤ D) : 5 * (D + 1) ≤ 6 * D ∧ 5 * D < 5 * (D + 1)
+'TreeV125.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.cycle (a b c x y z : ℚ) (tot : a + b + c = 0) :
+  have s := a + x;
+  have t := b + y;
+  have u := c + z;
+  have v := a - x;
+  have w := b - y;
+  have q := c - z;
+  (s ^ 2 + t ^ 2 + u ^ 2 + v ^ 2 + w ^ 2 + q ^ 2) / 2 - (s * t + t * u + u * v + v * w + w * q + q * s) =
+    2 * (a ^ 2 + b ^ 2 + c ^ 2) + (x - y + z) ^ 2
+'TreeV125.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.success (y M d : ℚ) (pos : 0 < M) (dd : 0 ≤ d) :
+  have P := (y - y ^ 2 / M - d) / M;
+  P ≤ 1 / 4 ∧ (¬(d ≤ y ∧ y ≤ M) → P ≤ 0)
+'TreeV125.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.slot (R X v η δ : ℚ) (h : δ * R ≤ X ^ 2) (u : η * v ≤ 1) (s : 0 ≤ η) :
+  R - 2 * η * X ^ 2 + η ^ 2 * X ^ 2 * v ≤ (1 - η * δ) * R
+'TreeV125.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.group {I : Type} (S : Finset I) (U : ℕ) (m : S.card ≤ U) (q : I → ℚ) (L : ℚ) (p : 0 ≤ L)
+  (e : ∀ i ∈ S, |q i| ≤ L) : |∑ i ∈ S, q i| ≤ ↑U * L
+'TreeV125.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.inlet {B : Type} [Fintype B] (c : B → ℚ) (R L u z : ℚ) (each : ∀ (i : B), |c i| ≤ R * L) (one : |z| ≤ u * L)
+  (safe : (↑(Fintype.card B) * R + u) * L < 1 / 2) : |∑ i, c i + z| < 1 / 2
+'TreeV125.inlet' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.rollback (Y R b corr : ℚ) (a : |Y| ≤ 4 * R * b) (c : |corr| ≤ 4 * R * b) : |Y + corr| ≤ 8 * R * b
+'TreeV125.rollback' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.dp {I : Type} [Fintype I] (Z c : Bool → ℤ) (s w : I → ℤ) (k : ℕ) :
+  ∑ i, ∑ a, w i * c a * (s i + Z a) ^ k =
+    ∑ u ∈ Finset.range (k + 1), (↑(k.choose u) * ∑ i, w i * s i ^ (k - u)) * ∑ a, c a * Z a ^ u
+'TreeV125.dp' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.bitfactor (k u Q : ℕ) (b : k ≤ 2 * Q) : k.choose u ≤ 2 ^ (2 * Q)
+'TreeV125.bitfactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+TreeV125.precompute : Nat.choose 2 1 > 1 * (1 + 0) ^ 2
+'TreeV125.precompute' depends on axioms: [propext]
