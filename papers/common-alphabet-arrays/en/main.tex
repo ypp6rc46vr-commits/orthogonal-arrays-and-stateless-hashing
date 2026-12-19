@@ -1,0 +1,1265 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=28mm,vmargin=25.4mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,needspace}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{155260}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Jiming Zhang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\allowdisplaybreaks
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Prescribing the size of a simple orthogonal array\\over an arbitrary common alphabet}
+\author{Jiming Zhang}
+\date{}
+\hypersetup{pdftitle={Prescribing the size of a simple orthogonal array over an arbitrary common alphabet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct sets of exactly $N$ words of length $m$ over $n$ symbols such that every projection onto $t$ positions is uniform. Write $S=\min(N,n^m-N)$ and $d=\sum_{i=0}^t\binom mi(n-1)^i$. For $m\ge t\ge2$, $n\ge2$ and $n^t\mid N$, a sufficient condition is $S\ge C_n^t d$. When $\lfloor\log_2m\rfloor\ge 2^{8000nt}$ we also give the sufficient condition $S\ge m^{t-2^{-50t}}$. For strength two it suffices that $S\ge K_n m$, the correct order at fixed $n$. The algorithms are deterministic and write all the words in $(mN)^{O(1)}$ bit operations with an absolute exponent. The constructions use successive corrections of marginal counts, scalar orbits of polynomials and recursion on root multiplicities. The linear bound at strength two uses sums of powers of almost equal primes.
+\end{abstract}
+
+\section{The prescribed-size problem}
+An experiment with $m$ factors at $n$ levels may require every combination of levels on each set of $t$ factors equally often. If each full configuration can be used only once and the number of runs is fixed, even a larger balanced design need not solve the problem. Deleting rows can change the relative frequencies. The arithmetic of the number of runs also matters. Over six symbols take the triples
+\[
+ (x,y,x+y+c)\pmod 6,\qquad x,y\in\Z/6\Z,\qquad c\in\{0,1,2,3,4\}.
+\]
+Each fixed value of $c$ gives each pair once on any two positions. Together they give $180$ distinct triples with index five. A direct product of binary and ternary linear spaces could never supply this row count, since its size has no prime divisor other than two or three. We seek a construction that works for every sufficiently large admissible index, including consecutive ones.
+
+Let $[k]=\{1,\ldots,k\}$ and $\Sigma=\{0,\ldots,n-1\}$. A simple orthogonal array of strength $t$ is a subset of $\Sigma^m$ whose projections, counted with multiplicity, contain each $t$-tuple equally often on every $t$ columns. Smaller projections are uniform by summation. Throughout the main results assume integer parameters
+\[
+ n\ge2,\qquad m\ge t\ge2,\qquad 0<N<V=n^m,\qquad n^t\mid N .
+\]
+The common count is the index $N/n^t$. The complement is also a simple array of strength $t$. Write
+\[
+ S=\min(N,V-N),\quad d=\sum_{i=0}^t\binom mi(n-1)^i,\quad
+ U=8n,\quad T=Ut,\quad r=m/t.
+\]
+The span of the marginal tests has dimension $d$. In each coordinate take the constant function and a basis of mean-zero functions. Products with at most $t$ nonconstant factors form a basis of this span. Use binary logarithms and put
+\[
+ L=\floor{\log m},\qquad \delta_t=2^{-50t},\qquad
+ C_n=\max\{2^{3000U},n^{2^{512U}}\}.
+\]
+
+\begin{theorem}[All strengths]\label{th:all}
+A single deterministic algorithm writes a simple orthogonal array of strength $t$ with $m$ columns over $\Sigma$ and exactly $N$ rows whenever
+\begin{equation}\label{eq:main}
+ S\ge C_n^t d
+ \quad\text{or}\quad
+ \bigl(L\ge 2^{1000T}\ \text{and}\ S\ge m^{t-\delta_t}\bigr).
+\end{equation}
+It uses $(mN)^{O(1)}$ bit operations with an absolute exponent.
+\end{theorem}
+
+For fixed $n,t$ we have $d\sim (n-1)^tm^t/t!$, so the second bound saves a positive power of $m$. Both starting points are large and can leave no admissible sizes at short lengths.
+
+\begin{theorem}[Strength two]\label{th:two}
+For every $n$ there is a constant $K_n$ such that for $t=2$ and $S\ge K_n m$ a single deterministic algorithm gives the same output and bit bound.
+\end{theorem}
+
+For any simple array of strength two we necessarily have $S\ge1+m(n-1)$. On the smaller array, constants and the spaces of mean-zero functions of each column are mutually orthogonal by pairwise uniformity. Each column space of mean-zero functions has dimension $n-1$ by marginal uniformity. This gives the lower bound and shows that Theorem~\ref{th:two} gives the correct order for fixed $n$.
+
+\subsection{Relation to earlier constructions}
+Numbering follows the linked author versions where available.
+Kuperberg, Lovett and Peled~\cite[Theorem 1.2]{klp} count orthogonal arrays as subsets of prescribed admissible size when both sides have size at least $(cnm/t)^{ct}$ for an absolute constant $c$. Their Claims 3.3--3.5 and (15) describe the test space, divisibility and signed changes. Harvey and Sahami~\cite[Lemma 4 and Section 7, Question 1]{hs} construct arrays over arbitrary alphabets and ask about eliminating repetitions. We use their filling argument and adapt the reference measure and reproducing kernel of \cite[Sections 2--4]{base} as well as the coprime multipliers and short labels of \cite[Sections 17--18]{base} to distinguish rows.
+
+The earlier prescribed-size construction~\cite[Theorem 1(c)]{base} gives the threshold $C_0^t\ceil{d^{3/2}}$ with an absolute constant $C_0$ and treats more general test families. For the complete family through strength $t$, Theorem~\ref{th:all} reduces the dependence on $d$ to linear at fixed alphabet, with a further improvement at very large lengths. The constants depend on $n$. We make no claims here for unequal alphabets, row separation beyond distinctness or fast access to individual rows.
+
+For $n=6$ both ranges of Theorem~\ref{th:all} are already covered by the companion construction~\cite[Theorem 1]{six}. Its first base is $6^{2^{512}}$. Its second range starts at $L\ge2^{204t}$ with saving $e_1=1$, $e_2=1/8$, $e_t=e_{\floor{t/2}}/(2048t)$ for $t\ge3$. Induction gives $e_t\ge2^{-25t}$ since $\log(2048t)\le25\ceil{t/2}$. The general bounds here do not recover those thresholds. The linear bound at strength two in Theorem~\ref{th:two} is separate. We give full proofs, indicating the shared interval, orbit and interpolation arguments. For general $n$ we build a linear space for each prime factor with multiplicity, control the part of $2t$ supported on primes dividing $n$, and remove the resulting index restriction by a construction over one auxiliary characteristic.
+
+At strength two, de Launey~\cite[abstract]{del} connects Goldbach-type representations and partial Hadamard matrices to binary arrays with linearly many columns and constructive algorithms. Our binary blocks use Paley's second construction. For larger alphabets the field differences are those of classical balanced generalized weighing matrices~\cite[(1)]{ik}. We combine blocks of different field sizes so that the marginal errors cancel and separate the rows within and across blocks. This allows odd indices even on even alphabets.
+
+\paragraph{Organization and computation.}
+Section~\ref{sec:two} proves the sparse part of Theorem~\ref{th:two}. Only the linear threshold uses the representation theorem for sums of prime powers. Section~\ref{tree:section} treats large sizes by correcting moments. Sections~\ref{sec:orbit}--\ref{sec:jet} treat sparse arrays at large lengths. Section~\ref{sec:join} chooses between these algorithms.
+
+Use fixed orders for enumeration, pivots and ties. Intermediate tables may have repetitions, counted with multiplicity. Use addition modulo $n$ for translations. Field construction and all field operations for order $q=p^a$ cost at most an absolute polynomial in $q$. Trial division recognizes prime powers. Enumerate monic polynomials of degree $a$ over $\F_p$ and test for factors of degrees one through $\floor{a/2}$ by division. An irreducible polynomial gives the field. A multiplicative generator can be found by listing powers of each nonzero element. All probability arguments used to make choices below are implemented by deterministic searches.
+
+\section{Linear size at strength two}\label{sec:two}
+We first arrange the desired number of rows as a sum of block sizes. The fields need to be large enough to separate the rows. A representation by powers of primes of comparable size gives this without introducing a growing number of small fields.
+
+\begin{lemma}[Wei--Wooley]\label{lem:wei}
+Fix an even integer $k\ge8$ and put
+\[
+ H_k=2k(k-1),\qquad
+ R_k=\prod_{\substack{\ell\ {\rm prime}\\\ell-1\mid k}}
+       \ell^{v_\ell(k)+1+\1_{\ell=2}}.
+\]
+For fixed $s>H_k$, every sufficiently large integer $b\equiv s\pmod{R_k}$ is a sum $\sum_{i=1}^s p_i^k$ of prime powers with $2^k s p_i^k\ge b$ for every $i$.
+\end{lemma}
+\begin{proof}
+In \cite[Theorem 1.1 and (1.2)--(1.3)]{ww} the parameters are $t_k=k(k-1)$ and $\theta_k=5/6$ in this range. With $X=(b/s)^{1/k}$ the primes may be taken within $X^{11/12}$ of $X$ by using an error exponent at most $1/12$. Thus $p_i\ge X/2$ for $X\ge2^{12}$. The congruence modulus above is theirs for even $k$. The quantifier over every sufficiently large admissible $b$ is essential.
+\end{proof}
+
+\begin{lemma}\label{lem:arith}
+Fix $n\ge2$. For some $B_n$ and every integer $\lambda\ge B_n m$ there is a representation
+\begin{equation}\label{eq:two}
+ n\lambda=\sum_{\nu=1}^{l}(q_\nu+1)
+\end{equation}
+by prime powers $q_\nu\ge m$. If $n\ge3$ we can require $q_\nu\equiv1\pmod n$ and $n\mid l$. If $n=2$ we require $q_\nu\equiv1\pmod4$ with unrestricted $l$.
+\end{lemma}
+\begin{proof}
+First take $n\ge3$, $k=4\varphi(n)\ge8$, $H=H_k$ and $R=R_k$. Let $\eta\in\{0,1\}$ be the parity of $\lambda$. For $\eta=1$ we use one extra prime power $q_*$ with
+\[
+ m\le q_*=O_n(m),\qquad q_*\equiv1+n\pmod{2n}.
+\]
+For odd $n$ take the least power of $2^{\varphi(n)}$ at least $m$. It is even and congruent to one modulo $n$. For even $n$, the class $1+n$ is a unit modulo $2n$, so by Dirichlet's theorem on arithmetic progressions (as stated in \cite[Section 1]{sz}) choose a fixed prime in that class. Its square is one modulo $2n$. Take the least positive odd power at least $m$, at most a fixed factor above $m$. For $\eta=0$ set $q_*=0$.
+
+The number $W=(n\lambda-\eta(q_*-1))/(2n)$ is integral. Choose $H+2\le J\le H+1+R$ congruent to $W$ modulo $R$, and put
+\[
+ s=nJ-\eta,\qquad b=n\lambda-nJ-\eta q_*.
+\]
+Then $b-s=2n(W-J)$, so $b\equiv s\pmod R$ without dividing in the residue ring. As $s>H$ ranges over finitely many values, increasing $B_n$ ensures $b\ge n\lambda/2$, the threshold of Lemma~\ref{lem:wei} and $b/(2^k s)\ge\max(m,(n+1)^k)$. The resulting $s$ prime powers $p_i^k$ are one modulo $n$ and at least $m$. With the extra term if required we get $l=nJ$ terms satisfying \eqref{eq:two}.
+
+For $n=2$ take $k=8$, $H=112$ and $R=480$. Choose $H<s\le H+R$ congruent to $\lambda$ modulo $R$. Then $b=2\lambda-s$ satisfies $b-s=2(\lambda-s)\equiv0\pmod R$. For large enough $B_2$ the same lemma supplies $s$ eighth powers of odd primes, each at least $m$. This gives \eqref{eq:two}.
+\end{proof}
+
+\begin{proposition}\label{prop:smalltwo}
+Suppose $n^2\mid S$ and $S^4\le V$. For each fixed $n$ and sufficiently large $m$, if $\lambda=S/n^2\ge B_n m$, a single deterministic algorithm constructs the required simple strength-two array on $S$ rows in $(mS)^{O(1)}$ bit operations with absolute exponent.
+\end{proposition}
+\begin{proof}
+Find a representation \eqref{eq:two} by dynamic programming up to $n\lambda$, using all eligible $q+1$ and tracking the number of terms modulo $n$ if $n\ge3$. One predecessor per reachable state suffices and any successful representation works.
+
+For later use, when selecting $m$ distinct ordered columns uniformly among $Q\ge m$ candidates, suppose two rows agree on $K$ candidates. Their collision probability is $\binom Km/\binom Qm\le(K/Q)^m$. After $j$ choices it is zero if the rows have been separated, and otherwise equals
+\[
+                         \binom{K-j}{m-j}\big/\binom{Q-j}{m-j},
+\]
+with zero numerator if too few agreements remain. This allows deterministic column selection by minimizing the conditional expectation, using the actual agreement counts.
+
+\paragraph{Blocks for $n\ge3$.}
+Partition the terms into groups of $n$ and give the blocks in each group distinct special symbols $i\in\Sigma$. In a block of field order $q$ use a surjective homomorphism $\psi:\F_q^*\to\Z/n\Z$. Choose $m$ distinct column parameters $a\in\F_q$. Index the finite rows by $(x,w)\in\F_q\times\Sigma$ and also use one constant row for each symbol. At parameter $a$ the finite row reads
+\[
+ F_{x,w}(a)=
+ \begin{cases}
+ i& x=a,\\
+ w+\psi(x-a)\pmod n & x\ne a .
+ \end{cases}
+\]
+There are $n(q+1)$ rows. At columns $a\ne b$, as $x$ avoids both, $(x-a)/(x-b)$ runs bijectively through $\F_q^*\setminus\{1\}$. To obtain a specified pair $(c,d')$, the first coordinate determines $w$ and the second fixes a difference. Thus the contribution is $(q-1)/n-\1_{c=d'}$. The constant rows cancel the subtraction. The two excluded parameters give the remaining terms in
+\begin{equation}\label{eq:special}
+ \#(c,d')=(q-1)/n+\1_{c=i}+\1_{d'=i}.
+\end{equation}
+This formula survives any permutation in each column fixing $i$. Summed over a group it gives the constant frequency $\sum_{\rm group}(q+1)/n$.
+
+First select columns to separate rows inside each block. Distinct constant rows never agree, and rows with the same $x$ and different $w$ agree only at $a=x$. For different $x,x'$ the ratio $(x-a)/(x'-a)$ is injective off the two exceptional parameters, giving at most $(q-1)/n+2$ agreements in all. A finite row agrees with a constant row at most $(q-1)/n+1$ times. The total expected number of within-block collisions is bounded by
+\[
+ S^2(1/n+2/m)^m\le[\sqrt n(1/n+2/m)]^m<1
+\]
+for sufficiently large $m$. Apply the column selection procedure.
+
+Now independently in each block and column choose a uniform cyclic shift of the $n-1$ nonspecial symbols in a fixed order, fixing the special symbol. For rows from different blocks of the same group the two special symbols differ. Either both entries are special and different, or equality has probability at most $1/(n-1)$. The expected number of these collisions is at most
+\[
+                     S^2(n-1)^{-m}\le(\sqrt n/(n-1))^m<1.
+\]
+Fix shifts successively by conditional expectation, enumerating at most $(n-1)^2$ local choices per column of a row pair. Within-block separation is preserved. This step only compares blocks in one group, since blocks with the same special symbol can have identical constant rows.
+
+\paragraph{Binary blocks.}
+Each term now forms its own group. Use Paley's second construction in the form of \cite[(1)--(3)]{sin}. Write $\chi$ for the quadratic character on $\F_q$ with $\chi(0)=0$. Index $D$ by $\{\infty\}\cup\F_q$, with $D_{\infty,\infty}=0$, $D_{\infty,x}=D_{x,\infty}=1$ and $D_{x,y}=\chi(x-y)$ for finite $x,y$. Since $q\equiv1\pmod4$, $D$ is symmetric. Each row has squared norm $q$. The sum of $\chi$ is zero, and distinct finite rows have finite-part inner product $-1$ by the same ratio bijection, canceled by the infinite column. Thus $D^2=qI$. The sign matrix
+\[
+ \begin{pmatrix}D+I&D-I\\D-I&-D-I\end{pmatrix}
+\]
+has orthogonal rows by block multiplication, of squared norm $h=2(q+1)$. Multiply each row by its first sign so the first column becomes constant. The remaining columns are balanced and pairwise orthogonal, hence each pair has all four patterns $h/4$ times. Two rows agree on $h/2-1$ of these $h-1$ columns. Selecting $m$ columns as above gives total expected within-group collisions at most $S^2 2^{-m}<1$, so the columns can be fixed deterministically.
+
+\paragraph{Joining the groups.}
+In either construction each group is simple and balanced. To append $b$ rows to $a$ previously used rows, at most $ab$ translations of the new group cause a collision. Try the first $ab+1$ vectors in $(\Z/n\Z)^m$, possible since $ab\le S^2<V$. Translation preserves every marginal. Equation~\eqref{eq:two} gives $n\sum_\nu(q_\nu+1)=n^2\lambda=S$ rows.
+
+There are at most $nS$ states and $S$ candidate sizes per state. Every field order is at most $S$. Construct fields by enumeration and find a generator of the multiplicative group by trying all elements and their powers. Reducing its exponents modulo $n$ gives $\psi$. Each selection takes at most $mS$ decisions with at most $S$ candidates each. For a candidate, scan the field or the local shifts for every pair of at most $S$ rows. Probabilities are products of $O(m)$ factors of $O(\log(S+2))$ bits, and the sum of pair probabilities can be recomputed from scratch with product denominators. Translation tests are polynomial as well. Since $n^2\le S$, all these costs have absolute polynomial exponents.
+\end{proof}
+
+\section{Moment correction by interval trees}\label{tree:section}
+
+\begin{proposition}\label{prop:tree}
+Put $b=\ceil{\log(32nr)}$, $Q=16Tb$ and $A_0=2^{140T}dQ^2$.
+Suppose that $n^t\mid S$, $0<S\le V/2$ and
+\begin{equation}\label{tree:entry}
+ r\ge 2^{512U},\qquad S\ge A_0 .
+\end{equation}
+There is a deterministic algorithm that writes a simple strength-$t$ array of $S$ rows in $\Sigma^m$ in $(mS)^{O(1)}$ bit operations, with an absolute exponent.
+\end{proposition}
+
+We adapt the interval construction for six symbols~\cite{six} and give the proof for general $n$ here. The first step reduces the number of rows on which we must solve moment equations. We reserve disjoint sets of words, called slots, for changes to a fractional solution. When we round one group of weights, we transfer the resulting errors to other slots. Successive bisections narrow the set of coordinates in which the new slots can act. The dimension of a group decreases by only a bounded factor at a bisection. At the last depth, when all intervals are singletons, we can correct the next order of moments exactly, then transfer only the higher orders. The passage to a new tree at this point costs a factor depending on $n$. Sections~\ref{tree:represent} and~\ref{tree:choice} control the dependence on $n$ in choosing the words. Section~\ref{tree:correction} proves exactness and Section~\ref{tree:bits} gives the bit bound.
+
+\subsection{Reducing the size of the core}\label{tree:core}
+
+Let $x=\log r\ge512U\ge8192$. For $z=1/((n-1)r)$ we have $dz^t\le(1+(n-1)z)^m\le\exp(t)$. Together with $\binom mt\ge r^t$ this gives
+\begin{equation}\label{tree:scale}
+ r^t\le ((n-1)r)^t\le d\le (enr)^t\le 2^{bt},
+ \qquad Q\ge16U\log d .
+\end{equation}
+Here $e$ is the base of the natural logarithm. By \eqref{tree:entry}, $b\le2x$ and $16Ub\le x^2/16\le 2^{x/4}$. Hence $Q\le tr^{1/4}\le m$ and
+$2^{140T}Q^2\le 2^{(140U+2)t+x/2}\le r^t$, so $A_0\le d^2$. Since $(U+10)b+10<r-1$, we also have
+\begin{equation}\label{tree:space}
+ (U+10)\log d+10<m-t,\qquad n^{m-t}>2^{10}d^{U+10}.
+\end{equation}
+
+Write $n=\prod_{\ell=1}^j p_\ell$ with prime factors counted with multiplicity, so $j\le\log n$. For the present step identify each symbol with a tuple in $\prod_\ell\F_{p_\ell}$ by a fixed bijection. For each factor $p$ put
+\begin{equation}\label{tree:greedy}
+ M_p=\sum_{i=0}^{t-1}\binom{m-1}i(p-1)^i,\qquad
+ h_p=\min\{h:p^h>M_p\}.
+\end{equation}
+Choose $m$ columns in $\F_p^{h_p}$ successively, excluding all sums of at most $t-1$ earlier columns with nonzero coefficients, including the empty sum. There are at most $M_p\le d$ exclusions. In a dependence on at most $t$ columns we could solve for the last column with nonzero coefficient, contrary to the exclusion rule. Thus the row space projects onto each $t$-set of coordinates with equal fibers.
+
+Take the direct product of these row spaces, with independent parameters for repeated factors. Its size $J$ is the product of $p$ raised to the actual rank for each factor. Every coset has strength $t$. By \eqref{tree:greedy}, $p^{h_p}\le pM_p$, so $n^t\mid J$ and $J\le nd^j\le d^{j+1}$. Set
+\begin{equation}\label{tree:core-size}
+ W=A_0+((S-A_0)\bmod J).
+\end{equation}
+Then $n^t\mid W$, $A_0\le W\le S$ and $W<A_0+J\le2d^{j+1}$. By \eqref{tree:space}, $2WJ<4d^{2j+2}<V$. Any core of $W$ distinct words meets at most $W$ cosets, leaving at least $V/(2J)$ free. Once we construct a core of strength $t$, we can therefore adjoin $(S-W)/J$ free cosets. This is the only step using the alphabet's product group structure.
+
+\subsection{Moments and a reference measure}\label{tree:reference}
+
+Write $\nu$ for uniform probability on $\Sigma^m$, and for $a\in[n-1]$ define
+\begin{equation}\label{tree:basis}
+ h_a(u)=\1_{u\ge a}-(n-a)/n,\qquad
+ H_{I,c}(y)=\prod_{i\in I}h_{c_i}(y_i),
+ \qquad |I|\le t,\quad c\in[n-1]^I .
+\end{equation}
+The empty product is one. For a single symbol $u$, let $u_c=\1_{u\ge c}$ for $1\le c<n$. The point indicators are $1-u_1$, $u_c-u_{c+1}$ for $1\le c<n-1$, and $u_{n-1}$. Thus the constant and all $n-1$ functions $h_c$ form a basis. Say a function has degree at most $k$ if it is a sum of functions depending on at most $k$ coordinates each. The products in \eqref{tree:basis} span the functions of degree at most $t$. We seek mass $W$ with zero sums of all nonconstant products. This is equivalent to the required pattern counts, since those products have mean zero under $\nu$.
+
+\paragraph{Compression.}
+For a rational vector $v$ in a box $l_i\le v_i\le u_i$ preserve $Av$ for a rational matrix $A$. If the columns at strictly interior positions are dependent, take a nonzero integer kernel direction $g$ supported there. Write $v=z/F$ with $F$ also clearing the bounds. Among the ratios
+\begin{equation}\label{tree:boundary}
+ (Fu_i-z_i)/g_i\quad(g_i>0),\qquad
+ (z_i-Fl_i)/(-g_i)\quad(g_i<0)
+\end{equation}
+take the least, say $a_0/b_0$. Replace $(z,F)$ by $(b_0z+a_0g,Fb_0)$. At least one new endpoint is reached, even if all nonzero entries of $g$ have the same sign. Repeat to leave at most $\operatorname{rank} A$ interior positions.
+
+Beginning with the empty prefix of mass one, extend each prefix by a uniform symbol and compress at length $i$ in the box $[0,n^{m-i}/(2W)]$ for each weight. The initial bound holds by $2W\le V$, and dividing a weight among $n$ children preserves feasibility. Keep every pattern probability through order $2t$, including mass. By splitting each pattern indicator into a product of two of degree at most $t$, the rank is at most $d^2$. At most $2W$ weights can attain the upper bound. The resulting probability $\mu$ on full words has the uniform moments through degree $2t$, with
+\begin{equation}\label{tree:atoms}
+ \Omega=\supp\mu,\qquad |\Omega|\le d^2+2W\le d^{j+2},\qquad
+ \mu(y)\le 1/(2W).
+\end{equation}
+For the last size bound we used \eqref{tree:core-size}. For operation counts we use $|\Omega|\le d^2+2S$, which has absolute degree in $mS$.
+
+Define
+\begin{equation}\label{tree:kernel}
+ K_0(x,y)=\sum_{I\subseteq[m],\ |I|\le t}
+       \prod_{i\in I}(n\1_{x_i=y_i}-1).
+\end{equation}
+Under $\nu$ the term indexed by $I$ acts by subtracting the mean separately in each coordinate of $I$ and averaging in every other coordinate. The projections are orthogonal for distinct $I$ and sum to the identity on degree at most $t$. Thus $|K_0|\le d$, $\E_\nu K_0(x,Y)^2=K_0(x,x)=d$ and, for every such $f$,
+\begin{equation}\label{tree:reproduce}
+ \E_\mu K_0(x,Y)f(Y)=\E_\nu K_0(x,Y)f(Y)=f(x).
+\end{equation}
+The first equality uses degree at most $2t$ for the integrand.
+
+\subsection{Slots and layers}\label{tree:slots}
+
+For an anchor set $H\subseteq[m]$ and label $\beta\in\Sigma^H$ write
+\begin{equation}\label{tree:anchors}
+ T_{H,\beta}=\bigotimes_{i\in H}(\delta_{\beta_i}-\delta_{\beta_i-1}),
+ \qquad D_k=\sum_{i=0}^{t-k}\binom{m-k}i(n-1)^i .
+\end{equation}
+Here $\delta$ denotes unit mass, the empty tensor is one and subtraction is cyclic modulo $n$. A column with this anchor factor vanishes on $H_{I,c}$ unless $H\subseteq I$. At each anchor the factor on $h_{c_i}$ is $\1_{\beta_i=c_i}-\1_{\beta_i=0}$. We keep all labels, including those with a zero. Even when $n=2$ and the two single-coordinate differences have opposite signs, their slots are separate.
+
+\paragraph{Continuous slots.}
+At stage $a=0,\ldots,t-1$ take every $H$ of size $a$. Order its complement increasingly and bisect this list recursively into intervals of sizes rounded down and up. Copy a singleton to one child until depth $L_a=\ceil{\log(m-a)}$, counting the root at depth zero. Only the last depth is the leaf level. A layer consists of one stage and one depth. For each $H,\beta$ and interval $B$ at this layer form one group, with exterior index set, dimension and slot count
+\begin{equation}\label{tree:group}
+ \begin{aligned}
+ \mathcal I&=\{(I,c): I\subseteq[m]\setminus H,\ |I|\le t-a,\ I\cap B\ne\varnothing,\ c\in[n-1]^I\},\\
+ D&=|\mathcal I|,\qquad s=2^{100T}QD .
+ \end{aligned}
+\end{equation}
+In each slot draw a uniform exterior word $z$ off $H$. Form $z'$ by adding one modulo $n$ to the first symbol of $B$, resampling all other symbols in $B$ independently and uniformly, and keeping the symbols outside $B$. This reference experiment is independent across slots, including those of copied singletons. Slot $i$ has signed column and exterior vector
+\begin{equation}\label{tree:column}
+ F_i=T_{H,\beta}\otimes(\delta_z-\delta_{z'}),\qquad
+ v_i=(H_{I,c}(z)-H_{I,c}(z'))_{(I,c)\in\mathcal I}.
+\end{equation}
+Call the words in the support of a column its corners. Start each of these $2^{a+1}$ corners at weight $1/2$, and allow a change $x_iF_i$ with $|x_i|\le1/2$. The mass remains $2^a$. On any global moment the column acts by zero or a signed component of $v_i$.
+
+\paragraph{Integer switches.}
+For each $1\le k\le t$, $|H|=k$ and $\beta\in\Sigma^H$ also reserve a group of slots with columns $T_{H,\beta}\otimes\delta_z$ for independently uniform exterior words. Put
+\begin{equation}\label{tree:switches}
+ U_k=\ceil{2^{12T}\sqrt{QD_k}} .
+\end{equation}
+In $U_k$ slots initially occupy just the positive corners and in another $U_k$ just the negative corners, at unit weight. This gives mass $2^{k-1}$ per slot. Switching from negative to positive adds the column, while the reverse subtracts it. Only groups with all labels nonzero may switch.
+
+\paragraph{Mass and number of levels.}
+Let $B_*$ be the total starting mass in all slots, so there are $2B_*$ candidate corners counted with multiplicity. At fixed anchors and fixed choices of sides of the differences, summing over the labels gives uniform anchor symbols. The two exterior words of a continuous slot are marginally uniform and the two integer orientations occur equally often. Consequently the initial measure in the slots has expectation $B_*\nu$.
+
+At a fixed stage and depth the sum of continuous dimensions is at most $t\binom ta(n/(n-1))^a d$. Indeed, for each global support choose $a$ anchors in it and replace the $n-1$ threshold choices at those positions by $n$ labels. For this fixed anchor set the remaining support meets at most $t$ intervals of the depth. The analogous sum of $D_k$ over integer groups is at most $\binom tk(n/(n-1))^k d$. Each individual tree has $L_a+1\le 2+\log m\le Q$ levels. Using $U_k\le 2\cdot2^{12T}QD_k$ and $1+2n/(n-1)\le5$, summing with the slot masses gives
+\begin{equation}\label{tree:mass}
+ \begin{aligned}
+ B_*&\le (2^{100T}tQ^2+2\cdot2^{12T}Q)5^td\\
+    &\le 2^{120T}Q^2d\le A_0/64\le W/64,\qquad B_*+1\le d^2 .
+ \end{aligned}
+\end{equation}
+The last inequality uses $A_0\le d^2$. Across stages we use $B_*+1$ as an upper bound for the number of transfers, since each layer contains at least one slot of mass at least one.
+
+\subsection{Assigning changes to the next layer}\label{tree:assign}
+
+The first source group has one unit column $\delta_y$ for every $y\in\Omega$. Subsequent sources are continuous columns and switchable integer columns. Write $f_i(I,c)$ for the action of source $i$ on $H_{I,c}$. A receiver $g$ is a continuous group in the next layer of Section~\ref{tree:slots}. It is compatible with a source if the rules below assign it any moment of that source. For each source and compatible receiver form a target $w_{gi}$ in the receiver's exterior coordinates, starting at zero. To assign $(I,c)$ to $g$, require $\beta_g=c|_{H_g}$, and set
+\begin{equation}\label{tree:target}
+ (w_{gi})_{I\setminus H_g,\,c|_{I\setminus H_g}}=-f_i(I,c).
+\end{equation}
+Only labels without zeros receive moments, including the empty label. By \eqref{tree:anchors} each exterior coordinate of such a receiver acts on exactly one global moment, with factor one. Thus assignments do not conflict. Each target has norm at most $2\sqrt D$ by \eqref{tree:column}. We use zero coefficients for pairs with no assignment.
+
+\begin{enumerate}
+\item Send every nonconstant moment of each $\delta_y$ to the root at stage zero. Prepare these targets for the entire support $\Omega$.
+\item For an internal interval $B$ with anchors $H$, send each affected moment to the child containing the least element of $(I\setminus H)\cap B$, keeping $H$. This includes the one-child case.
+\item At a leaf $B=\{j_0\}$ of stage $k-1$, every affected moment contains $H'=H\cup\{j_0\}$. We will correct order $k$ by integer switches. If $k<t$, send higher moments to the next root with anchors $H'$. Do the same for every switchable integer column on $H'$, preparing both orientation classes before the switches are known. There is no transfer after the last stage.
+\end{enumerate}
+
+A continuous group with a zero in its label still acts as a source. For a receiver within a stage there are at most $2^a$ possible parent groups, since each old anchor label must be zero or the new label. At a change of stage there are at most $k2^{k-1}$ leaf groups, allowing the $k$ choices of $j_0$, and one switchable integer group. Thus each receiver has at most $4^t$ continuous or initial predecessor groups and at most one integer predecessor group.
+
+For a continuous or first source group let $D_{\rm src}$ be its exterior dimension or $d$, respectively. If $D$ is the receiving dimension, then
+\begin{equation}\label{tree:ratio}
+ D_{\rm src}\le(n+1)D .
+\end{equation}
+In fact $d\le2(d-1)$ for the first transfer. Within a tree the dimension in \eqref{tree:group} depends only on interval size, is monotone and is subadditive under unions. A parent can be partitioned into at most three intervals no larger than the given child. At a change of stage the leaf dimension is $(n-1)D_k$ from the threshold at $j_0$, while the new root dimension is $D_k-1$. Since $D_k\ge n$ for $k<t$, $(n-1)D_k\le n(D_k-1)$.
+
+\subsection{Representing targets by the same slots}\label{tree:represent}
+
+We select words before any rounding. Visit continuous groups by stage and depth, in a fixed order within each layer, inserting the integer slots of order $k$ just after the leaves of stage $k-1$. Hence every target of a receiver is known by the time its first slot is visited. For all targets of the same receiver we will use the same $s$ exterior vectors and obtain
+\begin{equation}\label{tree:rep}
+ |q_{gi,l}|\le \ell(D):=\frac{2^{-32T}}{\sqrt{QD}},\qquad
+ \left\|w_{gi}-\sum_{l=1}^s q_{gi,l}v_l\right\|_2\le d^{-12}.
+\end{equation}
+
+\paragraph{Moments of a single draw.}
+Keep a residual $R$ for each target, initially the target itself. With $R$ fixed at the start of a slot write
+\begin{equation}\label{tree:direction}
+ f(z)=\sum_{(I,c)\in\mathcal I}R_{I,c}H_{I,c}(z),\qquad
+ X=\langle R,v\rangle=f(z)-f(z').
+\end{equation}
+For $g=\sum_{i=1}^{n-1}u_i h_i$, the identity $u_i=g(i)-g(i-1)$ gives $\sum_i u_i^2\le4n\E g^2$, while Cauchy--Schwarz gives $\E g^2\le n\sum_i u_i^2$. The Gram matrix on each support is a tensor product of these one-coordinate matrices. Distinct supports are orthogonal. Hence
+\begin{equation}\label{tree:gram}
+ (4n)^{-t}\|R\|_2^2\le\E f^2\le n^t\|R\|_2^2 .
+\end{equation}
+Fix the exterior symbols outside $B$. Write $u(i)$ for the conditional mean of $f$ at first interval symbol $i$ and $v_0$ for the average over $i$ of the corresponding conditional variances. Each term meets $B$, so $\sum_i u(i)=0$. The resampled symbols are independent of the original ones, whereas the two first symbols are $i,i+1$ modulo $n$. Thus, still conditioning on the symbols outside $B$,
+\begin{equation}\label{tree:cycle}
+ \E X^2=2v_0+\frac1n\sum_{i\in\Sigma}(u(i)-u(i+1))^2
+        \ge n^{-2}\E f^2 .
+\end{equation}
+Indeed, each squared pairwise difference is at most $n$ times the sum of squared differences around the cycle, by following a path of length at most $n$. Half the average over ordered pairs is the variance of $u$, so $\operatorname{Var}(u)\le (n/2)\sum_i(u(i)-u(i+1))^2$ and $\E f^2=v_0+\operatorname{Var}(u)$. This proves \eqref{tree:cycle} also for a singleton. Unconditionally $\E X^2\le4\E f^2$ by the two uniform marginals.
+
+For a centered function $w$ of one uniform symbol put $\sigma^2=\E w^2$. We have $\E w^4\le n\sigma^4$ since $\max w^2\le n\sigma^2$. Using $4|a||w|^3\le2a^2w^2+2w^4$ for real $a$ gives
+\begin{equation}\label{tree:one-four}
+ \E(a+w)^4\le a^4+8a^2\sigma^2+3n\sigma^4
+       \le(a^2+4n\sigma^2)^2 .
+\end{equation}
+Decompose a function $F$ of independent uniform symbols into orthogonal components $F_I$ by taking the mean or the centered part in each variable, centering precisely on $I$. Put $\mathcal W(F)=\sum_I(4n)^{|I|}\E F_I^2$. Fixing one variable $Z$ gives components $F_I+F_{I\cup\{Z\}}$ for $I$ omitting $Z$, indexing variables here by their names. Take the $L^2(Z)$ norm of the weighted sum of the squares averaged over the remaining variables. The triangle inequality moves this norm inside the sum and the average. Applying \eqref{tree:one-four} with $a=F_I$ and $w=F_{I\cup\{Z\}}$ gives $\|\mathcal W(F\mid Z)\|_{2,Z}\le\mathcal W(F)$. Induction from constant functions yields
+$\E F^4\le\E_Z\mathcal W(F\mid Z)^2\le\mathcal W(F)^2$.
+Each term of \eqref{tree:direction} uses at most $t$ independent draws, since the first symbol and its shift use a single draw. Thus \eqref{tree:gram} and \eqref{tree:cycle} imply
+\begin{equation}\label{tree:four}
+ \begin{aligned}
+ \E X^2&\ge n^{-2}(4n)^{-t}\|R\|_2^2\ge2^{-5T}\|R\|_2^2,\\
+ \E X^4&\le ((4n)^t\E X^2)^2
+ \le16(4n)^{2t}n^{2t}\|R\|_2^4\le2^{23T}\|R\|_2^4 .
+ \end{aligned}
+\end{equation}
+
+\paragraph{Counting useful slots.}
+For $R\ne0$ put $y=X^2/\|R\|_2^2$, $M=2^{32T}$ and $\delta=2^{-8T}$. Call the slot successful for this residual if $\delta\le y\le M$. The polynomial
+\begin{equation}\label{tree:poly}
+ P=(y-y^2/M-\delta)/M
+\end{equation}
+is nonpositive outside this interval and at most $1/4$ inside. By \eqref{tree:four},
+$\E P\ge (2^{-5T}-2^{-9T}-2^{-8T})/M\ge2^{-40T}$.
+For $R=0$ declare success and put $P=1$. In either case $P\le\1_{\rm success}$.
+
+Set $K=2^{59T}QD$, $\gamma=1-2^{-40T-1}$ and let $c_l$ count successes in the first $l$ slots. The potential $2^{K-c_l}\gamma^{s-l}$ starts at
+\begin{equation}\label{tree:initial}
+ 2^K\gamma^s\le 2^{K-2^{60T-1}QD}\le2^{-K}<d^{-48U},
+\end{equation}
+by $(1-1/h)^h\le1/2$ for integers $h\ge2$ and \eqref{tree:scale}. While exposing slot $l$ freeze the residual at entry and use the conditional mean of
+\begin{equation}\label{tree:replace}
+ 2^{K-c_{l-1}}\gamma^{s-l}(1-P/2).
+\end{equation}
+Its initial expectation is at most the preceding potential. At slot end it dominates the actual new potential since $1-P/2\ge2^{-\1_{\rm success}}$. If the final potential is less than one, we have at least $K$ successes.
+
+\paragraph{Updating a residual.}
+Only after all symbols in the slot have been fixed, set $q_{gi,l}=0$ on failure or zero residual. Otherwise take the least integer $e\ge0$ with
+\begin{equation}\label{tree:step}
+ 2^e\ge4D,\qquad 2^{2e}\ge2^{96T}QD\|R\|_2^2 ,
+\end{equation}
+put $\alpha=2^{-e}$, set $q_{gi,l}=\alpha X$ and subtract $\alpha Xv_l$ from $R$. The step is at most
+$\min\{1/(4D),2^{-48T}/(\sqrt{QD}\|R\|_2)\}$
+and at least half this minimum. The upper success threshold gives $|q_{gi,l}|\le\ell(D)$. Since $\|v_l\|_2^2\le4D$,
+\begin{equation}\label{tree:decrease}
+ \|R-\alpha Xv_l\|_2^2\le\|R\|_2^2-\alpha X^2
+ \le (1-\alpha\delta)\|R\|_2^2.
+\end{equation}
+When the second term attains the minimum, divide the decrease of squared norms by the sum of norms. The norm drops by at least $2^{-56T}/(4\sqrt{QD})$. As it starts at most $2\sqrt D$, there are at most $8\cdot2^{56T}D\sqrt Q<K/2$ such successes. Unless the residual vanishes, at least $K/2$ other successes therefore multiply the squared norm by at most $1-1/(8D2^{8T})$ each. Its final value is at most $4D\,2^{-2^{51T-4}Q}\le d^{-24}$ by \eqref{tree:scale} and $D\le d$. This proves \eqref{tree:rep} once all final potentials are below one.
+
+\subsection{Choosing the words simultaneously}\label{tree:choice}
+
+Let $\rho$ denote the initial measure in the slots. For $y\in\Omega$ put $Z(y)=\sum_x\rho(x)K_0(y,x)$. For each sign, let $Y_i$ denote the contribution of slot $i$ to the signed sum $\pm Z(y)$. Each slot has mass at most $2^t$. By \eqref{tree:kernel}, weighted Cauchy--Schwarz within each slot and $\E\rho=B_*\nu$,
+\begin{equation}\label{tree:second}
+ |Y_i|\le 2^td,\qquad \sum_i\E Y_i=\pm B_*,\qquad
+ \sum_i\E Y_i^2\le 2^t B_*d .
+\end{equation}
+With $\lambda=1/(4\cdot2^td)$ include for this word and sign the conditional expectation of
+\begin{equation}\label{tree:kernel-test}
+ 2^{-\floor{\lambda W/5}}\prod_i(1+\lambda Y_i+\lambda^2Y_i^2).
+\end{equation}
+For $|u|\le1/4$, the exponential series gives $1+u+u^2\ge\exp(u)$. Thus a signed sum at least $W/5$ makes \eqref{tree:kernel-test} at least one. Initially the slots are independent. By \eqref{tree:second}, $1+u\le\exp(u)$ and \eqref{tree:mass}, the expectation is at most
+$2\exp(\lambda W(- (\ln 2)/5+5/256))\le2\exp(-\lambda W/10)$.
+Summed over words and signs this is at most
+\begin{equation}\label{tree:kernel-total}
+ 4|\Omega|\exp\bigl(-W/(40\cdot2^td)\bigr)<1/8 ,
+\end{equation}
+since $W\ge A_0$ and $2^{140T-t}Q^2/40>\ln(32d^{j+2})$ by \eqref{tree:scale} and $j\le\log n$.
+
+Include also the conditional expected number of equal corner pairs from distinct slots and of corners in $\Omega$. Corners within a slot differ at an anchor or the first interval symbol. Each corner is uniform off its anchors, independently of all other slots. Thus, on fixing a word to be matched, at most $n^{-(m-t)}$ is the probability of a match. The initial expectation is bounded by
+\begin{equation}\label{tree:collision}
+ (4B_*^2+2B_*|\Omega|)n^{-(m-t)}
+ \le6d^{j+4}n^{-(m-t)}<1/8
+\end{equation}
+by \eqref{tree:atoms}, \eqref{tree:mass} and \eqref{tree:space}.
+
+We must allow for targets whose source words are still unknown. Reserve $(|\Omega|+B_*)B_*$ credits of $d^{-48U}$ each. There are at most $|\Omega|+B_*$ source columns and at most $B_*$ receiving groups. The total reserve is at most $2d^{j+4-48U}<1/8$. At each group entrance replace one credit per target by its initial potential from \eqref{tree:initial}. Retain the actual final potentials of completed targets. For the active group use \eqref{tree:replace} within a slot and the actual potentials at its end.
+
+By \eqref{tree:kernel-total} and \eqref{tree:collision}, the sum of the two families of conditional tests, unused credits and representation potentials starts below $3/8$. Every substitution just described weakly decreases the sum. At each underlying symbol draw choose a symbol minimizing the sum, taking the first minimizer. Under the independent reference laws on the remaining draws the mean over the current symbol is the preceding conditional value. Hence the sum never increases. This argument requires no independence between targets. At the end all summands are nonnegative and the total is below one. We have \eqref{tree:rep}, distinct candidate corners outside $\Omega$ and $|Z(y)|<W/5$ for all $y\in\Omega$.
+
+Give $y\in\Omega$ weight $\mu(y)(W-Z(y))$, which lies in $[0,3/5]$ by \eqref{tree:atoms}. For every degree-$\le t$ function $f$, \eqref{tree:reproduce} yields
+\begin{equation}\label{tree:fractional}
+ \sum_{y\in\Omega}\mu(y)(W-Z(y))f(y)+\sum_x\rho(x)f(x)=W\E_\nu f.
+\end{equation}
+In particular the weights on $\Omega$ total the integer $W-B_*$.
+
+\subsection{Rounding one group}\label{tree:round}
+
+Process $\Omega$ first and then the continuous groups layer by layer, including those whose labels contain a zero. Use the compression of Section~\ref{tree:reference} on $\Omega$ in $[0,1]$, preserving all $d$ moments including mass. In a continuous group use $[-1/2,1/2]$, preserving $\sum_i x_iv_i$. By \eqref{tree:column} this preserves all global moments, including mass since each $F_i$ has mass zero even for empty $H$. At most $D_{\rm src}$ entries remain strictly interior in each group. Freeze these compressed positions as the baseline.
+
+Within one group independently round the interior variables to endpoints with unchanged means. Let $\Delta_i$ be their changes from the baseline. Test $Y=\sum_i b_i\Delta_i$ for each global moment and each slot of a compatible receiver. For moments use the actions $b_i=f_i(I,c)$ with bound $b_*=1$ on $\Omega$ and $b_*=2$ in continuous groups. For a receiving slot use $b_i=q_{gi,l}$, zero for an unassigned pair, with bound $b_*=\ell(D)$ from \eqref{tree:rep}.
+
+By Jensen's inequality, subtracting an independent copy inside $Y$ can only increase its $2Q$th moment in expectation. The resulting differences before multiplying by $b_i$ are independent, symmetric and bounded by one in absolute value, since both endpoints belong to an interval of length one. Only even exponents survive expansion. For $\sum_i j_i=Q$,
+\begin{equation}\label{tree:multinomial}
+ \frac{(2Q)!}{\prod_i(2j_i)!}\le (2Q)^Q\frac{Q!}{\prod_i j_i!},
+\end{equation}
+as $(2Q)!/Q!\le(2Q)^Q$ and $(2j_i)!\ge j_i!$. By \eqref{tree:multinomial} we obtain $\E Y^{2Q}\le(2Q\sum_i b_i^2)^Q\le(2QD_{\rm src}b_*^2)^Q$. Sum the conditional means of $(Y^2/(16QD_{\rm src}b_*^2))^Q$ over the tests. There are at most $d+B_*$ tests, so \eqref{tree:scale} and \eqref{tree:mass} bound the initial sum by $(d+B_*)8^{-Q}<1$. Choose endpoints of positive conditional probability minimizing this sum. Thus $|Y|\le4\sqrt{QD_{\rm src}}b_*$.
+
+On $\Omega$ the rounded mass minus $W-B_*$ is an integer $e$ with $|e|\le4\sqrt{Qd}$. If $e>0$, at least $e$ interior variables rounded upwards. Reverse any $e$ of these decisions. If $e<0$, reverse $-e$ downward decisions. Each reversal changes a test by at most $b_*$. Continuous groups require no reversal. With $\Delta_i$ now denoting the net changes from the compressed positions, mass is exact and
+\begin{equation}\label{tree:rounded}
+ \left|\sum_i b_i\Delta_i\right|\le8\sqrt{QD_{\rm src}}b_* .
+\end{equation}
+
+\subsection{Exact correction and transfer}\label{tree:correction}
+
+Start at \eqref{tree:fractional}, round $\Omega$ and transfer the resulting changes to the first root by the rule below. At entry to every layer, mass and all orders already corrected will be exact. The error on each other moment will be at most $d^{-4}$ times the number of preceding transfers, strictly less than one by \eqref{tree:mass}. This includes the effect of the current layer's coefficients. All later continuous slots still have half weights.
+
+At an internal depth round the layer and transfer. At the end of stage $k-1$ first round all leaves and then correct order $k$. A fixed order-$k$ moment sees at most $k2^{k-1}$ leaf groups, each of dimension $(n-1)D_k$. By \eqref{tree:rounded} its discrepancy has magnitude at most
+\begin{equation}\label{tree:quota}
+ 1+k2^{k-1}16\sqrt{(n-1)QD_k}\le U_k ,
+\end{equation}
+using $k2^{k-1}\le4^t$, $\sqrt{n-1}\le2^n$ and \eqref{tree:switches}.
+
+This discrepancy is integral. Each future continuous column has at least $k$ anchors and one exterior difference, hence vanishes through order $k$. For this argument only, put each such slot at either coefficient endpoint, so that all word weights become zero or one without changing these moments. For $|I|=k$ the uncentered threshold count is integral and so is its target $W\prod_{i\in I}(n-c_i)/n^k$, since $n^t\mid W$. Centering does not change the discrepancy because the lower orders are exact. For each $(I,c)$ of this order, switch the required number of integer slots with $H=I$, $\beta=c$. The action in \eqref{tree:anchors} changes just this moment at order $k$ by one in the chosen direction and leaves lower orders fixed. Bound \eqref{tree:quota} applies separately to each group, which uses only one of its two orientations.
+
+\paragraph{The transfer rule.}
+For integer slots record a switch as $\Delta_i=1$ or $-1$ according to its direction and no switch as zero. For other columns take only the changes of Section~\ref{tree:round}, including reversals. Simultaneously set all next-layer coefficients to
+\begin{equation}\label{tree:transfer}
+ x_{gl}=\sum_i\Delta_i q_{gi,l}.
+\end{equation}
+Neither compression moves nor inherited errors enter this sum. By Section~\ref{tree:assign} each receiver has at most $4^t$ continuous or first predecessor groups. At a stage boundary the additional integer group contributes at most $U_k$ switches and $D_k\le2D$. Thus \eqref{tree:ratio}, \eqref{tree:rep} and \eqref{tree:rounded} give
+\begin{equation}\label{tree:capacity}
+ \begin{aligned}
+ |x_{gl}|&\le\bigl(8\cdot4^t\sqrt{(n+1)QD}
+                 +2\cdot2^{12T}\sqrt{2QD}\bigr)\ell(D)\\
+ &\le(8\cdot4^t\sqrt{n+1}+3\cdot2^{12T})2^{-32T}<1/2 .
+ \end{aligned}
+\end{equation}
+Bound \eqref{tree:capacity} keeps every slot in its allowed interval.
+
+With exact representations, \eqref{tree:target} would cancel each source's new change to every transferred moment exactly once. For a fixed global moment a receiving group contributes through at most one component. By \eqref{tree:rep} and $|\Delta_i|\le1$, each source and receiver pair incurs error at most $d^{-12}$ even on a component whose target is zero. Although targets were prepared for all $|\Omega|$ columns, at most $d$ of them actually transfer changes, since only interior positions after compression can be rounded or reversed. All continuous and integer slots together number at most $B_*$. Thus each transfer adds at most
+\begin{equation}\label{tree:error}
+ (d+B_*)B_*d^{-12}\le d^{-4}
+\end{equation}
+per moment. The receiving columns vanish on all corrected orders, including order $k$ at a stage boundary. Together with \eqref{tree:error} this proves the entry assertion by induction, charging inherited error only once. At the last leaves we correct order $t$ and stop without another transfer. All occupied words are distinct, and all moments are exact. The core thus has the required $W$ rows.
+
+\subsection{Bit complexity and output}\label{tree:bits}
+
+Put $X_*=2+mS$. We describe the implementation to justify an absolute exponent in Proposition~\ref{prop:tree}. In its range, $n,n^t,d,Q,2^{140T},W\le X_*$. Compute $d$ by binomial recurrences and $b$ by finding the least integer with $2^bt\ge32nm$. Ceilings of square roots and the tests in \eqref{tree:step} use integer comparisons after squaring or clearing denominators. Enumerate supports by increasing combinations and then enumerate their labels. For instance the number of patterns through order $t$ is at most $(n/(n-1))^td\le 2^td\le d^2$. Patterns through order $2t$ therefore number at most $d^4$ by splitting. Generate the intervals with depth labels and compute the lists in \eqref{tree:group} and \eqref{tree:target} by scanning the moments. There are at most $B_*$ slots, $O(X_*^2)$ candidate sources by \eqref{tree:atoms}, and $O(X_*^3)$ source and receiving slot pairs. No enumeration up to $d^j$ or $d^U$ is required.
+
+\paragraph{Compression and reference denominators.}
+The prefix matrices preserving patterns through order $2t$ have entries zero or one. The other constraint matrices can be cleared by $R_0=n^t$ and have entries of magnitude at most $2R_0$ after clearing. In each fixed matrix express a dependent interior column in pivot columns and clear by the pivot minor to obtain $g$ in \eqref{tree:boundary}. At rank zero take a unit vector. All minors used have order $O(X_*^2)$ by the rank bounds. The factorial bound on determinants gives $O(X_*^4)$ bits per minor. Rational elimination with reduction has polynomial bit cost, since the entries in remaining blocks are ratios of bordered minors to pivot minors.
+
+At each boundary step take $b_0$ equal to the absolute value of the selected direction entry. Start the reference denominator at $2W$, multiply by $n$ at each extension and by $b_0$ at each boundary step. This clears all bounds as well. Just after an extension there are at most $n(d^2+2S)=O(X_*^3)$ positions. Hence $O(X_*^4)$ boundary steps over all prefixes yield a common denominator $D_\mu$ of $O(X_*^8)$ bits. As $K_0$ is integral and the initial corners have integer or half-integer weights, the weights in \eqref{tree:fractional} have denominator dividing $2D_\mu$.
+
+\paragraph{Choosing words.}
+A slot uses at most $2m$ underlying draws, each with $n$ choices. Combine occurrences of the same draw, including its cyclic shift, into a single function on $\Sigma$ before taking a conditional mean. For a fixed residual, expansion in \eqref{tree:poly} through fourth degree gives $O((2D)^4)$ products of coordinate functions. For \eqref{tree:kernel-test} there are at most $2^td$ terms per slot before squaring. Compute the conditional mean in each slot and multiply these scalar values across slots. For a collision multiply the coordinate probabilities for the specified pair. Unexposed symbols are always averaged under their independent reference laws.
+
+By \eqref{tree:decrease} we have $\|R\|_2\le2\sqrt D$, so in \eqref{tree:step} we may use the bounds
+\begin{equation}\label{tree:denom}
+ e\le E_0=48T+4+\ceil{\log d}+\ceil{\log Q},\qquad
+ G_l=R_0(2^{E_0}R_0^2)^l .
+\end{equation}
+Every target starts with denominator dividing $G_0$. If the residual at entry to slot $l$ has denominator dividing $G_{l-1}$, its inner product uses $R_0G_{l-1}$, and the coefficient uses $2^{E_0}R_0G_{l-1}$. The updated residual thus has denominator dividing $G_l$. Restart \eqref{tree:denom} for each group. All coefficients have common denominator $G_{B_*}$ of $O(X_*^2)$ bits. Inverse squared norms, when used, occur only in temporary expressions. Recompute conditional tests from the stored state at each choice. All scalar powers in the potentials have polynomially bounded exponents. Even written as arithmetic trees, the expressions have polynomially many leaves of polynomial bit length. At an internal node the maximum of numerator and denominator lengths is bounded by the sum of the two child bounds plus a constant. This controls the exact comparisons without carrying intermediate test values into subsequent groups.
+
+\paragraph{Rounding.}
+Set $D_*=2D_\mu G_{B_*}$ and start the common denominator $F$ at $D_*$. Multiply it by the chosen $b_0$ at each boundary step and extend the other coordinates to the same denominator. Finish all compressions of a layer before rounding. For each test from Section~\ref{tree:round} set $F'=FD_*$ and $Z_{i,a}=F'b_i\Delta_{i,a}\in\Z$ for the two possible endpoint changes indexed by $a$. For a free choice the upper endpoint probability is the compressed value minus the lower bound. Write the probabilities as $c_{i,a}/e_i$ with $e_i=F$ for free choices and $e_i=1$ for fixed choices. Beginning at $M_{0,k}=\1_{k=0}$ use, for $0\le k\le2Q$,
+\begin{equation}\label{tree:convolution}
+ M_{l,k}=\sum_{u=0}^k\binom ku M_{l-1,k-u}\sum_a c_{l,a}Z_{l,a}^u ,
+ \qquad 0^0=1 .
+\end{equation}
+The binomial formula identifies this with the $k$th raw moment of the sum of the first $l$ scaled terms multiplied by $\prod_{i\le l}e_i$. Absolute expansion bounds the magnitudes, allowing also for intermediate binomial coefficients, by
+\begin{equation}\label{tree:convolution-bound}
+ 2^{2Q}\Big(\prod_i e_i\Big)
+    \Big(1+\sum_i\max_a |Z_{i,a}|\Big)^{2Q}.
+\end{equation}
+Divide the last moment of order $2Q$ by $(\prod_i e_i)(F')^{2Q}$ and then by $(16QD_{\rm src}b_*^2)^Q$. Only the rational square of the scale is needed. With powers and binomial coefficients tabulated, \eqref{tree:convolution} takes $O(D_{\rm src}Q^2)$ integer operations per test and fixed prefix. These moments serve only to select endpoints. After reversals the sums in \eqref{tree:transfer} have denominator dividing $FD_*$. Thus multiply $F$ by $D_*$ only once per layer. With $O(X_*^2)$ further boundary steps and $O(X_*)$ layers we have $\log F=O(X_*^9)$, so \eqref{tree:convolution-bound} has polynomial bit length. Actual moments use denominator $R_0F$.
+
+\paragraph{Writing the array.}
+Output the occupied words of $\Omega$ and the selected corners. For the preliminary calculation of $J$ and \eqref{tree:core-size}, trial division suffices to factor $n$. At each prime-field step enumerate the exclusions of \eqref{tree:greedy} by subsets and nonzero coefficients, at most $M_p$ vectors in a space of size at most $pd$. Compute ranks, row bases and complementary bases by elimination. The size $J\le V$ needs only $O(m\log n)$ bits. When $S=W$ no coset is enumerated. Otherwise $J\le S$. Use the complementary bases to enumerate distinct representatives, and the row bases to enumerate all $J$ words per candidate coset. Reject cosets meeting the core. By Section~\ref{tree:core} we need inspect at most $W+(S-W)/J\le2S$ representatives to complete the array. These operations, the preceding exact arithmetic and sequential scans of the stored lists all have absolute polynomial cost in $X_*$. Writing the $mS\ceil{\log n}$ bits of entries and the header has the same bound. This proves Proposition~\ref{prop:tree}.\hfill$\square$
+
+\section{Prescribing the index with scalar orbits}\label{sec:orbit}
+
+We first construct arrays for a restricted set of indices. Here and in later calls, $m,t,S$ denote the length, strength and desired number of rows of the current array. Its index is $S/n^t$. Write $v_\ell$ for the exponent of a prime $\ell$ and put
+\[
+ h=h_n(t)=2^{\mathbf 1_{2\mid n}}
+    \prod_{\substack{\ell\mid n\\\ell\ \mathrm{prime}}}\ell^{v_\ell(t)}.
+\]
+Thus $h$ is the largest divisor of $2t$ supported on the primes dividing $n$. In particular $h\le 2t$.
+
+\begin{proposition}\label{prop:orbit}
+For integers $n\ge2$, $m\ge t\ge2$ and $S>0$, assume
+\begin{equation}\tag{O}\label{orbit:condition}
+ L\ge 2^{200T},\qquad n^t h\mid S,\qquad
+ S\ge m^{t-1/4},\qquad S^4\le V .
+\end{equation}
+A deterministic algorithm writes a simple strength-$t$ orthogonal array over $\Sigma$ with $m$ columns and exactly $S$ rows in $(mS)^{O(1)}$ bit operations, with absolute exponent.
+\end{proposition}
+
+Dividing a family of polynomials into equal orbits reduces the row count. Varying the field then gives many indices, all divisible by $h$. We will show that after division by $h$ their nonnegative integer combinations cover a whole interval extending to infinity. Encoding the row labels increases each index by a factor chosen from two coprime integers, which still permits the desired total. The restriction by $h$ is specific to this construction. For example, at $n=6$ and $t=4$ we have $h=8$, whereas the different orbit polynomial in \cite[Section~2]{six} gives a factor of four.
+
+\subsection{Indices from finite fields}
+
+We adapt the scalar orbit construction for six symbols \cite[Section~2]{six}. For a prime power $y$ coprime to $n$, let
+\[
+ e=\varphi(4n),\qquad z=y^e,\qquad q=z^2,\qquad
+ B=n(1+z),\qquad u=\frac{z-1}{n}.
+\]
+Here $\varphi$ is Euler's totient and $2\le e\le4n$. Since $\varphi(n)\mid e$, Euler's theorem gives $z\equiv1\bmod n$, even for even $y$ and odd $n$. When $n$ is even we also have $z\equiv1\bmod4$. In particular $u$ is a positive integer and $Bu=q-1$. Define the monic polynomial
+\begin{equation}\label{orbit:index}
+ P(y)=(1+z)\sum_{j=0}^{t-1}q^j
+     =\sum_{j=0}^{2t-1}z^j,\qquad
+ k=\deg P=e(2t-1)\le T .
+\end{equation}
+
+For every prime $\ell\mid n$ we have $v_\ell(P(y))=v_\ell(2t)$. To see this, write $G_a(x)=\sum_{j=0}^{a-1}x^j$ and use $G_{ab}(x)=G_a(x)G_b(x^a)$. Every power $x$ of $z$ is one modulo $\ell$, and modulo four if $\ell=2$. Thus $G_a(x)$ is a unit modulo $\ell$ when $\ell\nmid a$. For odd $\ell$, expansion at $x=1+c$ gives
+\[
+ G_\ell(1+c)=\ell+\sum_{j=2}^{\ell}\binom{\ell}{j}c^{j-1}
+       \equiv\ell\pmod{\ell^2}.
+\]
+The last term has at least two factors of $\ell$ because $\ell\mid c$. For $\ell=2$, $1+x\equiv2\bmod4$. Factoring off one prime at a time proves the assertion. Consequently
+\[
+ F(y)=P(y)/h\quad\text{is an integer coprime to }n .
+\]
+If $y$ is a power of a prime $\ell\nmid n$, then $P(y)\equiv1\bmod\ell$ and $\ell\nmid F(y)$ as well.
+
+Now require $q\ge m$. Choose $m$ distinct evaluation points in $\F_q$ and the subgroup $\Gamma$ of order $u$ in the cyclic group $\F_q^*$. Multiply nonzero polynomials of degree below $t$ by scalars in $\Gamma$. Each orbit has size $u$, since a nonzero coefficient determines the scalar. Choose one representative $f$ per orbit. For every column choose a balanced table from the $B$ cosets of $\Gamma$ to $\Sigma$, with each symbol occurring $B/n$ times. At a nonzero evaluation read off the table entry of its coset. Fill the zeros in column order with successive symbols of a label $v\in\Sigma^{t-1}$, using all labels. There are at most $t-1$ zeros. The use of separate symbols at exceptional positions is related to the filling rule of Harvey and Sahami \cite[Lemma~4 and Algorithm~1]{hs}. Here the omission of the zero polynomial and the passage to cosets give exactly
+\[
+ n^{t-1}\frac{q^t-1}{u}=n^tP(y)
+\]
+row identifiers $(f,v)$, including all unused label suffixes.
+
+For each fixed label the word is constant on a scalar orbit. For the distribution of a uniform identifier we can therefore restore all polynomials in each orbit. At any $t$ positions the evaluations run once through $\F_q^t\setminus\{0\}$ by interpolation. Conditional on the zero pattern at these positions, the remaining evaluations there are independent uniform nonzero elements, so the tables give independent uniform symbols. Even given the entire polynomial, the tested zeros use distinct indices of an independent uniform label. Their joint law is uniform and depends only on which tested positions are zero. Averaging proves strength $t$ for every choice of balanced tables. Words can still coincide at this stage.
+
+\subsection{An elementary concentration estimate}
+
+We need bounds uniform in $k$. For the recurrence principle see Green and Tao \cite[Lemmas~3.2 and~4.5]{gt}. We give the one-variable argument of \cite[Section~2]{six} with the constants used here. Write $\|x\|$ for distance to the nearest integer.
+
+\begin{lemma}\label{orbit:concentration}
+For $0<\rho\le1$ put $D_1(\rho)=128\rho^{-2}$. For an integer $k\ge2$ set
+\[
+ \sigma=\rho^2/8,\qquad E=D_{k-1}(\sigma),\qquad
+ D_k(\rho)=kE D_1(\sigma/E).
+\]
+Let $k\ge1$, $D=D_k(\rho)$, $Y\ge D$ an integer and $0<\eta\le1/D$.
+Suppose a real polynomial $f(y)=\alpha y^k+\cdots$ satisfies
+$\|f(y)\|\le\eta$ for at least $\rho Y$ integers $y\in[Y]$. Then some integer $1\le j\le D$ satisfies
+\[
+ \|j\alpha\|\le D\eta/Y^k .
+\]
+\end{lemma}
+\begin{proof}
+Call these integers good. Always $D\ge128\rho^{-2}$ by the recurrence. For $k=1$ there are at least $\rho Y-1\ge\rho Y/2$ gaps between consecutive good integers. Some gap $j$ is at most $2/\rho$. Then $\beta=\|j\alpha\|\le2\eta$, and $\beta=0$ suffices. Otherwise pick a residue class modulo $j$ with good fraction at least $\rho$ in $[Y]$. Its length $w$ is at least $Y/(2j)$. Its polynomial values modulo one lift to an arithmetic progression with step $\beta$ or $-\beta$. At most $w\beta+2$ integers lie within $\eta$ of its range, each within $\eta$ of at most $2\eta/\beta+1$ terms. Hence
+\[
+ \rho w\le(w\beta+2)(2\eta/\beta+1)
+        \le4\eta w+8\eta/\beta .
+\]
+Since $4\eta\le\rho/2$ and $w\ge\rho Y/4$, we get $\beta\le64\eta/(\rho^2Y)$.
+
+For $k\ge2$ there are at least $\rho^2Y^2/4=2\sigma Y^2$ pairs of good integers in increasing order. At least $\sigma Y$ positive differences $a$ occur in at least $\sigma Y$ pairs each, as there are fewer than $Y$ possible differences and each occurs at most $Y$ times. At the starting points of these pairs, $f(y+a)-f(y)$ is within $2\eta$ of an integer. Its leading coefficient in degree $k-1$ is $k\alpha a$. Since $Y\ge E$ and $2\eta\le1/E$, induction gives
+\[
+ \|j_a k\alpha a\|\le 2E\eta/Y^{k-1},\qquad 1\le j_a\le E .
+\]
+One value $j_0$ occurs for at least $\sigma Y/E$ differences. Apply the linear case to $j_0 k\alpha a$ as a function of $a\in[Y]$, with density $\sigma/E$ and tolerance $2E\eta/Y^{k-1}$. Indeed $D_1(\sigma/E)=D/(kE)\le Y$ and the tolerance is at most $kE/D$. The resulting multiplier $b\le D_1(\sigma/E)$ gives $j=bj_0 k\le D$ and
+$\|j\alpha\|\le 2E D_1(\sigma/E)\eta/Y^k\le D\eta/Y^k$.
+\end{proof}
+
+\subsection{Nonnegative combinations of the indices}
+
+Call a prime power $y$ admissible if $\gcd(y,n)=1$ and
+\begin{equation}\label{orbit:screen}
+ m\le q\le m^2,\qquad u^5\le m^3 .
+\end{equation}
+
+\begin{lemma}\label{orbit:positive}
+If $L\ge 2^{200T}$, every integer $b\ge m^{t-2/5}$ is a sum of values $F(y)$ at admissible prime powers, with repetitions allowed.
+\end{lemma}
+\begin{proof}
+With $e,k$ from \eqref{orbit:index}, set
+\[
+ X=\ceil{m^{1/(2e)}},\quad Y=XL^2,\quad \rho=1/(16L),\quad
+ D=D_k(\rho),\quad H=10^4 T .
+\]
+We first verify the numerical bounds
+\begin{equation}\label{orbit:slack}
+ \max\{D,L^3,10nt\}\le m^{1/H},\qquad
+ 10(6nt)^{2t}n^t(2t)\le m^{1/100}.
+\end{equation}
+For $0<a\le1$, the recurrence gives $D_i(a)\le(128/a)^{10^i}$. Indeed the bound for $i=1$ is immediate. At step $i\ge2$ the cubed factor $D_{i-1}(a^2/8)^3$ is at most $(128/a)^{6\cdot10^{i-1}}$ since $128/(a^2/8)\le(128/a)^2$. The remaining factor $128i(8/a^2)^2$ is at most $(128/a)^{4\cdot10^{i-1}}$. Hence $\log D\le 2^{4T}(11+\log L)$. Now $11+\log L\le\sqrt L$ and $H2^{4T}\le2^{20T}\le\sqrt L$, proving the first bound also for $L^3$ and $10nt$. The logarithm of the second left side is at most $20T^2\le L/100$.
+
+We have $D<X$, $X>n$ and $Y\le m^{1/(2e)+1/H}$, using $2L^2\le L^3$. In particular $\log Y\le L$. Let $\mathcal A$ be the list of primes in $[X,Y]$. To bound its size take $j=\floor{Y/2}$. In $\binom{2j}{j}$ each prime contributes a factor at most $2j$, since each summand $\floor{2j/\ell^a}-2\floor{j/\ell^a}$ in the exponent of a prime $\ell$ is zero or one and vanishes for $\ell^a>2j$. Comparing with $4^j/(2j+1)$ gives at least $Y/(4\log Y)$ primes up to $Y$ for the present range of $Y$. Deleting at most $X=Y/L^2$ leaves at least $2\rho Y$ primes.
+
+Choose $p_0\in\mathcal A$. Form a second list containing $p_0$ and, for every prime $\ell\le D$ with $\ell\nmid n$, the least power $y_\ell$ of $\ell$ at least $X$. Keep all these powers, even those beyond $Y$. Since $y_\ell<\ell X$, both lists satisfy
+\[
+ X\le y\le m^{1/(2e)+2/H},\qquad
+ m\le q\le m^{1+4e/H}\le m^2,\qquad
+ u\le m^{1/2+2e/H}\le m^{3/5}.
+\]
+In particular all entries are admissible. The geometric sum in \eqref{orbit:index} gives
+\[
+ P(y)\le4y^k\le4m^{t-1/2+2k/H}\le m^{t-9/20},
+\]
+as $2k/H\le 1/5000$ and $4\le m^{1/100}$.
+
+Set $M=F(p_0)>1$, using $P(p_0)\ge X^k\ge m^{t-1/2}$ and $h\le 2t$. Choose either list with probability $1/2$ and then an entry uniformly in that list. Write $W=F(y)$ for the resulting positive integer. For $1\le a<M$ put $o=M/\gcd(a,M)$ and $\eta=1/(16D)$. We claim that
+\begin{equation}\label{orbit:escape}
+ \Pr\bigl(\|aW/M\|>\eta\bigr)\ge1/(4D).
+\end{equation}
+
+If $o>D$, consider the real polynomial $aP(y)/P(p_0)$. If it comes within $\eta$ of an integer at $\rho Y$ or more integers of $[Y]$, monicity and Lemma~\ref{orbit:concentration} imply
+\[
+ \|ja/P(p_0)\|\le 1/(16Y^k)<1/P(p_0)
+\]
+for some $1\le j\le D$, since $P(p_0)\le4Y^k$. This forces $P(p_0)\mid ja$, hence $M\mid ja$ and $o\mid j$, a contradiction. On the prime list the phase equals $aF(y)/M$, so at least half that list gives the required separation.
+
+If $o\le D$, choose a prime $\ell\mid o$. Since $\gcd(M,n)=1$, our second list contains $y_\ell$. We have $\ell\nmid F(y_\ell)$, so $aF(y_\ell)/M$ is nonintegral with distance at least $1/o>\eta$ from the nearest integer. The second list has at most $D+1\le 2D$ entries. This proves \eqref{orbit:escape} in both cases.
+
+Take a step of size zero with probability $1/2$ and otherwise a step of size $W$. The positive step $F(p_0)=M$ remains an option even though it is zero modulo $M$. For the character of frequency $a$ the mean multiplier $\phi_a=(1+\E\exp(2\pi\mathrm i aW/M))/2$ satisfies
+\[
+ |\phi_a|^2\le\frac{1+\E\cos(2\pi aW/M)}{2}
+        \le 1-\eta^2/D .
+\]
+Here $1-\cos(2\pi x)\ge8\|x\|^2$ by concavity of sine on $[0,\pi/2]$. After $s=\ceil{1024D^3\ln(2M)}$ independent steps,
+\[
+ |\phi_a|^s\le\exp(-s\eta^2/(2D))\le(2M)^{-2}.
+\]
+The average of the $M$ characters evaluated at an integer is one on multiples of $M$ and zero elsewhere, by the geometric sum. Applying this identity to the sum of steps minus any desired residue gives probability at least $(1-(M-1)(2M)^{-2})/M>0$ for that residue.
+
+Since $\ln(2M)\le3tL$ and $3072tL+1\le L^3$, \eqref{orbit:slack} gives $s\le D^3L^3\le m^{4/H}\le m^{1/100}$. Thus the ordinary sum attaining the residue of $b$ is at most $m^{t-9/20+1/100}=m^{t-11/25}<b$. Drop its zero steps and add copies of $M$ to reach $b$.
+\end{proof}
+
+\subsection{Labels, distinctness and bit cost}
+
+\begin{proof}[Proof of Proposition~\ref{prop:orbit}]
+Let $P_1,P_2$ be the least powers of two and three, respectively, at least $\max(n,2t)$. Write $A_i=P_i^t$. Then $P_i\le6nt$ and $A_1,A_2$ are coprime. For $b_0=\ceil{m^{t-2/5}}$ we have
+\[
+ (A_1+A_2)b_0+A_1A_2\le5(6nt)^{2t}m^{t-2/5}
+     \le \frac{m^{t-1/4}}{n^t h}\le\frac{S}{n^t h}
+\]
+by \eqref{orbit:slack}, $h\le2t$ and \eqref{orbit:condition}. Subtract $(A_1+A_2)b_0$ from the integer on the right. The remainder is at least $A_1A_2$, so we can match its residue modulo $A_2$ with fewer than $A_2$ copies of $A_1$ and use copies of $A_2$ for the rest. This gives $S/(n^th)=A_1b_1+A_2b_2$ with $b_i\ge b_0$. By Lemma~\ref{orbit:positive}, expanding each $b_i$ and multiplying back by $h$ expresses the target index $S/n^t$ as a sum of denominations
+\begin{equation}\label{orbit:coin}
+                 P_i^tP(y),\qquad i\in\{1,2\},\qquad y\text{ admissible}.
+\end{equation}
+
+\paragraph{Finding the sum.}
+Enumerate prime powers $2\le y\le m^2$ coprime to $n$, retaining only those passing \eqref{orbit:screen}. Compute the two positive integers in \eqref{orbit:coin} for each survivor and discard any larger than $S/n^t$. Starting at zero, mark attainable sums in increasing order up to $S/n^t$ by adding each allowed denomination to every marked sum within range. Store one predecessor at first discovery. Positivity proves correctness by induction, with unlimited reuse. Neither $D$ nor any phase from the proof of Lemma~\ref{orbit:positive} is needed by the algorithm. Only after tracing predecessors back from the target do we enumerate coefficient tuples. Each occurrence in the sum will have its own tables and translation.
+
+\paragraph{Encoding the label.}
+For one occurrence use the orbit identifiers $(f,v)$ above and set $p=P_i$. Fix an injection $\iota:\Sigma\to\F_p$. For every $(f,v)$ use all seeds $\xi\in\F_p^t$. At $2t$ fixed distinct field points evaluate
+\[
+  \sum_{j=0}^{t-1}\xi_{j+1}X^j+
+  \sum_{j=0}^{t-2}\iota(v_{j+1})X^{t+j}.
+\]
+Encode each value injectively in $\ceil{\log_n p}$ symbols. Repeat the resulting string $t+1$ times and pad with zeros to length $m$. This fits since $2t(t+1)\ceil{\log_n p}\le(10nt)^3\le m$ by \eqref{orbit:slack}. Add this mask to the base word coordinatewise modulo $n$.
+
+Conditional on $f,v$, a uniform seed gives independent uniform values at any $t$ distinct evaluation points by interpolation. A test of $t$ physical positions reads values from at most $t$ distinct evaluation points, possibly using several digits or copies of the same value. Its joint mask distribution is therefore fixed independently of $f,v$. Adding such a mask to the uniform projection of the base word preserves uniformity. The new index is exactly $P_i^tP(y)$. For a fixed $f$, different pairs $(v,\xi)$ give distinct polynomials of degree below $2t$, hence distinct evaluation strings. The masks differ in at least $t+1$ positions, whereas the base words can differ only at the at most $t-1$ zeros of $f$. Thus the masked words for this $f$ are distinct.
+
+\paragraph{Choosing the tables.}
+Choose the balanced tables independently and uniformly in each column of each occurrence. In a single occurrence, two different representatives $f,g$ have at most $2(t-1)$ positions where either vanishes. Equality of two nonzero cosets requires $f-cg$ to vanish for some $c\in\Gamma$. Each such polynomial is nonzero since the representatives belong to different orbits. At least $m-(u+2)(t-1)\ge3m/4$ positions therefore read two distinct entries, using $u\le m^{3/5}$ and $10nt\le m^{1/H}$.
+
+In a uniform balanced table of $B$ entries with $n\mid B$, conditional on one entry the second has at most $B/n$ remaining copies of any prescribed symbol. Thus for any prescribed difference modulo $n$ the probability is at most
+\begin{equation}\label{orbit:tables}
+       \frac{B}{n(B-1)}\le n^{-11/12}\qquad(B\ge32),
+\end{equation}
+since $32/31\le2^{1/12}$. Here $B=n(1+\sqrt q)\ge32$. Conditional on the row identifiers the masks are fixed, so independent columns bound the probability of a collision by $n^{-11m/16}$.
+
+Finally give each occurrence an independent uniform translation in $(\Z/n\Z)^m$, common to all its rows. This preserves the tests and makes the collision probability between different occurrences $1/V$, even given all the tables. Over all $S$ row identifiers the expected number of colliding pairs is at most
+\[
+ S^2(n^{-m}+n^{-11m/16})\le n^{-m/2}+n^{-3m/16}<1 ,
+\]
+using $S^4\le V$.
+
+Determine the table entries and translation symbols one at a time. For each possible next symbol of positive conditional probability, compute the conditional expected number of collisions. In a given column, use the fixed table entries and draw any remaining requests without replacement from the remaining symbol counts in each table. Two requests for the same entry read one symbol. A translation shared by the two rows cancels, and unassigned translations of different occurrences are independent uniform symbols. These rules give the exact probability of equality in the column. Multiply across independent columns and add over pairs. The current expectation is the weighted average of the next values, so choosing a minimum keeps it below one. At the end it is an integer and hence zero. The union has the desired strength and size.
+
+\paragraph{Bit operations.}
+Use fixed enumeration orders to resolve all choices. We have $n^t\le S$ and $t\le m$. Trial division suffices for the factorizations, totient and prime power tests. Even before screening, $y^{2e}$ needs only $O(n\log m)$ bits. For survivors, $q\le m^2$ and $P_i\le6nt$, so the indices use $O(t\log(mS))$ bits. The reachability table has at most $1+S$ entries. Every field used in the construction has order at most $\max(m^2,6nt)$. We use the elementary facts that finite fields of prime power order exist and that their multiplicative groups are cyclic. For a field of order $a^j$ with $a$ prime, enumerate monic degree-$j$ polynomials over $\F_a$ and test divisibility by monic polynomials of degrees at most $\floor{j/2}$ and at least one. This finds an irreducible modulus in time polynomial in the field order. Trying elements and listing powers finds a generator, hence the subgroup and the cosets, within the same type of bound.
+
+For each selected occurrence we can now use
+\[
+ q^t=1+nuP(y)\le1+nmS ,
+\]
+since its denomination does not exceed $S/n^t$. Thus it is affordable to enumerate all coefficient tuples and keep one polynomial per orbit, for example by requiring the first nonzero coefficient to be the chosen representative of its coset. Seeds and labels can be enumerated within the $S$ final identifiers. There are at most $S$ occurrences and at most $m(B+1)$ table and translation positions per occurrence, with $B<q\le m^2$.
+
+For one pair and column there are at most two table requests and two translation symbols. A common denominator for all assignments is given by the product of falling factorials for the distinct outstanding requests in each table and a factor $n$ per independent translation symbol. It is bounded by a fixed power of $mS$. Enumerating these assignments gives each probability exactly. Recomputing the expectation for each candidate from the current fixed entries requires only $O(S^2m\log(mS))$ bits per integer even with products of denominators. There are polynomially many candidates, pairs and columns. Straightforward integer arithmetic and sequential scans therefore give the asserted worst-case bit bound with absolute exponent.
+\end{proof}
+
+\section{Removing the index restriction}\label{sec:seed}
+
+Throughout the sparse constructions let $p$ be the least prime greater than $\max(7,n)$. Then $11\le p\le U$ by Bertrand's postulate. We work with a target $S$ divisible by $n^t$ and satisfying $S^4\le V$. The factor $h=h_n(t)$ in Proposition~\ref{prop:orbit} is at most $2t$. Its prime factors all divide $n$.
+
+\begin{lemma}[Changing the residue]\label{lem:combine}
+Suppose $L\ge2^{200Ut}$. Given a simple array of strength $t$ on $m$ columns with $M$ rows and $\gcd(M/n^t,h)=1$, choose the unique $0\le c<h$ with $S-cM\equiv0\bmod{hn^t}$. If $S-cM\ge m^{t-1/4}$, we can obtain $S$ rows using $c$ translated copies of the given array and one application of Proposition~\ref{prop:orbit}. Apart from producing the given array, the bit cost is $(mS)^{O(1)}$.
+\end{lemma}
+\begin{proof}
+Solvability follows after dividing the congruence by $n^t$. The remaining size still satisfies the fourth-power bound. Construct this part first. Each time we append a copy, every pair of an old and a new word excludes just one translation vector modulo $n$. There are at most $S^2<V$ such vectors, so testing the first $S^2+1$ translations in lexicographic order suffices. Each translation preserves balance. For $c=0$ we can omit the extra array altogether.
+\end{proof}
+
+\paragraph{A mask for short labels.}
+We give a common way of making a label visible without changing the required projections. Suppose that for fixed polynomial $f$ the unmasked rows vary in at most $a$ positions and there are at most $p^t$ labels. Encode each label injectively as $v\in\F_p^t$. Complete $2t$ unit columns to a $2t$ by $3t$ matrix $[I\ P]$ over $\F_p$ in which every $t$ columns are independent. At each step the number of forbidden linear combinations is at most
+\[
+ \sum_{i<t}\binom{3t}i(p-1)^i\le 8^t p^{t-1}<p^{2t}.
+\]
+For each $z\in\F_p^{2t}$ use the word $(z,zP+v)$. Write each of its symbols as a string of $\ceil{\log_n p}\le4$ symbols from $\Sigma$ by an injection. The length bound follows from $p=11$ for $n\le7$ and $p\le2n$ otherwise. Repeat the string $a+1$ times and pad with zeros to length $m$, assuming $12t(a+1)\le m$. Add the resulting mask coordinatewise modulo $n$.
+
+For uniform $z$ and fixed $f,v$, a test of $t$ physical positions reads at most $t$ distinct code symbols, jointly uniform on their field alphabet. Copying and encoding may create dependencies, but the resulting joint law is independent of $f,v$. Thus adding the mask preserves strength. Two different pairs $(z,v)$ differ in at least $a+1$ mask positions by the systematic form and repetition. At fixed $f$ the unmasked strings can differ in only $a$ positions, so the final strings are distinct.
+
+\begin{lemma}[Auxiliary sizes]\label{lem:ample}
+If $L\ge2^{200Ut}$ and $S\ge2^{U^2t}m^t$, then under the divisibility and fourth-power conditions of this section there is a deterministic construction of a simple array of size $S$ in $(mS)^{O(1)}$ bit operations, with absolute exponent.
+\end{lemma}
+\begin{proof}
+Take the least power $q$ of $p^{\varphi(n)}$ at least $m$. Then $n\mid q-1$ and $q\le p^n m$. At $m$ distinct field points evaluate all monic polynomials of degree $t$. In each column use a balanced map on the nonzero values. Fill the zeros from left to right with successive entries of a label in $\Sigma^t$, using all labels. This is the filling construction of \cite[Lemma 4]{hs}, with exceptional value $-x^t$ for the lower-degree part at $x$. The $t$ evaluations on any tested positions are independent uniform field elements by interpolation. Conditional on the entire polynomial, the zeros tested use distinct label entries, independently uniform. Conditional just on the zero pattern in the test, the nonzero evaluations are independently uniform on $\F_q^*$. This proves strength $t$.
+
+Apply the mask above with $a=t$. The length hypothesis follows from the bound on $L$. The resulting size satisfies
+\[
+ M=n^t q^t p^{2t}\le 2^{U^2t/2}m^t,\qquad
+ M/n^t=q^t p^{2t},
+\]
+since $\log n+(n+2)\log p\le U^2/2$. The index is coprime to $h$. For two distinct polynomials, at least $m-3t\ge3m/4$ positions have distinct nonzero evaluations. Independently choosing balanced maps makes the probability of equal outputs after masking in each such position at most $(q-1)/(n(q-2))\le n^{-11/12}$. This follows by exposing two different entries without replacement, allowing for their fixed mask difference. The expected number of pairs agreeing on all these positions is at most $M^2n^{-11m/16}<1$, using $M\le S$ and $S^4\le V$. Fix the maps by the conditional expectation procedure of Section~\ref{sec:orbit}. The mask construction and all table choices have absolute polynomial cost since $p^{2t},q^t\le M\le S$. Finally $2tM\le S/2$ and $S/2\ge m^{t-1/4}$. Apply Lemma~\ref{lem:combine}.
+\end{proof}
+
+\subsection{The base of the recursion}
+\begin{lemma}\label{lem:seed}
+Suppose $t=2$, $L\ge 2^{1000Ut}$ and $S\ge m^{t-\delta_t}$. Under the divisibility and fourth-power conditions of this section the same output and cost guarantees hold.
+\end{lemma}
+\begin{proof}
+For odd $n$, $h=1$ so Proposition~\ref{prop:orbit} applies. For even $n$ we have $h=4$. We construct a simple array with odd index and $M\le m^{17/10}$ rows. Since $S-3m^{17/10}\ge m^{7/4}$, at most three translated copies suffice in Lemma~\ref{lem:combine}. The number of copies depends on the target residue. For example, when $n=2$ and $S\equiv8\bmod16$ we need two.
+
+For $n=2$ take the smallest power $q$ of five at least $m$. Use the binary block in the proof of Proposition~\ref{prop:smalltwo}, with $2(q+1)\le10m+2$ rows and odd index $(q+1)/2$. The normalized matrix has $2q+1$ available columns. The expected collision count for $m$ of them is at most $4(q+1)^2 2^{-m}<1$. Thus the column selection there applies to this single block, independently of the representation of the target size by prime powers.
+
+For even $n\ge4$ we adapt the two-root construction of \cite[Section 3]{six}. Put
+\[
+ G=\floor{L/6},\qquad g=2^G,\qquad w=\ceil{m/g}.
+\]
+Take the least power $q$ of $p^{\varphi(8n^2)}$ at least $w$. Then $8n^2\mid q-1$ and
+\[
+ g^5\le w\le q\le 2p^{8n^2}m/g\le g^6 .
+\]
+Indeed $m<2^{6(G+1)}$ and $G\ge2^{400U}$, so $7+8n^2\log p\le G$. Partition the nonzero field elements into opposite pairs and designate one element of each pair positive and the other negative. There are $F=(q-1)/2$ of each.
+
+\paragraph{Components indexed by the derivative.}
+For $c\in\F_q$ we want tables $T_c(a,b)\in\Sigma^g$, $(a,b)\in\Sigma^2$. Take $T_0$ to be the constant word of $b$. For negative $c$ each coordinate must be a permutation of $b$ alone. For positive $c$ each coordinate must be a permutation of $a$ at fixed $b$. The pooled tables must give $q$ copies of each pattern on any two columns.
+
+At two positions $i<j$ the required change relative to perfectly balanced nonzero tables is $E(u,v)=1-n\1_{u=v}$. Write $\delta_d$ for the unit mass at $d$. By zero row and column sums,
+\[
+ E=\sum_{d,e\in\Sigma\setminus\{0\}}E(d,e)
+          (\delta_d-\delta_0)\otimes(\delta_e-\delta_0).
+\]
+This requires at most $D_*=2n^2\binom g2$ signed unit changes across all pairs. Let $D'$ be the number actually used. Each change is made in a separate positive component, whatever its sign. For a positive unit take $s\notin\{0,e\}$. The ordered pairs below are the values at $a=0,1$.
+\[
+\begin{array}{c|cccc}
+ b&i\text{ before}&i\text{ after}&j&\text{other columns}\\ \hline
+ 0&(0,d)&(d,0)&(e,s)&(0,1)\\
+ 1&(d,0)&(0,d)&(0,s)&(0,1)
+\end{array}
+\]
+Complete each column at each fixed $b$ to a permutation, keeping the completion unchanged, and use identity permutations for other $b$. The changes at $i,j$ have common first factor $\delta_d-\delta_0$ and second factors $\delta_e-\delta_s$ and $\delta_s-\delta_0$. On all other column pairs the total change is zero. Reverse this operation for a negative unit.
+
+Let $B$ be the least multiple of $4n^2$ at least $g^{7/4}$ and put $B'=F-D'B$. We have $B'\ge B$ since $(D_*+1)B\le4n^2g^4\le F$. The four sizes $B,B',F,q-1$ are multiples of $4n^2$, each between $g^{7/4}$ and $g^6$. Their fourth powers are at most $n^g$ by $24G\le g$. Thus Proposition~\ref{prop:orbit} supplies arrays of these sizes on $g$ columns, using $G\ge2^{400U}$. Translate the first to include zero. For each unit change use $B$ positive components, all copies of the table before the operation, translated once by each row of the first array. Each fixed label then gives uniform pairs over the translations, so the block contributes $B$ per pattern. Perform the change only at the zero translation. For the remaining $B'$ positive and $F$ negative components use the corresponding translation arrays on the constant words of $a$ and $b$, respectively. These translations preserve the required permutations. The nonzero components contribute $q-1+E(u,v)$ at the tested pair. Adding $T_0$ gives $q$.
+
+\paragraph{Joining groups.}
+Use $w$ groups of $g$ positions, truncating the last. Choose distinct field points $x_i$ for the groups. For every monic quadratic $f$ and label $(a,b)$, a nonzero $f(x_i)$ selects a row of the $(q-1)$-row array by a bijection for this group. At a root use $T_{f'(x_i)}(a,b)$.
+
+In a single group $(f(x_i),f'(x_i))$ is uniform by invertibility in the two lower coefficients. Both branches give uniform pairs after averaging. In two groups the evaluations are independent. Given $f$, a single tested root gives a uniform symbol. At two distinct roots the derivatives are opposite nonzero elements. The negative output is a permutation of $b$, and for each $b$ the positive output is uniform over $a$. Thus given $f$ the joint law is a product, with each factor depending only on its evaluation. Averaging over both evaluations gives uniformity.
+
+Apply the mask with label $(a,b)$ and with the variation bound $2g$, since only root groups can change at fixed $f$. It occupies at most $24(2g+1)\le m$ positions. The size is
+\[
+ M=n^2q^2p^4\le16n^2p^{16n^2+4}m^{5/3}\le m^{17/10},
+\]
+where $g>m^{1/6}/2$ and $4+2\log n+(16n^2+4)\log p\le L/30$. Its index is odd. Distinct quadratics have different nonzero evaluations in at least $w-5$ groups. Inspect only the first position of each such group, which survives truncation. Randomize the bijections for the nonzero evaluations independently. As each first column is balanced, the expected count of pairs agreeing on the inspected positions is at most $M^2 n^{-11(w-5)/12}<1$, by $w\ge g^5$ and $\log M\le 17(L+1)/10$. Fix these bijections by conditional expectation, leaving the derivative tables unchanged. This gives the required array. The four auxiliary arrays, the $q\le g^6\le m$ tables in the even nonbinary case, the masks and the collision computations all have bit costs bounded by absolute powers of $mS$. In the binary case $q<5m$ and the column probabilities are ratios of binomial coefficients with $O(q)$ bits.
+\end{proof}
+
+\section{Recursion on the strength by local polynomial coefficients}\label{sec:jet}
+
+A polynomial of degree $t$ can have several roots among the points used
+to index groups of columns. The sum of their multiplicities is at most
+$t$. This gives a way to use smaller arrays at the roots. If the sum
+is exactly $t$ and there is more than one root, at least one multiplicity
+is at most $\floor{t/2}$. A saving in the size of just that array will
+suffice. A single root of multiplicity $t$ requires a separate argument.
+We use the local coefficient construction of the six-symbol case
+\cite{six}, using a common prime for the indices of the local
+tables. We correct the joint counts at the last coefficient by
+integer changes supported on the tested columns.
+
+\begin{proposition}\label{prop:jet}
+Suppose $n^t\mid S$, $L\ge 2^{1000Ut}$, $S\ge m^{t-\delta_t}$ and
+$S^4\le V$. A deterministic algorithm constructs a simple array over
+$\Sigma$ with $m$ columns, strength $t$ and exactly $S$ rows in
+$(mS)^{O(1)}$ bit operations, with an absolute exponent.
+\end{proposition}
+
+\begin{proof}
+We induct on $t$. Lemma~\ref{lem:seed} treats $t=2$. Let $t\ge3$.
+Our first goal is a simple array whose index is coprime to $h=h_n(t)$
+and whose size allows up to $h-1$ copies in Lemma~\ref{lem:combine}.
+Intermediate tables may have repeated rows. Sampling a row of a table
+always means sampling its row number uniformly. All translations of
+words use coordinatewise addition modulo $n$.
+
+\paragraph{Grouping the columns.}
+Use the auxiliary prime $p$ fixed above, so $n<p\le U$. Put
+\[
+ G=\floor{L/(100t)},\qquad g=2^G,\qquad w=\ceil{m/g},\qquad
+ \eta=\delta_{\floor{t/2}},\qquad \Delta=\varphi(n^t).
+\]
+Let $q$ be the least power of $p^\Delta$ at least $w$. Euler's theorem
+gives $n^t\mid q-1$. We use the bounds
+\begin{align}
+ G&\ge L/(200t)\ge 2^{900Ut},\label{jet:scales}\\
+ g^{100t-1}&\le w\le q\le 2p^\Delta m/g\le g^{102t}.\nonumber
+\end{align}
+Indeed $200t\le 2^{100Ut}$ and
+$100tG\le\log m<L+1\le100t(G+1)$. Also
+$100t+2+\Delta\log p\le G$ by $\Delta\le n^t$ and $p\le U$.
+Partition the $m$ columns into $w$ successive groups of size $g$,
+truncating the last if necessary. Choose distinct points
+$x_1,\ldots,x_w$ of $\F_q$, one per group. We form the local tables
+at full length $g$ and restrict their output in the last group.
+
+We check the local length and size hypotheses once.
+For $1\le i\le\floor{t/2}$ we have $G\ge 2^{1000Ui}$.
+For either length $g$ or $g-t$ the floor of its logarithm is at least
+$G-1\ge2^{200Ut}$. Moreover,
+\[
+ 4\log(nq)\le4(\log n+102tG)<g-t,
+\]
+since $G\ge2^{900Ut}$ and $g=2^G$. Thus any local size at most $nq$
+passes the fourth-power test even at length $g-t$.
+
+\paragraph{A common set of labels.}
+For $1\le i<t$ prepare a table of strength $i$ on $g$ columns with
+$K_i=n^i p^{a_i}$ rows. Take $a_1=0$ and use the $n$ constant words.
+For $2\le i\le\floor{t/2}$ take the least integer $a_i\ge0$ with
+$K_i\ge g^{i-\delta_i}$ and use the induction hypothesis. For
+$\floor{t/2}<i<t$ take the least integer $a_i\ge0$ with
+$K_i\ge 2^{4U^2t}g^i$ and apply Lemma~\ref{lem:ample}. These calls
+meet the length and divisibility requirements. Their sizes satisfy
+\[
+ K_i\le p\,2^{4U^2t}g^i\le g^{2t}<q,\qquad
+ K_i\le p\,g^{i-\delta_i}\quad(2\le i\le\floor{t/2}),
+\]
+by \eqref{jet:scales} and $n^i\le g^{i-\delta_i}$ for $i\ge2$ in
+this range. Hence the fourth-power tests hold as well.
+
+Over all lists of parts $1\le i_1,\ldots,i_s<t$ with sum at
+most $t$, including the empty list, put
+\[
+ A=\max\sum_{\nu=1}^s a_{i_\nu},\qquad K=n^t p^A,\qquad k=K_{t-1}.
+\]
+Each product $\prod_\nu K_{i_\nu}$ divides $K$, since the sum of the parts
+is at most $t$ and the sum of their exponents of $p$ is at most $A$. In particular
+$nk\mid K$. We claim that
+\begin{equation}\label{jet:pool}
+ K\le g^{t-\eta}2^{6U^2t^2}.
+\end{equation}
+For a list with sum below $t$ the product of the powers $g^{i_\nu}$
+is at most $g^{t-1}$. In a list with sum $t$ some part is at most
+$\floor{t/2}$. For this part the bound for $p^{a_i}$ saves a factor
+$g^{\delta_i}\ge g^\eta$, or a full factor $g$ for $i=1$. The
+remaining multiplier is at most $n^t(p\,2^{4U^2t})^t\le 2^{6U^2t^2}$,
+proving \eqref{jet:pool}.
+
+\paragraph{The last two multiplicities.}
+We construct $nq$ tables $D_{c,e}$ indexed by
+$(c,e)\in\F_q\times\Sigma$. Each table has $k$ rows, $g$ columns
+and strength $t-1$. Stacking all of them must give strength $t$.
+At $c=0$ use $n$ copies of the prepared strength-$(t-1)$ table $D$
+of size $k$, and denote their stack by $W$. For each $H\subseteq[g]$
+of size $t$, write $W_H(b)$ for the number of rows projecting to
+$b\in\Sigma^H$. The deficit
+$E_H(b)=nk/n^t-W_H(b)$ is integral since $n^{t-1}\mid k$.
+It sums to zero along each axis, by strength $t-1$. Denoting a unit
+mass at a symbol $a$ by $\mathbf e_a$, we obtain
+\begin{equation}\label{jet:trade}
+ E_H=\sum_{b\in(\Sigma\setminus\{0\})^H}E_H(b)
+ \bigotimes_{i\in H}(\mathbf e_{b_i}-\mathbf e_0).
+\end{equation}
+The two sides agree on cells with no zero coordinates. Both have line
+sums zero, so induction on the number of zero coordinates proves
+equality everywhere. Splitting each coefficient into signed units
+requires a total of
+\[
+ D_*:=\sum_H\sum_{b\in(\Sigma\setminus\{0\})^H}|E_H(b)|
+ \le nk\binom gt(n-1)^t\le g^{3t}
+\]
+changes, using $k\le p\,2^{4U^2t}g^{t-1}$ and \eqref{jet:scales}.
+
+For each signed unit on $H$ prepare a separate table of size $k$
+on which the change can be made. Let $R$ be the least multiple of
+$n^{t-1}$ at least $2^{U^2t}g^{t-1}$. Apply Lemma~\ref{lem:ample}
+at strength $t-1$ to obtain $R$ rows on the $g-t$ columns outside
+$H$. Translate to include the zero word, and take the product with
+all $n^t$ words on $H$. Append $k-n^tR$ rows of strength $t-1$ on
+all $g$ columns, again by Lemma~\ref{lem:ample}. Indeed $t-1$ is
+in the larger range of parts, so
+\[
+ \frac{n^tR}{k}
+ \le \frac{n^t 2^{U^2t+1}g^{t-1}}{2^{4U^2t}g^{t-1}}
+ \le 2^{1+t\log n-3U^2t}<\tfrac12 .
+\]
+The remaining size is divisible by $n^{t-1}$ and at least
+$2^{U^2(t-1)}g^{t-1}$. Both sizes are at most $k$.
+The resulting table has strength $t-1$ and contains all words zero
+outside $H$. Thus we can add the signed unit tensor in \eqref{jet:trade}
+to the row counts after tensoring it with the point mass at the
+zero word outside $H$.
+Its negative entries remove available rows, and its positive entries
+may create repetitions. Summing over even one coordinate of $H$
+annihilates the tensor. Hence the change preserves strength $t-1$
+and affects only the prescribed $t$-set among tests of size $t$.
+
+Let $B$ be the least multiple of $n^t$ at least $2^{U^2t}g^t$.
+Partition the $n(q-1)$ slots with $c\ne0$ into $D_*$ blocks of $B$
+slots and one block of $B'=n(q-1)-D_*B$ slots. We have $n^t\mid B'$
+and $B'\ge B$, since $(D_*+1)B\le(g^{3t}+1)g^{2t}\le q-1$ by
+\eqref{jet:scales}. Lemma~\ref{lem:ample} supplies strength-$t$
+translation tables of sizes $B,B'$ and $q-1$ on $g$ columns.
+All three sizes lie between $2^{U^2t}g^t$ and $nq$ and are multiples
+of $n^t$. Arrange for the first table to contain the zero word.
+
+Give each signed unit its own block of $B$ slots. Fill these slots
+with translates of its prepared table, one for each row of the
+size-$B$ translation table. In the final block translate $D$ by the
+size-$B'$ table. Before the changes, each block has strength $t$,
+since every fixed row of its underlying table is translated by the
+entire list. Make each change only in one slot with zero translation
+in its block. The resulting increments on each $H$ sum to $E_H$,
+which corrects exactly the deficit of $W$. This proves both required
+properties of the tables $D_{c,e}$. We reserve the size-$(q-1)$
+translation table, denoted by $P_0$, for use at nonzero coefficients.
+
+\paragraph{Rows and their projections.}
+Run through all monic degree-$t$ polynomials $f\in\F_q[X]$ and all
+labels in $[K]$. Write
+\[
+ f(x_j+Z)=\sum_{\ell=0}^t c_{j,\ell}Z^\ell,\qquad
+ r_j=\min\{\ell:c_{j,\ell}\ne0\}.
+\]
+Thus $r_j$ is the multiplicity at $x_j$, with $\sum_j r_j\le t$.
+For fixed $f$ use the following rules. Subtract one from a uniform label in $[K]$ and
+extract successive remainders in the indicated radices in group
+order, discarding the unused quotient. Add one to a remainder when the corresponding row list starts at one. Divisibility by their product
+gives independent uniform indices, with one explicit reuse below. Fix this assignment
+before choosing the group bijections below.
+\begin{enumerate}
+\item If $r_j=0$, use $c_{j,0}$ to select a row of $P_0$ via a
+bijection $\sigma_j:\F_q^*\to[q-1]$ specific to this group.
+\item If $1\le r_j<t-1$, take a uniform row of the size-$K_{r_j}$
+table, subject to the sharing rule below. Translate it by the row
+of $P_0$ indexed by $c_{j,r_j}$ under a fixed bijection
+$\F_q^*\to[q-1]$ chosen separately from the $\sigma_j$.
+\item If $r_j\ge t-1$, use a uniform pair $(e,i)\in\Sigma\times[k]$
+and take row $i$ of $D_{c_{j,t-1},e}$. Such a group is unique since
+$2(t-1)>t$. At most one other group can have a root, necessarily
+simple. In that group use the constant word with value $e$ in the
+second rule, keeping the prescribed translation.
+\end{enumerate}
+Without the third rule the product of the required radices divides
+$K$ by the definition of $A$ and the bound on $\sum_j r_j$. With the third
+rule only $nk$ choices are used, including the shared symbol, and
+$nk\mid K$. In particular the case $r_j=t$ uses $D_{0,e}$.
+
+Fix $t$ physical columns, with $s_j>0$ of them in each group visited,
+so $\sum_j s_j=t$ over these groups. First fix $f$ and average over
+the label. The test distribution factors over the visited groups.
+To see this for the only possible dependence, suppose both groups
+sharing $e$ are visited. The group of multiplicity $t-1$ contains at
+most $t-1$ tested positions. Its projection is uniform for every fixed $e$ by
+averaging over $i$, while the other group's output is fixed given
+$e$. Averaging over $e$ now gives the product of the two marginals.
+When just one is visited, its marginal still uses a uniform $e$
+whether shared or not.
+
+Each marginal so obtained depends only on the prefix
+\begin{equation}\label{jet:prefix}
+ (c_{j,0},\ldots,c_{j,s_j-1}).
+\end{equation}
+If $s_j\le r_j$ and $s_j<t$, the marginal is uniform by the strength
+of the local table. If $r_j<s_j$ and $r_j<t-1$, the first nonzero
+coefficient and its position are visible in \eqref{jet:prefix}.
+In the remaining case $s_j=t$ and $r_j\ge t-1$, the prefix includes
+$c_{j,t-1}$, which may be zero.
+
+As $f$ varies uniformly, these prefixes are independent and uniform.
+This is finite-field Hermite interpolation in local coefficients
+\cite[Proposition~5.1(i)]{SK}, \cite[Lemma~13 and Proposition~14]{VG}. Indeed two monic polynomials giving the same prefixes
+have difference of degree below $t$ divisible by
+$\prod_j(X-x_j)^{s_j}$ of degree $t$. They coincide, and both the
+domain and the space of prefix lists have size $q^t$. No factorial
+needs to be invertible. We may therefore average the marginals
+separately. Conditional on the position of a first nonzero coefficient
+visible at an index below $t-1$, its value is uniform on $\F_q^*$.
+Direct selection from $P_0$ or translation by a uniform row of $P_0$
+then gives a uniform projection. A zero prefix of length below $t$
+already does so. For a full test within a group, conditional on the
+first $t-1$ coefficients being zero, we must average over \emph{all}
+$q$ values of $c_{j,t-1}$, including zero. The stack of the $D_{c,e}$
+has exactly the strength needed for this average. We have proved
+strength $t$ for the $q^tK$ row numbers for every choice of the
+bijections $\sigma_j$.
+
+\paragraph{Separating labels and seeds.}
+Inject the $K$ labels into $\F_p^b$ as vectors $v$, with
+\[
+ b=\ceil{\log_p K},\qquad
+ u=t\ceil{\log_p(100ptG)},\qquad \ell=b+u .
+\]
+By \eqref{jet:scales} and \eqref{jet:pool}, $b\le2tG$ and
+$u\le2tG$, so $\ell\le4tG$. Starting with the $u$ unit columns,
+extend to a matrix $[I_u\ P]$ of length $\ell$ with every $t$
+columns independent. At a step exclude all combinations of at most
+$t-1$ previous columns. The number excluded is at most
+\[
+ \sum_{i<t}\binom{\ell}{i}(p-1)^i
+ \le (1+p\ell)^t < (100ptG)^t\le p^u.
+\]
+For each base row run through all $z\in\F_p^u$ and form
+$(z,zP+v)$. Encode each entry injectively in $\ceil{\log_n p}\le4$
+symbols, repeat the entire encoding $tg+1$ times and pad with zeros
+to length $m$. This fits since
+$4\ell(tg+1)\le16tG(tg+1)\le g^{100t}\le m$.
+Add the resulting word to the base row.
+
+For fixed $f,v$, any $t$ tested positions involve at most $t$ distinct
+entries of the field vector. Those entries are jointly uniform
+under $z$ by column independence, even with the fixed shift by $v$.
+Repeated positions of the encoding need not be independent. Their
+joint mask distribution is the same for every $f,v$, which preserves
+the uniform test distribution after addition. Distinct pairs $(v,z)$
+give distinct field vectors since the first $u$ coordinates recover
+$z$. Their masks differ in at least $tg+1$ positions. For a fixed
+$f$ the base row can vary with its label only in groups at roots,
+a total of at most $tg$ positions. Hence rows for the same $f$
+are now distinct.
+
+\paragraph{Size and index.}
+The number of row indices and the index of this array are
+\[
+ M=q^tKp^u,\qquad M/n^t=q^t p^{A+u}.
+\]
+The latter is a power of $p$ and thus coprime to $h$, all of whose
+prime factors divide $n$. From $q\le2p^\Delta m/g$,
+\eqref{jet:pool} and $p^u\le(100p^2tG)^t$ we have
+\begin{align}
+ \log(M/m^t)
+ &\le -\eta G+t(1+\Delta\log p)+6U^2t^2+t\log(100p^2tG)
+ \nonumber\\
+ &\le -\eta G/2\le -4\delta_t\log m.\label{jet:saving}
+\end{align}
+Indeed the positive terms sum to at most $2^{10Ut}\sqrt G$,
+using $\Delta\le n^t$, $p\le U$ and $\log G\le\sqrt G$.
+This is at most $\eta G/2$ since $\sqrt G\ge2^{450Ut}$ and
+$\eta\ge2^{-25t}$. Finally $\log m\le201tG$ and
+$\eta/\delta_t\ge2^{25t}\ge1608t$. As
+$m^{3\delta_t}\ge4t$ by the bound on $L$, \eqref{jet:saving} gives
+$2tM\le S/2$.
+
+\paragraph{Separating polynomials.}
+For distinct $f,f'$ at least $w-3t$ groups have unequal nonzero
+evaluations, by the root counts of $f,f'$ and their difference.
+For each pair of row indices with distinct polynomials count a bad
+event if the final words agree at the first physical position in
+\emph{every} such group. This position exists even in the truncated
+group. Equality of the entire words implies the bad event.
+Choose only the bijections $\sigma_j$ independently and uniformly,
+keeping the positive-multiplicity translations, the $D_{c,e}$,
+the label assignments and the masks fixed. In each such group
+two distinct row numbers of $P_0$ are drawn without replacement.
+After the first is drawn the fixed masks prescribe the needed
+symbol on the second. Balance bounds the probability by
+\[
+ \frac{q-1}{n(q-2)}\le n^{-11/12},
+\]
+since $1+1/(q-2)\le 2^{1/12}$ by \eqref{jet:scales}. Thus the
+expected number of bad events is at most
+$M^2 n^{-11(w-3t)/12}<1$. Indeed $2\log M\le2t\log m\le402t^2G$
+and $w\ge g^{100t-1}$.
+
+Expose the bijections one entry at a time, choosing an unused row
+number minimizing the conditional expected count. Recompute a pair's
+probability in each tested group by counting ordered assignments
+from the remaining row numbers to its still unassigned arguments,
+of which there are at most two. Assigned arguments keep their
+values. Multiply these fractions across groups and sum over pairs.
+The minimum is at most the preceding conditional expectation, since
+the latter is the average over the choices. At the end the count is
+an integer below one. The resulting $M$ rows are distinct.
+
+Now $h\le2t$ and $S-cM\ge S/2\ge m^{t-1/4}$ for $0\le c<h$,
+using $\delta_t\le1/8$ and $m^{1/8}\ge2$. Since $n^t\mid S$ and
+$\gcd(M/n^t,h)=1$, choose $c$ in this range with
+$hn^t\mid S-cM$, taking zero if $h=1$. The length condition of
+Proposition~\ref{prop:orbit} holds and $(S-cM)^4\le S^4\le V$.
+That proposition supplies the remainder. By Lemma~\ref{lem:combine}
+we can place the $c$ copies by disjoint translations, obtaining
+exactly $S$ rows.
+
+\paragraph{Worst-case bit cost.}
+Use the parameters of the current call throughout this accounting.
+At every node $m^t\le mS$ and $n^t\le S$. Within this recursion the length condition
+is checked by comparing $\floor{\log L}$ to $1000Ut$.
+For the size tests use integer powers, for example
+$S^{2^{50t}}\ge m^{t2^{50t}-1}$, with $2^{50t}\le S^{50}$ and
+$t2^{50t}\le S^{51}$.
+All choices may be made in a fixed enumeration order, breaking ties
+by the first index.
+
+At a node with $t\ge3$ the local construction satisfies
+\[
+ q^t,K,p^u\le M\le S,\qquad g^{3t}\le m,\qquad \Delta\le n^t\le S.
+\]
+Compute $\Delta$ by trial division, and multiply by $p^\Delta$ only
+until reaching $q$. An irreducible defining polynomial can be found
+by testing monic candidates by trial division, at cost polynomial
+in the field size. Thus one can enumerate the polynomials, compute
+their expansions and enumerate the labels and seeds. Compute $A$
+by maximizing the exponent sum for each total up to $t$, appending
+one part at a time. The greedy matrix search enumerates at most
+$p^u$ candidates and the displayed short combinations per column.
+There are at most $g^t n^t$ pairs of a set $H$ and a cell.
+Each of the at most $g^{3t}$ changes uses $2^t\le S$ signed corners,
+and the table stack has $nqk$ rows. All calls to
+Lemma~\ref{lem:ample} and Proposition~\ref{prop:orbit} use their own
+size bounds and make no calls back to this induction. Their number
+and input and output sizes are bounded by absolute polynomials in
+$mS$. In the conditional averages the denominator per pair per
+group is at most $q^2$. Direct common denominators use
+$O(M^2w\log q)$ bits, with at most $O(\log M)$ extra numerator bits.
+Recomputing from the current assignments for every trial keeps these
+bounds independent of the number of decisions. Even full sequential
+table scans and elementary integer arithmetic give an absolute
+polynomial cost. At strength two use the separate bounds of
+Lemma~\ref{lem:seed}.
+
+For each $2\le i\le\floor{t/2}$ construct the recursive table just
+once at this node and reuse it. Its column count is $g\le m$ and
+its row count is $K_i\le g^{2t}\le m\le S$. Each descent reduces the strength
+to at most half its previous value. Thus the total number of nodes is at most
+$(t+1)^{1+\ceil{\log t}}\le m$, the last inequality following from
+the lower bound on $L$. The work at each node outside the recursive
+calls is bounded by a fixed power of the root value of $mS$, uniformly in the node.
+Summing these bounds proves the asserted absolute bit complexity.
+\end{proof}
+
+\section{A uniform choice of construction}\label{sec:join}
+
+\begin{proof}[Proof of Theorem~\ref{th:all}]
+Test first whether $L\ge 2^{1000T}$. If so, test
+\[
+ S^{2^{50t}}\ge m^{t2^{50t}-1},\qquad S^4\le V .
+\]
+When all three tests pass, use Proposition~\ref{prop:jet}. Otherwise use Proposition~\ref{prop:tree}. We verify its hypotheses whenever it is called on a promised input.
+
+At the longer lengths $L\ge 2^{1000T}$ we have $r\ge2^{512U}$ and $\delta_t L\ge t\log t$. Hence $d\ge(m/t)^t\ge m^{t-\delta_t}$, so either promise gives the required lower bound for the sparse branch. If $S^4>V$, take $b,Q,A_0$ as in Proposition~\ref{prop:tree}. Since $b\le2L$, $\log d\le bt$ and $Q\le32TL$, we have
+\[
+ 4\log A_0\le560T+8Lt+8\log(32TL)<2^L\le m .
+\]
+The strict inequality follows already from $t\le T\le L$ and $L\ge32$. Thus $S>A_0$.
+
+At shorter lengths we must have $S\ge C_n^td$. If $r<2^{512U}$ this would give $S>n^m$, which is impossible. Moreover
+\[
+ Q\le16T(L+6+\ceil{\log n})\le2^{1010T},
+ \qquad A_0\le2^{2160T}d\le C_n^td .
+\]
+In both cases $n^t\mid S$ and $0<S\le V/2$ as required.
+
+We never need to form $C_n$. The length test uses the bit length of $m$. The powers in the next test are feasible since $2^{50t}\le S^{50}$ and $t2^{50t}-1\le S^{51}$. Both branches therefore have absolute polynomial bit cost in $mS$. If $N>S$, enumerate all $V<2N$ words and discard the constructed set. This leaves precisely $n^{m-t}-S/n^t=N/n^t$ copies of each pattern, at absolute polynomial cost in $mN$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+Fix $n$ and take $K_n\ge n^2B_n$ from Lemma~\ref{lem:arith}. For all sufficiently large $m$, Proposition~\ref{prop:smalltwo} applies if $S^4\le V$, since $S/n^2\ge B_n m$. Take the complement as above when necessary. Otherwise $S>V^{1/4}>C_n^2d$ for sufficiently large $m$, as $d$ is quadratic in $m$. Use Theorem~\ref{th:all}. Increase $K_n$ to exceed $n^m/(2m)$ for the finitely many remaining lengths. The algorithm uses just the fourth-power comparison to choose its branch. It does not require $K_n$ as input.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section*{Verification and disclosure}
+Local Lean checks cover selected steps of the integer representation argument given the analytic input, frequency identities at strength two, a geometric sum identity and a valuation calculation under explicit hypotheses. These checks do not verify the full constructions, the analytic input, deterministic selection or the total bit bounds. Calculations for six symbols alone do not certify the general alphabet case.
+
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript.
+
+\small
+\begin{thebibliography}{10}\setlength{\itemsep}{2pt}
+\bibitem{del} W. de Launey.
+\href{https://doi.org/10.1016/S0166-218X(99)00229-2}{On the asymptotic existence of partial complex Hadamard matrices and related combinatorial objects}.
+Discrete Appl. Math. 102 (2000), 37--45.
+\bibitem{gt} B. Green and T. Tao.
+\href{https://doi.org/10.4007/annals.2012.175.2.2}{The quantitative behaviour of polynomial orbits on nilmanifolds}.
+Ann. of Math. 175 (2012), 465--540.
+\href{https://arxiv.org/pdf/0709.3562v6}{Authors' version, arXiv:0709.3562v6}.
+See also the \href{https://annals.math.princeton.edu/2014/179-3/p08}{erratum}.
+\bibitem{hs} N. Harvey and A. Sahami.
+\href{https://doi.org/10.1145/3618260.3649642}{Explicit orthogonal arrays and universal hashing with arbitrary parameters}.
+STOC 2024, 1259--1267.
+\href{https://arxiv.org/pdf/2405.08787v1}{Author version}.
+\bibitem{ik} Y. J. Ionin and H. Kharaghani.
+\href{https://doi.org/10.1002/jcd.10038}{New families of strongly regular graphs}.
+J. Combin. Des. 11 (2003), 208--217.
+\href{https://www.cs.uleth.ca/~hadi/research/IoninKharaghani.pdf}{Author version}.
+\bibitem{klp} G. Kuperberg, S. Lovett and R. Peled.
+\href{https://doi.org/10.1007/s00039-017-0416-9}{Probabilistic existence of regular combinatorial structures}.
+Geom. Funct. Anal. 27 (2017), 919--972.
+\href{https://arxiv.org/pdf/1302.4295v3}{Author version}.
+\bibitem{sin} P. Sin.
+\href{https://doi.org/10.13001/ELA.2025.9615}{The Smith normal form of Hadamard matrices from Paley's second construction}.
+Electron. J. Linear Algebra 41 (2025), 480--483.
+\href{https://people.clas.ufl.edu/sin/files/paley-hadamard.pdf}{Author version}.
+\bibitem{SK} M. M. Skriganov.
+\href{https://www.mathnet.ru/eng/aa932}{Coding theory and uniform distributions}.
+St. Petersburg Math. J. 13 (2002), 301--337.
+\href{https://arxiv.org/pdf/math/9909163v1}{Author's version, arXiv:math/9909163v1}.
+\bibitem{sz} B. Szab\'o.
+\href{https://doi.org/10.1112/blms.12990}{On the existence of products of primes in arithmetic progressions}.
+Bull. Lond. Math. Soc. 56 (2024), 1227--1243.
+\bibitem{VG} P. O. Vontobel and A. Ganesan.
+\href{https://doi.org/10.1007/s10623-006-9019-4}{On universally decodable matrices for space--time coding}.
+Des. Codes Cryptogr. 41 (2006), 325--342.
+\href{https://arxiv.org/pdf/cs/0601075v2}{Authors' version, arXiv:cs/0601075v2}.
+\bibitem{ww} B. Wei and T. D. Wooley.
+\href{https://doi.org/10.1112/plms/pdv048}{On sums of powers of almost equal primes}.
+Proc. Lond. Math. Soc. 111 (2015), 1130--1162.
+\href{https://arxiv.org/pdf/1409.3450v2}{Author version}.
+\bibitem{base} J. Zhang.
+\href{https://github.com/ypp6rc46vr-commits/orthogonal-arrays-and-stateless-hashing/blob/201022c5/arrays.tex}{Orthogonal arrays of prescribed size with distinct and separated rows}.
+Research preprint, 2026.
+\bibitem{six} J. Zhang.
+Simple orthogonal arrays of prescribed size over six symbols.
+Companion manuscript, version 4, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,16 @@
+AllV125.admissible (n μ q δ W J b s R : ℤ) (w : n * μ - δ * (q - 1) = 2 * n * W) (a : b = n * μ - n * J - δ * q)
+  (c : s = n * J - δ) (e : R ∣ W - J) : R ∣ b - s ∧ b + δ * q + (s + δ) = n * μ ∧ n ∣ s + δ
+'AllV125.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllV125.balance {n : ℕ} (c d : Fin n) (q : Fin n → ℚ) :
+  ∑ i, ((q i + if c = i then 1 else 0) + if d = i then 1 else 0) = ∑ i, q i + 2
+'AllV125.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllV125.binaryBalance (pp pm mp mm h : ℤ) (total : pp + pm + mp + mm = h) (a : pp + pm = mp + mm)
+  (b : pp + mp = pm + mm) (dot : pp + mm = pm + mp) : 4 * pp = h ∧ 4 * pm = h ∧ 4 * mp = h ∧ 4 * mm = h
+'AllV125.binaryBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+AllV125.falling (K Q j : ℕ) (h : K ≤ Q) (x : j ≤ K) (y : j < Q) : ↑(K - j) / ↑(Q - j) ≤ ↑K / ↑Q
+'AllV125.falling' depends on axioms: [propext, Classical.choice, Quot.sound]
+General125.factor {z : ℕ} (hz : 1 < z) (t : ℕ) : General125.coin z t * (z - 1) = z ^ (2 * t) - 1
+'General125.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+General125.valuation {p z t : ℕ} [hp : Fact (Nat.Prime p)] (hz : 1 < z) (ht : 0 < t) (h : p ∣ z - 1)
+  (h4 : p = 2 → 4 ∣ z - 1) : padicValNat p (General125.coin z t) = padicValNat p (2 * t)
+'General125.valuation' depends on axioms: [propext, Classical.choice, Quot.sound]

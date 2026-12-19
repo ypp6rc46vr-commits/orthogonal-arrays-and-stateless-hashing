@@ -30,7 +30,11 @@ The sentence “the derivative is one” in [the original text](https://github.c
 
    For six symbols the sufficient size threshold is linear in the dimension of the marginal tests, up to a factor exponential in the strength. The algorithm constructs the whole array with the prescribed number of distinct rows. It does not guarantee extra separation or fast access to a single row.
 
-Each source is self-contained. Run pdfLaTeX three times on the corresponding file to resolve references.
+5. **Prescribing the size of a simple orthogonal array over an arbitrary common alphabet** · [English PDF](papers/common-alphabet-arrays/en/main.pdf) · [LaTeX](papers/common-alphabet-arrays/en/main.tex) · [Reading notes](papers/common-alphabet-arrays/en/READING_NOTE_v02.md) · [Proof scope](papers/common-alphabet-arrays/) · [Lean ZIP](papers/common-alphabet-arrays/lean-source.zip)
+
+   The construction works with any common alphabet, including composite sizes, under two-sided size and divisibility conditions. For strength two the sufficient size threshold is linear in the number of columns for each fixed alphabet.
+
+Each source is self-contained. Run pdfLaTeX three times for English papers or XeLaTeX three times for Chinese translations to resolve references.
 
 ## What Lean checks for the two original papers
 
