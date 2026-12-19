@@ -22,7 +22,7 @@ The sentence “the derivative is one” in [the original text](https://github.c
 
    Constructions of independent hash values on any prescribed set of up to $t$ inputs. The paper distinguishes the support of the distribution from uniform sampling over distinct functions and accounts separately for initialization, queries and random bits.
 
-3. **Uniform stateless hashing and differences between functions** · [English PDF](papers/uniform-hashing/en/main.pdf) · [LaTeX](papers/uniform-hashing/en/main.tex) · [Proof scope](papers/uniform-hashing/) · [Lean ZIP](papers/uniform-hashing/lean-source.zip)
+3. **Uniform stateless hashing and differences between functions** · [English PDF](papers/uniform-hashing/en/main.pdf) · [LaTeX](papers/uniform-hashing/en/main.tex) · [Proof scope](papers/uniform-hashing/) · [Lean ZIP](papers/uniform-hashing/lean-source.zip) · [Clarifications](papers/uniform-hashing/CLARIFICATIONS_v02.md) · [Reading notes](papers/uniform-hashing/READING_NOTE_v02.md)
 
    The first construction samples uniformly from distinct functions and supports exact independence with compact storage and worst-case linear query time in the independence parameter. Two separate constructions address the difference distribution of each fixed pair of functions.
 

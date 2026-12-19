@@ -2,6 +2,8 @@
 
 Jiming Zhang · English preprint, version 2 · [PDF](en/main.pdf) · [LaTeX](en/main.tex) · [Checksums](SHA256SUMS)
 
+Read the paper with the [clarifications](CLARIFICATIONS_v02.md) and [section-by-section notes](READING_NOTE_v02.md). The PDF, source and theorem statements are unchanged. The difference estimates compare distinct functions **within** each respective family. Theorem 11 gives a lower bound of $1-B_d$ on the fraction of differing inputs, which need not be uniformly bounded away from zero.
+
 For m inputs, n symbols and independence parameter t, let s = n + m/t. Theorem 1 combines uniform sampling over distinct functions with exact t-independence, O(t log s) stored bits and expected random bits, expected O(t) + polylog(m+n) initialization time and worst-case O(t) stateless evaluation.
 
 Theorems 10 and 11 concern two other constructions. They control the frequencies of prescribed differences for each fixed pair of distinct indices, for six symbols and for growing alphabets respectively, under the parameter restrictions in the paper. These guarantees do not all belong to a single family.
