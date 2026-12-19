@@ -1,0 +1,5 @@
+Stride125.step (s k K d : ℝ) (h : 2 * K = k * (k + 1)) : 2 * s + k * (k - 1) / 2 - k ^ 2 - (2 * s - K + d) = -d
+'Stride125.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stride125.density (M d B P R : ℝ) (p : 0 < M) (n : 0 < d) (H : 2 * B ≤ P) (D : d ≤ P) (size : M ≤ R * d)
+  (cover : 2 * R * P - (2 * R - 1) * B ≤ M) (pos : 0 ≤ B) : False
+'Stride125.density' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -38,6 +38,10 @@ The sentence “the derivative is one” in [the original text](https://github.c
 
    A single family combines exact independence with a bound on each XOR frequency for every pair of distinct indices. Queries use the prepared state. This is different from the cyclic differences in the uniform hashing paper.
 
+7. **Prescribing the index of simple six-symbol orthogonal arrays at growing strength** · [English PDF](papers/growing-strength/en/main.pdf) · [LaTeX](papers/growing-strength/en/main.tex) · [Proof scope](papers/growing-strength/) · [Lean ZIP](papers/growing-strength/lean-source.zip)
+
+   Two sufficient conditions trade off the required row count against divisibility of the index. For strengths divisible by neither four nor nine, one condition covers all indices in its stated size range.
+
 Each source is self-contained. Run pdfLaTeX three times for English papers or XeLaTeX three times for Chinese translations to resolve references.
 
 ## What Lean checks for the two original papers

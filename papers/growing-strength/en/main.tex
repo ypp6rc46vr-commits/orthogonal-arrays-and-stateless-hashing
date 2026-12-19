@@ -1,0 +1,791 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor,needspace}
+\definecolor{ink}{HTML}{134F60}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Prescribing the index of simple six-symbol orthogonal arrays at growing strength},pdfauthor={Jiming Zhang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\raggedbottom
+\title{Prescribing the index of simple six-symbol\\orthogonal arrays at growing strength}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct orthogonal arrays on six symbols with a prescribed number of distinct rows. Write $m$ for the number of columns and $t$ for the strength. If neither four nor nine divides $t$, we can prescribe every multiple of $6^t$ sufficiently far from both zero and $6^m$. The required distance from these endpoints is $m^{t-1+o(1)}$ when $\log m/(t^3\log(2t))$ tends to infinity. We give explicit thresholds and an index divisibility condition covering the remaining strengths. The algorithm writes the whole array deterministically in time polynomial in the output size with absolute exponent. We combine a bound on sums of polynomial values at primes with corrections that cancel marginal discrepancies across several blocks of rows.
+\end{abstract}
+
+\section{Which row counts are available?}
+
+Let $m\ge t\ge2$ be integers. A strength-$t$ orthogonal array on $\Sigma=\{0,1,\ldots,5\}$ is a list of words of length $m$ in which every pattern on every $t$ coordinates occurs equally often. The common count $\lambda$ is the \emph{index}, so the number of rows is $N=6^t\lambda$. The array is \emph{simple} if all words are distinct. A simple array gives a uniform sample space for $m$ six-valued variables. Each set of $t$ variables is independent, and the list of their values over all $m$ coordinates distinguishes all outcomes. Prescribing $N$ fixes the probability of each outcome.
+
+Consider a familiar construction from polynomials of degree below $t$ over a field of size $q\equiv1\bmod6$. Evaluate at $m$ distinct field points, so $q\ge m$. This counting example takes $c=1$, without the larger multiplier required later for the construction. Delete the zero polynomial, group the remaining polynomials into orbits of a scalar subgroup of index six and fill the exceptional coordinates with auxiliary symbols. Using each of the six cosets as a symbol and all $6^{t-1}$ labels for the zero positions of each orbit representative gives index (see Section~\ref{sec:orbit-count})
+\[
+ G_t(q)=1+q+\cdots+q^{t-1}.
+\]
+For $t=6$ this is divisible by six at every permitted $q$. Adding blocks of this form will never give an index congruent to one modulo six. Also, all the auxiliary labels of a nonzero constant polynomial give the same word before any further separation. We address these two obstructions together.
+
+\paragraph{Parameters.}
+All logarithms denoted by $\log$ are binary. For integers $m\ge t\ge2$ put
+\[
+ \begin{aligned}
+ L&=\lfloor\log m\rfloor,& H&=\lceil\log(L+8)\rceil,&a_t&=\lceil\log(2t)\rceil,\\
+ E&=2^{16}(t^3a_t+t^2H^2),&h_t&=2^{v_2(t)}3^{v_3(t)},&
+ h'_t&=h_t/\gcd(t,6).
+ \end{aligned}
+\]
+Here $v_p(t)$ denotes the exponent of $p$ in $t$. Complementing a simple array gives another simple array, with index $6^{m-t}-\lambda$. We therefore measure the distance $S$ of $N$ from the nearer endpoint.
+
+\Needspace{10\baselineskip}
+\begin{theorem}\label{prop:orbit-supply}
+Let $m\ge t\ge2$ and $0<N<6^m$ be integers with $6^t\mid N$, and
+write $S=\min(N,6^m-N)$. Suppose $L\ge 2^{56}t^3a_t$.
+Consider the two conditions
+\begin{align*}
+ \mathrm{(O)}\quad &h_t\mid S/6^t, &
+ S&\ge 2^{5E}m^{t-1},\\
+ \mathrm{(R)}\quad &h'_t\mid S/6^t, &
+ S&\ge 2^{20E}m^{t-1}.
+\end{align*}
+Under either condition a single deterministic algorithm writes a simple strength-$t$ array
+of $N$ rows and $m$ columns over $\Sigma$ in $(mN)^{O(1)}$ bit
+operations, with absolute exponent.
+\end{theorem}
+
+For example, at $t=6$ the first condition requires an index divisible
+by six. The second permits every index meeting its size condition.
+At $t=12$ the two divisors are twelve and two. These are sufficient
+conditions. In particular the second construction does not rule out
+odd indices at strength twelve. Both thresholds are $m^{t-1+o(1)}$
+if $L/(t^3a_t)\to\infty$. Indeed $t^3a_t=o(L)$ then, and
+$t^2H^2/L=O(L^{-1/3}(\log L)^2)=o(1)$. We retain the explicit factors
+at the stated length threshold.
+
+Thus (R) covers every index in its size range if $4\nmid t$ and $9\nmid t$. Indeed $h'_t=1$ exactly in this case. Under the length hypothesis $m-t\ge t$, so both $h'_t$ and $h_t$ divide $6^{m-t}$. Thus either divisibility test gives the same answer for $S/6^t$ and for the requested index $N/6^t$.
+
+\paragraph{Comparison and proof strategy.}
+Kuperberg, Lovett and Peled \cite[Theorem~1.2]{KLP} count arrays that are subsets of the cube for prescribed admissible sizes when both sides are sufficiently large. At alphabet size six their sufficient threshold has the form $(6cm/t)^{ct}$ for an absolute $c$.
+Write $d=\sum_{j=0}^t\binom mj5^j$. Specializing \cite[Theorem~1(c)]{old} gives a deterministic construction for $S\ge C^t\lceil d^{3/2}\rceil$. A companion manuscript \cite[Theorem~1]{six} gives $S\ge C^td$ with a different absolute constant, or $S\ge m^{t-e_t}$ for $L\ge2^{204t}$, where $e_1=1$, $e_2=1/8$ and $e_t=e_{\lfloor t/2\rfloor}/(2048t)$ for $t\ge3$. Both constructions allow every index in their stated ranges. Here the aim is to bring the exponent down to $t-1+o(1)$ while allowing $t$ to grow. We pay for this with restrictions on the index at some strengths. Our thresholds are large and we make no claim of optimality, of a distance guarantee beyond distinctness or of fast access to individual entries.
+
+We first show that positive sums of orbit counts with small multipliers cover all sufficiently large multiples of $h_t$. This needs an estimate uniform in the degree. We then build arrays realizing the required indices. Scalar orbits economize on rows but leave a divisibility obstruction. To reach another residue we change the frequencies of the labels used at zeros. We choose the changes so that marginal errors cancel, and use common masks to separate rows without disturbing the cancellation. The construction and its running time are proved below independently of the companion manuscript.
+
+\section{Positive sums at growing degree}
+
+\subsection{Primes in progressions with small moduli}
+Here $\ln$ denotes the natural logarithm.
+
+\begin{lemma}\label{lem:ap-primes}
+Let $t\ge2$ and $L\ge 2^{56}t^3a_t$. For an integer $3\le a<1440t$ put
+\[
+ X=\lfloor(2m-1)/a\rfloor,\qquad
+ \mathcal P=\{(q-1)/a:m<q\le2m,\ q\text{ prime},\ q\equiv1\pmod a\}.
+\]
+Then $\mathcal P\subseteq\{1,\ldots,X\}$ and $|\mathcal P|\ge X/(8L)$.
+\end{lemma}
+\begin{proof}
+Let $\vartheta(x;a,1)$ be the sum of $\ln q$ over primes $q\le x$
+congruent to one modulo $a$. By Bennett, Martin, O'Bryant and
+Rechnitzer \cite[Theorem~1.2 and (1.10)--(1.12)]{bmor},
+\[
+ \left|\vartheta(x;a,1)-x/\varphi(a)\right|\le x/(160\ln x)
+\]
+holds from $8\cdot10^9$ for $a\le10^5$ and from
+$\exp(0.03\sqrt a\,(\ln a)^3)$ otherwise.
+Both $m$ and $2m$ qualify since $\ln m\ge L/2>a^2$,
+$\ln a\le\sqrt a$ and $L/2>\ln(8\cdot10^9)$.
+Subtraction gives at least
+$m/\varphi(a)-3m/(160\ln m)\ge m/(2a)$ for the sum in our interval.
+Each summand is at most $\ln(2m)\le 2L$. Now use $X\le2m/a$.
+\end{proof}
+
+\subsection{A uniform bound for polynomial sums}
+We give the constants in the classical congruence argument because the
+degree grows with the length. For the lifting step compare Wooley
+\cite[(2.9)--(2.10)]{wooley}. We use ordinary sums before passing
+to a residue group. Write $H=\lceil\log(L+8)\rceil$,
+$a_k=\lceil\log(2k)\rceil$, $T_k=k^3a_k+k^2H^2$ and let $sA$
+denote sums of exactly $s$ members of $A$, with repetition.
+\begin{lemma}\label{lem:moment}
+Suppose $L\ge100$, $1\le k\le L$, $1\le X\le2^L$ are integers,
+$\mathcal P\subseteq\{1,\ldots,X\}$ has size at least $X/(8L)$, and
+$P$ is a rational polynomial of degree $k$. For some $1\le s\le5k^2H$,
+\[
+                   |sP(\mathcal P)|\ge2^{-512T_k}X^k.
+\]
+\end{lemma}
+\begin{proof}
+For $k=1$ take $s=1$. Otherwise let $K=k(k+1)/2$ and count by $J_s(X)$
+the pairs of ordered $s$-tuples in $\{1,\ldots,X\}$ with equal sums
+of like powers of degrees one through $k$. For $s=K+ku$ and integers $0\le u\le4kH$
+we claim, simultaneously for all such $X$, that
+\[
+ J_s(X)\le2^{C_u}X^{2s-K+\delta_u},\qquad
+ \delta_u=K(1-1/k)^u,\quad
+ C_u=40k^3a_k+40ukH+8\sum_{0\le v<u}\delta_v .
+\]
+The bound at $u=0$ counts all pairs. For the step from $u$ to $u+1$ with $u<4kH$, put $n=s+k$ and $Y=X^{1/k}$.
+If $Y\le(16k)^8$, use $X^{2n}$ and $K\log X\le40k^3a_k$.
+
+Otherwise choose a list of $2k^3+1$ primes in $(Y/256,Y]$.
+The central binomial coefficient of order $2\lfloor Y/2\rfloor$ is at least
+$2^{2\lfloor Y/2\rfloor}/(2\lfloor Y/2\rfloor+1)$, and each prime
+contributes a factor at most $Y$ by the factorial valuation formula.
+Hence $\pi(Y)\ge Y/(4\log Y)$. The product of primes in $(b,2b]$
+divides $\binom{2b}b$ for integral $b$. Summing on dyadic intervals
+up to the next power of two gives $\sum_{p\le z}\log p\le4z$.
+Separating primes below $\sqrt z$ gives
+$\pi(z)\le9z/\log z$ for $z\ge16$. As $\log Y>40$, removing primes
+through $Y/256$ leaves at least $Y/(8\log Y)>2k^3+1$.
+
+Pairs in which some side has fewer than $k$ distinct entries contribute
+at most $2k^n X^{n+k-1}$. This is at most
+$2k^{K+k}X^{2n-K+\delta_{u+1}}$ since $X>k$.
+In every other pair choose $k$ distinct entries on each side.
+The product of the two Vandermonde determinants has nonzero absolute
+value at most $X^{k(k-1)}$. Every listed prime exceeds $\sqrt Y$,
+so the product of the list exceeds $X^{k^2}$. Some listed prime $p$
+leaves the entries distinct modulo $p$ within each chosen block.
+
+Fix the positions and $p$, counting all pairs satisfying these two
+distinctness tests. On the unit $k$-cube put
+\[
+ e_\alpha(x)=\exp(2\pi i{\textstyle\sum_{j=1}^k\alpha_jx^j}),\qquad
+ f_c=\sum_{\substack{1\le x\le X\\x\equiv c\bmod p}}e_\alpha(x).
+\]
+Let $F$ sum the products of $e_\alpha$ on ordered tuples in $\{1,\ldots,X\}^k$ whose
+residues are distinct. By orthogonality the count is
+$\int|F|^2|\sum_c f_c|^{2s}$, at most
+$p^{2s}\max_c\int|F|^2|f_c|^{2s}$ by convexity.
+In the latter integral translate all entries by $-c$. Equality of
+power sums is preserved by the binomial formula. Thus the two chosen
+blocks have equal translated power sums of degree $j$ modulo $p^j$.
+For each of at most $X^k$ left blocks there are at most
+$p^{k(k-1)/2}$ choices for all right sums modulo $p^k$.
+Since $p>k$, Newton's identities determine the monic polynomial of the
+right block modulo $p^k$. Given one permissible factorization,
+each root in any other must agree with one of those roots modulo $p^k$.
+Indeed, at most one factor can be divisible by $p$, and the others
+are units. This gives at most $k!$ ordered residue tuples, each admitting
+at most $(2X/p^k)^k$ integer lifts since $p^k\le X$.
+
+For fixed chosen blocks the difference of the remaining power sums is
+prescribed. After dividing the translated entries by $p$, Cauchy--Schwarz
+on the counts of power-sum vectors bounds the number of completions by
+$J_s(\lceil X/p\rceil)$. Thus each choice of positions and prime costs
+at most
+\begin{align*}
+ &p^{2s}X^kk!p^{k(k-1)/2}(2X/p^k)^k J_s(\lceil X/p\rceil)\\
+ &\quad\le 2^{C_u+k}k!(1+p/X)^{2s}X^{2n-K+\delta_u}p^{-\delta_u}\\
+ &\quad\le 2^{C_u+k+8\delta_u}k!(1+p/X)^{2s}X^{2n-K+\delta_{u+1}} .
+\end{align*}
+Here $2s\log(1+p/X)\le4s/Y^{k-1}\le kH$.
+Using $n\le5k^2H$ and $\log n\le5H$ gives
+\[
+ k+\log(k!)+2k\log n+\log(2k^3+1)+kH\le20kH.
+\]
+This pays for both choices of positions and the entire list.
+Adding the earlier count of pairs with few distinct entries proves the
+induction.
+
+At $u=4kH$ we have $L\delta_u\le L^3\exp(-4H)\le1$ and
+$\sum_{v<u}\delta_v\le kK$, so $J_s(X)\le2^{256T_k}X^{2s-K}$.
+The tuples from $\mathcal P$ give at least $|\mathcal P|^{2s}/J_s(X)$
+power-sum vectors by Cauchy--Schwarz. The first $k-1$ entries have
+at most $s^{k-1}X^{K-k}$ possibilities. Given these entries the sum
+of the polynomial values determines the last entry, since the leading
+coefficient is nonzero. The remaining loss in the logarithm is at most
+$2s\log(8L)+(k-1)\log s\le100k^2H^2$, as required.
+\end{proof}
+
+\subsection{Representing every sufficiently large index}
+
+The number of orbits of nonzero vectors in $\mathbb F_q^j$ under the full
+multiplicative group $\mathbb F_q^\times$ is $G_j(q)=1+q+\cdots+q^{j-1}$. In our blocks the orbit count
+comes with a small multiplier. The following proposition specifies which
+multipliers can be used together. Put
+\[
+ h_j=2^{v_2(j)}3^{v_3(j)},\quad E=2^{16}T_t,\quad
+ B_j=2^{4E}m^{j-1},\quad Q=m2^{256tH}.
+\]
+Let $c_1,c_2$ be the least powers of five and seven, respectively, at
+least $4t$, so $c_1<20t$ and $c_2<28t$.
+
+\begin{proposition}\label{prop:sums}
+If $t\ge2$ and $L\ge 2^{56}t^3a_t$, then for $1\le j\le t$ every
+integer at least $B_j$ is a sum, with repetitions allowed, of numbers
+\[
+ \frac{c_iG_j(q)}{h_j},\qquad i=1,2,\quad
+ m\le q\le Q,\quad q\equiv1\pmod{72c_i},
+\]
+where $q$ ranges over prime powers. In particular $Q\le m^2$.
+\end{proposition}
+\begin{proof}
+First $100E\le L$. Indeed $H\le\log L+2$, and the square of this
+upper bound divided by $L$ decreases on the range in question.
+At $L_0=2^{56}t^3a_t$ we have
+$\log L_0+2\le58+4\log t\le64\sqrt t$.
+Thus $100E/L\le100\cdot2^{16}(1+4096)/2^{56}<1$, also giving $Q\le m^2$.
+For $q\equiv1\bmod72$, the identity
+$G_{uv}(q)=G_u(q)G_v(q^u)$ shows that $G_j(q)$ has exactly the
+valuations of $j$ at two and three. Each factor of two contributes
+a geometric sum congruent to two modulo four, each factor of three
+a sum congruent to three modulo nine, and the part prime to six
+contributes a unit at both primes. Every displayed summand is
+therefore a positive integer prime to six.
+
+For any prime $5\le\ell\le32tL$ and $i$ with $\ell\nmid c_i$, take
+the smallest positive power $q$ of $\ell^{3\varphi(c_i)}$ reaching $m$.
+The total exponent of $\ell$ in $q$ is divisible by six. Euler's theorem modulo nine and $c_i$, together with the fact that an odd square is one modulo eight, gives
+the required congruence. As $3\varphi(c_i)\le84t$ and
+$\log\ell\le3H$, this gives $q<m2^{252tH}\le Q$. Its summand avoids
+$\ell$ since $G_j(q)\equiv1\bmod\ell$. For $j=1$ use $\ell=11$ and
+both choices of $i$. The coprime values $c_1,c_2$ represent every
+integer at least $c_1c_2$ by taking fewer than $c_2$ copies of $c_1$
+to match the residue and filling with $c_2$.
+
+Now let $j\ge2$, $k=j-1$, $W=m^k$ and $a=72c_1$.
+Take $X,\mathcal P$ from Lemma~\ref{lem:ap-primes} and put
+\[
+ A=P(\mathcal P),\qquad P(z)=c_1G_j(1+az)/h_j .
+\]
+Here $32kL<m/a\le X\le 2m/a\le2^L$, using $2^L>46080L^3$.
+The polynomial in the progression index has degree $k$.
+Lemma~\ref{lem:moment} gives $|sA|\ge2^{-513T_t}W$ since
+$k\log a\le tH$. Choose $M\in A$. Each prime $\ell\mid M$ exceeds
+three. For $\ell>32kL$ the leading coefficient of $h_jP$ is nonzero
+modulo $\ell$ since $L>1440t$. At most
+$k(X/\ell+1)<X/(16L)$ indices can be roots. Thus some member of $A$
+is prime to $\ell$. For smaller primes use the supplementary
+values above, taking $i=2$ for five and $i=1$ otherwise.
+
+All summands lie in $[W,2^VW]$ for $V=300t^2H$, by $c_i\ge h_j$
+and $G_j(q)\le2q^k$. In $\mathbb Z/M\mathbb Z$ let $D$ contain
+precisely zero and the images of $A$, the supplementary values and
+$sA$. It generates the group by the prime divisor test just proved.
+Each residue has at most $1+s2^V$ preimages in $sA$, so
+$|D|/M\ge2^{-E}$ by $513T_t+2V+1+5H\le E$.
+
+Set $u=2^{E+1}$ and let $H'$ be the stabilizer of $uD$.
+If $H'$ is proper, $D+H'$ meets at least two cosets. Kneser's bound,
+in the form of \cite[Theorem~1.3]{dgm} with all $u$ sets equal to
+$D$ and all selected, yields
+\[
+ |uD|\ge u|D+H'|-(u-1)|H'|
+ \ge(u+1)|D|/2>M,
+\]
+a contradiction. Thus all residues occur, and each lifts to a
+nonnegative sum of value at most $us2^VW\le B_j$.
+Adding copies of $M$ reaches every required integer.
+\end{proof}
+
+For a target $b$, enumerate all prime powers from $m$ through $Q$ (at most $m^2$)
+and test the congruence for each multiplier. Mark zero as reachable,
+then scan up to $b$ in increasing order and store one predecessor
+for each reachable integer. The list includes primes themselves,
+which supply the progression used in the proof. The algorithm does
+not construct the auxiliary sumsets.
+
+\section{Prescribing the index with scalar orbits}\label{sec:orbit-supply}
+
+Throughout this section, including Lemmas 5--9, assume integers $m\ge t\ge2$ and $L=\lfloor\log m\rfloor\ge2^{56}t^3a_t$. We use the notation of Proposition~\ref{prop:sums} and add symbols modulo six.
+
+Our ordinary blocks will have index divisible by $h_t$. To change a
+residue we use $k=t-2$ or, when applicable, $k=t-3$. These choices allow nonzero sums of products of centered functions on
+one or two coordinates within a block.
+The discrepancies will cancel in a collection of blocks even when the
+individual row counts are not multiples of $6^t$. We first give the
+counting rule, then show how to separate the rows of a whole collection.
+The last step extends the construction from small collections to all
+the sizes in Theorem~\ref{prop:orbit-supply}.
+
+\subsection{The filling rule and its discrepancies}\label{sec:orbit-count}
+Harvey and Sahami use extra symbols to fill exceptional evaluations
+\cite[Lemma~4, Algorithm~1 and Section~3]{hs}.
+Here we omit the zero polynomial and group the others into scalar orbits
+before filling. In particular the orbit count below concerns row
+indices, with distinctness still to be proved.
+
+Fix a prime power $m\le q\le m^2$ and an integer $c\ge4t$ with
+$6c\mid q-1$. Put $F_j=F_j(q,c)=cG_j(q)$ for $1\le j\le t$
+and $F_0=0$. We have $h_j\mid F_j$ for $j\ge1$ since $q\equiv1\bmod6$
+and $G_{ab}(q)=G_a(q)G_b(q^a)$, peeling off factors two and three.
+Let $\mathcal U$ be the subgroup of order $u=(q-1)/(6c)$ in
+$\mathbb F_q^\times$. On the nonzero polynomials of degree less than
+$t$ the scalar action of $\mathcal U$ is free. Keep one representative
+$f$ per orbit, giving $(q^t-1)/u=6F_t$ representatives.
+
+For each block choose $m$ distinct field points, one per column.
+At a nonzero evaluation of $f$ use the coset of the value modulo
+$\mathcal U$ to look up a symbol. Each column has its own table on
+the $6c$ cosets, with each symbol occurring $c$ times. At the zeros of
+$f$, in column order, read successive entries of a label $v\in\Sigma^r$,
+where $r=t-1$. There are enough entries by the root bound. For each
+$f$ use the same multiset of labels, counting each occurrence separately.
+The output before masking is called a base row.
+
+In an ordinary block each label occurs once. For the other blocks let
+$\Lambda_k(v)$ count the $k$-subsets $I$ of $\{1,\ldots,r\}$ for which
+$v$ vanishes outside $I$. Thus $\Lambda_r\equiv1$ and $\sum_v \Lambda_k(v)=
+6^k\binom rk$. For $0\le k<r$ and $\sigma\in\{1,-1\}$ the multiplicity
+in a correction block is
+\[
+ W_{k,\sigma}(v)=\left(1+\binom rk\right)\Lambda_r(v)+\sigma \Lambda_k(v).
+\]
+Every multiplicity is at least one, and the total is at most
+$(1+2\cdot2^r)6^r\le12^t$. For instance, at $t=2$ the two choices
+give $2\pm\mathbf1_{\{v=0\}}$ on one symbol, with thirteen or eleven
+occurrences. A negative sign is implemented by positive multiplicities
+throughout.
+
+\begin{lemma}\label{lem:orbit-count}
+An ordinary block has strength $t$ and index $F_t$ before masking.
+A collection of correction blocks with parameters $(q_i,\gamma_i)$, where $\gamma_i$ is the multiplier $c$ of block $i$,
+signs $\sigma_i$ and label indices $k_i$ has strength $t$ before masking if
+\begin{equation}\label{eq:orbit-balance}
+ \sum_i \sigma_i F_j(q_i,\gamma_i)\,6^{k_i}\binom{j-1}{k_i}=0
+ \qquad(1\le j<t),
+\end{equation}
+where a binomial coefficient is zero if the lower index exceeds the
+upper one. The index of the collection is then
+\begin{equation}\label{eq:orbit-index}
+ \sum_i\left(1+\binom r{k_i}\right)F_t(q_i,\gamma_i)+D,\qquad
+ D=\sum_i\sigma_i F_t(q_i,\gamma_i)\,6^{k_i-r}\binom r{k_i}\in\mathbb Z .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On any $s$ distinct positions, $1\le s\le t$, test a product of
+real functions $z_1,\ldots,z_s$ on $\Sigma$, each with sum zero.
+The sum of the product over base rows can be computed on all
+nonzero polynomials and divided by $u$, since scaling within an
+orbit preserves the cosets and the full list of zero positions.
+
+Fix the exact subset of the tested positions at which the evaluation
+is zero. When at least one evaluation is nonzero, each allowed tuple
+has $q^{t-s}$ preimages by interpolation. The sum over labels at
+the tested zeros depends only on which positions are zero. Indeed
+their ranks among all the zeros are distinct and the label weights
+are invariant under every permutation. Thus the nonzero evaluations
+can be averaged independently and uniformly on $\mathbb F_q^\times$.
+A balanced lookup at even one of them makes the contribution zero.
+
+When all tested evaluations vanish, the number of orbits is
+$(q^{t-s}-1)/u=6F_j$, where $j=t-s$. This is zero at $s=t$.
+Otherwise $\Lambda_r$ gives zero contribution, and a term of $\Lambda_k$ contributes
+only if its $k$ free entries avoid the $s$ ranks. The remaining
+$r-s=j-1$ ranks give $\binom{j-1}k$ choices, each contributing
+$6^k\prod_{\ell=1}^s z_\ell(0)$. Thus the total is the left side of \eqref{eq:orbit-balance}
+multiplied by $6\prod_\ell z_\ell(0)$, which may itself vanish.
+Consequently all the tested products have sum zero. Expanding each
+symbol indicator as $1/6$ plus a function of sum zero proves balance.
+Dividing the actual number of base rows by $6^t$ gives the indices
+stated above. The total index and the first sum in
+\eqref{eq:orbit-index} are integers, which proves the integrality of $D$.
+\end{proof}
+
+\subsection{Making all the rows distinct}\label{sec:orbit-separate}
+Choose $P_1,P_2$ to be the least powers of two and three, respectively,
+at least $\max(6,2t)$. For corrections choose $P$ to be the least
+power of five at least $\max(12,2t)$. Then $P_1,P_2\le18t$ and $P\le30t$.
+Each ordinary block may independently use $P_1$ or $P_2$. All correction
+blocks use $P$. For a block using field size $b$ each base row will
+give $b^t$ rows. The length hypothesis ensures
+\[
+ m\ge48t,\qquad 2t(t+1)\lceil\log_6(30t)\rceil\le m
+\]
+since $m\ge2^L$ and $L\ge2^{56}t^3a_t$.
+
+\begin{lemma}\label{lem:sparse-list}
+Under the length hypothesis of this section, suppose a list consists of ordinary blocks and a collection of correction
+blocks satisfying \eqref{eq:orbit-balance}, either part possibly empty.
+Let $W>0$ count the rows after multiplication by the respective factors
+$b^t$. If $W^4\le6^m$, one can deterministically realize the list as
+a simple strength-$t$ array in $(mW)^{O(1)}$ bit operations.
+\end{lemma}
+\begin{proof}
+For each block inject its label occurrences into $\mathbb F_b^t$,
+using their numbers in a fixed order. The bounds $6^r\le b^t$ for
+ordinary labels and $12^t\le P^t$ for correction labels suffice.
+Use the image as the coefficients of degrees $t,\ldots,2t-1$ of a
+polynomial, and run through all $b^t$ choices for the lower coefficients.
+Evaluate at $2t$ fixed distinct points of $\mathbb F_b$. Encode each
+value injectively by $\lceil\log_6 b\rceil$ symbols. Concatenate these
+strings, repeat the concatenation $t+1$ times, pad with zeros to length
+$m$ and add the result to the base row. For a given $b$ use the same
+points, encoding and layout throughout.
+
+For a fixed base row and any $t$ physical positions, at most $t$
+distinct evaluation points of the mask polynomial are involved.
+At these points the lower coefficients give jointly uniform values
+by interpolation, irrespective of the higher coefficients. The
+resulting mask symbols can be dependent, but their joint law depends
+only on $b$ and the tested positions. Convolution with this common
+law preserves a uniform projection. Apply this first to each ordinary
+block separately and then to the correction collection as a whole.
+We apply no separate translations to the correction blocks.
+
+For the same representative in one block, distinct row indices use
+different mask polynomials. At least one of the $2t$ values differs,
+so the masks differ in at least $t+1$ positions. The base rows differ
+only at zeros, in at most $t-1$ positions. This rules out a collision.
+
+We now choose points and tables. Even copies of a block have their
+own choices. Within each block take $m$ disjoint groups of
+$a=\lfloor q/m\rfloor$ field points, ignoring the remainder. Independently
+choose one point uniformly in each group for its column. Then choose
+the balanced lookup tables uniformly and independently across blocks
+and columns. For a pair from two different blocks, conditional on all
+points, the first row has independent uniform colors at its at least
+$m-t+1$ nonzeros, independent of the second block. Its probability
+of matching the second row is at most $6^{-(m-t+1)}\le3^{-m}$.
+
+For two distinct representatives $f,f'$ in one block, call a point bad
+if either evaluation vanishes or the two nonzero values belong to the
+same coset. Every bad point is a root of $f$, $f'$ or $f-\alpha f'$
+for some $\alpha\in\mathcal U$. These polynomials are nonzero, so
+there are at most $(u+2)(t-1)\le q/24+2t\le q/12$ bad points.
+Give a bad point weight one and a good point weight $1/5$.
+At a good point, conditional on the color of the first coset, the
+chance that the second color offsets the fixed mask difference is at most
+$c/(6c-1)\le1/5$. Thus, given all points, the collision probability is
+at most the product of the chosen weights. This bound never uses the
+ranks of the zeros, which can change as points are chosen.
+
+Let $w_j$ be the average weight in group $j$ for this pair.
+Since $ma>q/2$, the expected product is at most
+\[
+ \prod_{j=1}^m w_j\le
+ \left(\frac{1}{m}\sum_j w_j\right)^m
+ \le\left(\frac15+\frac45\frac{q}{12ma}\right)^m\le3^{-m}.
+\]
+Sum the product bounds over actual row pairs of this type, adding
+$3^{-m}$ for every cross-block pair. The expectation is at most
+$W^23^{-m}\le(\sqrt6/3)^m<1$.
+
+Choose one point at a time minimizing this conditional bound,
+using the averages for the remaining groups. Averaging shows that
+the bound cannot increase. At the end the zero ranks are known and
+the actual expected number of collisions is below one. Now fill one
+lookup entry at a time, minimizing the conditional expectation of the
+actual count among colors with remaining quota. Each pair probability
+is a product over columns. Fixed entries and zeros have known values.
+For an unfilled table with remaining counts $n_i$ and total $R$, one
+unfilled coset has probabilities $n_i/R$. Two distinct unfilled cosets
+in it have joint probabilities $n_i(n_j-\mathbf1_{\{i=j\}})/(R(R-1))$.
+Two uses of the same coset take the same color. Different tables are
+independent. These rules include the fixed mask additions when testing
+equality. Again averaging gives nonincrease, so the final integer count
+is zero.
+
+For the bit bound, fields of order at most $m^2$ can be built by
+enumerating monic polynomials and testing smaller possible divisors
+over the prime field. A generator of the cyclic multiplicative group
+can be found by trial, and the subgroup and cosets listed explicitly.
+The number $q^t$ of coefficient tuples is polynomial in $mW$, since
+one block already has $6F_t\ge q^{t-1}$ rows and $q\le m^2$.
+Enumerate the orbits and all row indices in fixed orders. At most $W$
+blocks are used, each with at most $q$ candidate points in total and
+at most $m(q-1)$ table entries. At every trial recompute the pair
+probabilities from the current choices. The denominators per column
+are polynomial in $m$, so even direct common denominators for all pairs
+have $O(W^2m\log(mW))$ bits. Ties are broken by the fixed orders.
+\end{proof}
+
+\subsection{Ordinary supply}\label{sec:ordinary-supply}
+We first assemble lists without choosing points or colors. In the
+remainder of this section an ordinary parameter is a pair $(q,c)$
+from Proposition~\ref{prop:sums}, with $c\in\{c_1,c_2\}$,
+$m\le q\le Q$ a prime power and $72c\mid q-1$. Both ordinary and
+correction blocks can use such parameters. Put $U=2^E$.
+
+\begin{lemma}\label{lem:ordinary-supply}
+Assume the length hypothesis of this section. Let $W$ be a positive integer with $6^th_t\mid W$ and
+$W\ge UB_t=2^{5E}m^{t-1}$. There is a list of ordinary blocks
+with exactly $W$ rows after masking.
+\end{lemma}
+\begin{proof}
+Each ordinary block with mask field $P_i$ gives $6^tP_i^tF_t$ rows.
+The factors $A_i=P_i^t$ are coprime and
+\[
+ 6^th_t\big((A_1+A_2)B_t+A_1A_2\big)
+ \le 3\cdot6^tt(18t)^{2t}B_t\le UB_t ,
+\]
+where $\log(3\cdot6^tt(18t)^{2t})\le 32ta_t\le E$.
+From $W/(6^th_t)$ reserve $(A_1+A_2)B_t$. Match the residue of the
+remainder modulo $A_2$ with fewer than $A_2$ copies of $A_1$. The
+remainder was at least $A_1A_2$, so the rest is a nonnegative
+multiple of $A_2$. This gives $W/(6^th_t)=A_1b_1+A_2b_2$ with
+$b_i\ge B_t$. Express both $b_i$ as sums of $F_t/h_t$ by
+Proposition~\ref{prop:sums} and use the indicated mask fields.
+\end{proof}
+
+\subsection{Changing the residues at two and three}\label{sec:exceptional-supply}
+We need two consequences of the arithmetic bounds. First, for
+$1\le j\le t$ and any integer $R$ divisible by $h_j$, ordinary parameters
+give a signed representation with
+\begin{equation}\label{eq:orbit-signed}
+ \sum_i a_i F_j(q_i,\gamma_i)=R,\qquad
+ \sum_i |a_i| F_j(q_i,\gamma_i)\le |R|+2h_jB_j .
+\end{equation}
+Apply Proposition~\ref{prop:sums} to $B_j+|R|/h_j$ and $B_j$, subtract,
+and choose the overall sign. Keep all occurrences, with a separate
+positive baseline in $W_{k,\sigma}$ for each signed term.
+Second, for $1\le j<t$, raising the subscript by one multiplies this absolute mass
+by at most $2Q$ for $q\le Q$, since $F_{j+1}=qF_j+c$.
+
+The additional parameter is chosen to change the residue of
+$x=(q-1)/6$. Take the least positive $a\equiv1\bmod6$ with
+$c_*=(7^a-1)/6\ge4t$, then the least positive $e\equiv1\bmod6$
+with $q_*=7^{ae}\ge m$. We have $6c_*\mid q_*-1$ and
+\[
+ c_*\equiv x_*=(q_*-1)/6\equiv1\pmod6,
+ \qquad x\equiv0\pmod6\quad\text{for ordinary parameters},
+\]
+using $7^b\equiv1+6b\bmod36$. This exceptional pair meets the
+requirements for a block, though it fails the ordinary congruence.
+Indeed $7^a\le7^6(24t+1)$, so $\log(7^a)\le22+\log t\le H$ and
+\[
+ m\le q_*<m7^{6a}\le Q,\qquad
+ F_j(q_*,c_*)\le2c_*7^{6at}m^{j-1}\le B_j.
+\]
+For the last bound use $1+(6t+1)H\le4E$.
+
+\begin{lemma}\label{lem:orbit-correction}
+Under the length hypothesis of this section, for each $p\in\{2,3\}$ dividing $t$, there is a collection of correction
+blocks that satisfies \eqref{eq:orbit-balance} and has index $J_p$ after
+masking such that
+\[
+ h_t/p\mid J_p,\qquad p\nmid J_p/(h_t/p).
+\]
+The collections can be chosen so that taking at most $p-1$ copies of the chosen collection for each eligible $p$ uses at
+most $U^6 B_t$ rows in total after masking.
+\end{lemma}
+\begin{proof}
+We write $F_j(i)=F_j(q_i,\gamma_i)$. A coefficient in a signed sum
+specifies as many blocks as its absolute value, with the indicated
+sign. In both constructions start at $j_0=t-p+1$ with $k=j_0-1$.
+Take the exceptional parameter once with positive sign and use
+\eqref{eq:orbit-signed} with ordinary parameters to make
+$\sum_i a_iF_{j_0}(i)=0$. This is possible since $h_{j_0}$
+divides the exceptional value. In particular $j_0=1$ is allowed,
+which is needed for $t=p$. Equations \eqref{eq:orbit-balance}
+below $j_0$ vanish automatically. For $p=2$ we are done with
+these equations.
+
+For $p=3$ double all coefficients of this first list, still denoted by $a_i$.
+Use $k=t-2$ in a second list of ordinary parameters with coefficients
+$b_i$ chosen to satisfy
+\begin{equation}\label{eq:orbit-second}
+ \sum_i b_iF_{t-1}(i)=-\frac{t-2}{6}\sum_i a_i F_{t-1}(i).
+\end{equation}
+To see that the right side is divisible by $h_{t-1}$, put
+$A=\sum_i a_iF_{t-1}(i)$. Doubling ensures $A/h_{t-1}$ is even.
+Since $G_{t-2}(q_i)\equiv t-2\equiv1\bmod3$, the cancellation at
+$j_0=t-2$ implies $\sum_i a_i\gamma_i\equiv0\bmod3$. Hence $3\mid A$
+and $3\nmid h_{t-1}$, so $6\mid A/h_{t-1}$. Now
+\eqref{eq:orbit-signed} applies. Equation \eqref{eq:orbit-second}
+cancels the final discrepancy because the two weights at $j=t-1$
+are $6^{t-3}(t-2)$ and $6^{t-2}$.
+
+\paragraph{The index of a balanced collection.}
+Before any final replication or masking, the baseline in
+\eqref{eq:orbit-index} is divisible by $h_t$. We therefore compute
+the valuations of $D$. Write $g_j(q)=G_j(q)/j$. The binomial expansion
+gives
+\[
+ g_j(1+6x)=\sum_{n=0}^{j-1}\binom{j-1}{n}\frac{6^nx^n}{n+1}.
+\]
+All terms are integral at two and three, meaning that the reduced
+denominators avoid these primes. We use congruences for such rationals
+by inverting their denominators modulo the indicated prime power.
+Terms with $n\ge2$ vanish modulo two since $n+1<2^n$, and terms
+with $n\ge3$ vanish modulo nine since $n+1<3^{n-1}$. Taking differences
+gives
+\[
+\begin{aligned}
+ g_t-g_{t-1}&\equiv x\pmod2,&
+ g_t-g_{t-1}&\equiv0\pmod3,\\
+ g_t-2g_{t-1}+g_{t-2}&\equiv12x^2\pmod9 &&(t\ge3).
+\end{aligned}
+\]
+
+For $p=2$, $k=t-2$ and $\sum_i a_iF_{t-1}(i)=0$. Consequently
+\[
+ \frac Dt=\frac{t-1}{6}
+ \sum_i a_i\gamma_i(g_t-g_{t-1})(q_i).
+\]
+This is integral at three. At two, $2D/t$ is odd because $t-1$
+is odd and the only nonzero contribution modulo two in the sum
+comes from the single exceptional term. Thus $v_2(D)=v_2(t)-1$
+and $v_3(D)\ge v_3(t)$.
+
+For $p=3$ let $A_j'=\sum_i a_i\gamma_i g_j(q_i)$ and
+$B_j'=\sum_i b_i\gamma_i g_j(q_i)$. Then $A_{t-2}'=0$ and
+$6B_{t-1}'=-(t-2)A_{t-1}'$ by \eqref{eq:orbit-second}.
+\Needspace{14\baselineskip}Writing $C=\binom{t-1}2$, equation \eqref{eq:orbit-index} yields
+\begin{align*}
+ 36D/t&=C A_t'+6(t-1)B_t'\\
+ &=C(A_t'-2A_{t-1}'+A_{t-2}')+6(t-1)(B_t'-B_{t-1}').
+\end{align*}
+Divide by twelve. The second term after division is zero modulo three. In the
+first term the congruence modulo nine for the second difference
+gives its value modulo three after division by twelve. Thus
+\[
+ 3D/t\equiv C\sum_i a_i\gamma_i x_i^2\equiv 2C\not\equiv0\pmod3,
+ \qquad x_i=(q_i-1)/6 ,
+\]
+since the exceptional coefficient was doubled and $3\mid t$.
+Also $4D/t$ is integral at two by the displayed identity for $36D/t$.
+Take four copies of this entire collection to preserve the full
+power of two while keeping the valuation at three equal to $v_3(t)-1$.
+
+In each construction adding the baseline preserves the asserted
+valuations at $p$ and divisibility at the other prime. The factor
+$P^t$ from the common mask is prime to six. This proves the two
+claims on $J_p$.
+
+\paragraph{Cost in rows.}
+The bounds $2Q/m\le U$, $4+8t\le U$ and $18(12P)^t\le U$ follow
+from $E=2^{16}(t^3a_t+t^2H^2)$ and $P\le30t$.
+At $j_0$ the absolute mass, including the exceptional occurrence
+and any doubling, is at most $(4+4t)B_{j_0}\le UB_{j_0}$ by
+\eqref{eq:orbit-signed}. For $p=3$, raising to $t-1$ costs at most
+$U^2B_{t-1}$ in total mass since $B_{j+1}=mB_j$.
+After \eqref{eq:orbit-second} this becomes at most
+\[
+ (1+t/6)U^2B_{t-1}+2tB_{t-1}\le U^3 B_{t-1}.
+\]
+The same final bound holds for $p=2$. Raising to $t$ and allowing for
+four copies costs at most $4U^4B_t\le U^5B_t$ in each construction.
+Each occurrence uses at most $6F_t\,12^t P^t$ actual rows.
+At most three collections therefore use at most $U^6B_t$ rows.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptional-supply}
+Assume the length hypothesis of this section. If $6^t\mid W$, $h_t/\gcd(t,6)\mid W/6^t$ and
+$W\ge 2^{20E}m^{t-1}$, there exists a list of ordinary and
+correction blocks with exactly $W$ rows after masking. Its correction
+blocks satisfy \eqref{eq:orbit-balance}.
+\end{lemma}
+\begin{proof}
+Put $\lambda=W/6^t$. For each $p\mid\gcd(t,6)$ take $0\le n_p<p$
+such that $\lambda-n_pJ_p\equiv0\bmod p^{v_p(t)}$.
+Division by $p^{v_p(t)-1}$ gives a linear congruence modulo $p$
+with invertible coefficient by Lemma~\ref{lem:orbit-correction}.
+The other collection, if present, does not change this congruence.
+Thus the remaining index $\lambda-\sum_p n_pJ_p$ is divisible by
+$h_t$. Since $W\ge U^{16}B_t$, the corrections use at most $W/2$
+rows and leave at least $UB_t$ rows. Lemma~\ref{lem:ordinary-supply}
+supplies the remainder.
+\end{proof}
+
+\subsection{Completing the table and bounding the bit cost}\label{sec:orbit-finish}
+\begin{proof}[Proof of Theorem~\ref{prop:orbit-supply}]
+First select a satisfied condition, preferring (O) when both hold.
+Write $K$ for its size threshold. We construct a core of $W$ rows,
+where $K\le W\le S$ and $W^4\le6^m$. If $S^4\le6^m$ take $W=S$.
+For larger $S$ we arrange that the remaining rows can be supplied
+by whole cosets.
+
+Identify each symbol with its residues in
+$\mathbb F_2\times\mathbb F_3$. For each $p=2,3$ take the least $b_p$
+for which
+\[
+ p^{b_p}> M_p=\sum_{j=0}^{t-1}\binom{m-1}j(p-1)^j .
+\]
+Choose $m$ columns in $\mathbb F_p^{b_p}$ in order, avoiding every
+linear combination of at most $t-1$ earlier columns, including zero.
+There are at most $M_p$ forbidden choices, so this gives independence
+of every $t$ columns. Consequently the row space projects onto all
+$t$-tuples with equal fiber sizes. The product of the two row spaces
+is a subgroup whose cosets are simple arrays of strength $t$.
+Writing $J$ for its size computed from the actual ranks, we have
+\[
+ 6^t\mid J,\qquad J\le6M_2M_3\le m^{5t},
+\]
+by $p^{b_p}\le pM_p$ and $M_p\le(3m)^t$.
+
+In this larger case set $W=K+((S-K)\bmod h_tJ)$ with the least nonnegative residue.
+This preserves the required divisibility even if $K$ itself does
+not satisfy it. Since $100E\le L$ by the proof of Proposition~\ref{prop:sums},
+we have $K\le m^t$, so $W\le m^{7t}$. In particular
+\[
+ W^4\le6^m,\qquad 2WJ\le6^m
+\]
+by $28t(L+1)<2^L\le m$, using $t\le L$ and $L\ge100$.
+In either case Lemma~\ref{lem:ordinary-supply} or
+Lemma~\ref{lem:exceptional-supply}, followed by
+Lemma~\ref{lem:sparse-list}, gives the core. When extra rows are
+needed, the core meets at most $W$ cosets, leaving at least
+$6^m/(2J)$ free. This suffices for $(S-W)/J$ cosets since $S\le6^m/2$.
+Take their disjoint union with the core.
+
+If $N=S$ return these rows. Otherwise take the complement in $\Sigma^m$.
+Each pattern on $t$ positions then occurs $6^{m-t}-S/6^t=N/6^t$
+times, and enumerating the whole cube costs a scan of fewer than $2N$
+words.
+
+For completeness, the construction of the lists uses just the
+one-dimensional search following Proposition~\ref{prop:sums}.
+Enumerate prime powers through $m^2$ by trial division and retain
+the ordinary parameters with $m\le q\le Q$ for this search.
+Include primes themselves. Generate the exceptional pair separately
+by successive powers, without the ordinary congruence test. In
+\eqref{eq:orbit-signed} compute the two nonnegative sums separately.
+At the first level the targets are at most $2B_{j_0}$.
+At the second they are at most $(1+tU^2)B_{t-1}$ by the bound on
+the first list raised to $t-1$. In case (R) both bounds are at most
+$W$ since $W\ge U^{16}B_t$. The ordinary targets $b_i$ are also at
+most $W$. Thus all these searches and the explicit lists, including
+replications, cost an absolute polynomial in $mN$. One may compute
+the indices of complete collections by counting their rows before
+choosing any tables. No division of an individual correction block's
+row count by $6^t$ is required.
+
+Finally $m^t\le mS\le mN$. The forbidden combinations, candidate
+columns and all subgroup elements can be enumerated in polynomial
+time in $mN$ with absolute exponent. Use elimination to obtain a
+basis and a complementary basis in each prime field. Enumerate
+representatives by the complementary bases, discarding at most $W$
+cosets meeting the core before finding the required free ones.
+All integer tests, including the length and size tests, use numbers
+of bit length polynomial in $mN$. Together with the cost in
+Lemma~\ref{lem:sparse-list}, this proves the claim.
+\end{proof}
+
+\section*{Verification and disclosure}
+Two local calculations were checked in Lean. The declaration \texttt{Stride125.step} simplifies an exponent in the mean value recurrence. The declaration \texttt{Stride125.density} derives a numerical contradiction from the stabilizer bound and the density hypothesis. The analytic estimates, the construction of the arrays and the bit complexity analysis are paper proofs.
+
+Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{bmor} M. A. Bennett, G. Martin, K. O'Bryant and A. Rechnitzer.
+\href{https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5}{Explicit bounds for primes in arithmetic progressions}.
+Illinois J. Math. 62 (2018), 427--532.
+\bibitem{dgm} M. DeVos, L. Goddyn and B. Mohar.
+\href{https://www.sfu.ca/~mohar/Reprints/2009/BM09_AM220_DeVos_KneserAdditionTh.pdf#page=3}{A generalization of Kneser's addition theorem}.
+Adv. Math. 220 (2009), 1531--1548. Numbering follows the linked manuscript.
+\bibitem{wooley} T. D. Wooley.
+\href{https://www.math.purdue.edu/~twooley/publ/ecvin20110711.pdf#page=9}{Vinogradov's mean value theorem via efficient congruencing}.
+Ann. of Math. 175 (2012), 1575--1627. Equation numbers follow the linked manuscript.
+\bibitem{hs} N. Harvey and A. Sahami.
+\href{https://doi.org/10.1145/3618260.3649642}{Explicit orthogonal arrays
+and universal hashing with arbitrary parameters}.
+STOC 2024, 1259--1267.
+\href{https://arxiv.org/pdf/2405.08787v1#page=4}{Authors' version,
+arXiv:2405.08787v1}, used for numbering.
+\bibitem{KLP} G. Kuperberg, S. Lovett and R. Peled.
+\href{https://doi.org/10.1007/s00039-017-0416-9}{Probabilistic existence of regular combinatorial structures}.
+Geom. Funct. Anal. 27 (2017), 919--972.
+\href{https://arxiv.org/pdf/1302.4295v3}{Authors' version, arXiv:1302.4295v3}.
+\bibitem{old} J. Zhang.
+\href{https://github.com/ypp6rc46vr-commits/orthogonal-arrays-and-stateless-hashing/blob/fc3b510f28033814a1d2aafa0da00ab6623c1168/arrays.tex}{Orthogonal arrays of prescribed size with distinct and separated rows}.
+Preprint, revision \texttt{fc3b510f} (2026).
+\bibitem{six} J. Zhang. Simple orthogonal arrays of prescribed size over six symbols.
+Companion preprint, version 4 (2026), revision \texttt{e42b8ccc}.
+\end{thebibliography}
+\end{document}
