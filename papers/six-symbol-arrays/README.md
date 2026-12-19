@@ -2,6 +2,8 @@
 
 Jiming Zhang · English preprint, version 4 · [PDF](en/main.pdf) · [LaTeX](en/main.tex) · [Checksums](SHA256SUMS)
 
+[指定规模的六元简单正交阵 · 中文译稿 v2](zh/main.pdf) · [中文 LaTeX](zh/main.tex) · Translation of English v4. Both versions have the same proof scope.
+
 Repeating rows preserves balance but loses distinctness. Deleting rows to meet a prescribed size can destroy balance. This paper constructs exactly $N$ different words over six symbols, with every pattern on every $t$ columns appearing exactly $N/6^t$ times.
 
 For $m\ge t\ge2$, $0<N<6^m$ and $6^t\mid N$, put $S=\min(N,6^m-N)$ and $d=\sum_{j=0}^t\binom{m}{j}5^j$. Theorem 1 gives two alternative sufficient conditions:
@@ -19,7 +21,7 @@ The full construction, the verification of all scale assumptions, the final comb
 
 The [source tree](lean/) and [ZIP](lean-source.zip) use Lean 4.24.0 and a pinned mathlib revision. See the [clean build](clean-build.log) and [declaration types and axioms](audit.log). Generative AI tools were used in developing theorem proofs, writing Lean code, and drafting the manuscript. AI-assisted internal checks are not external peer review.
 
-Compile the standalone source three times with pdfLaTeX in `en/`. From this directory, with elan installed:
+Compile the standalone source three times with pdfLaTeX in `en/` or with XeLaTeX in `zh/` (CTeX and Fandol fonts). From this directory, with elan installed:
 
 ```sh
 shasum -a 256 -c SHA256SUMS
